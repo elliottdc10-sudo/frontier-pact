@@ -286,6 +286,81 @@ export function applyStage1Action(
   };
 }
 
+
+export function findStage1Path(startId: string, targetId: string): string[] | null {
+  if (!LONG_WIND_V01.nodes.some((node) => node.id === startId) ||
+      !LONG_WIND_V01.nodes.some((node) => node.id === targetId)) return null;
+  if (startId === targetId) return [startId];
+
+  const distances = new Map<string, number>(LONG_WIND_V01.nodes.map((node) => [node.id, Number.POSITIVE_INFINITY]));
+  const previous = new Map<string, string>();
+  const visited = new Set<string>();
+  distances.set(startId, 0);
+
+  while (visited.size < LONG_WIND_V01.nodes.length) {
+    let current: string | null = null;
+    let best = Number.POSITIVE_INFINITY;
+    for (const [id, distance] of distances) {
+      if (!visited.has(id) && distance < best) {
+        current = id;
+        best = distance;
+      }
+    }
+    if (current === null) break;
+    if (current === targetId) break;
+    visited.add(current);
+    for (const edge of LONG_WIND_V01.edges) {
+      if (edge.from !== current && edge.to !== current) continue;
+      const next = edge.from === current ? edge.to : edge.from;
+      const candidate = best + edge.weight;
+      if (candidate < (distances.get(next) ?? Number.POSITIVE_INFINITY)) {
+        distances.set(next, candidate);
+        previous.set(next, current);
+      }
+    }
+  }
+
+  if (!Number.isFinite(distances.get(targetId) ?? Number.POSITIVE_INFINITY)) return null;
+  const path = [targetId];
+  let current = targetId;
+  while (current !== startId) {
+    const parent = previous.get(current);
+    if (!parent) return null;
+    path.unshift(parent);
+    current = parent;
+  }
+  return path;
+}
+
+export function getStage1LegalActions(state: Stage1MatchState): Stage1Action[] {
+  if (state.finished) return [];
+  const player = state.activePlayer;
+
+  if (state.model === "region") {
+    return LONG_WIND_V01.nodes
+      .filter((node) => canPlaceRegionInfluence(state, player, node.id))
+      .map((node) => ({ type: "place-region-influence" as const, regionId: node.id }));
+  }
+
+  if (state.model === "route") {
+    return LONG_WIND_V01.edges
+      .filter((edge) => canPlaceRouteInfluence(state, player, edge))
+      .map((edge) => ({ type: "place-route-influence" as const, edgeId: edge.id }));
+  }
+
+  const actions: Stage1Action[] = [];
+  for (const teamIndex of [0, 1] as const) {
+    const current = state.teams[player][teamIndex];
+    for (const node of LONG_WIND_V01.nodes) {
+      const path = findStage1Path(current, node.id);
+      if (!path) continue;
+      const checked = validateObjectivePath(state, player, teamIndex, path);
+      if (checked.valid) actions.push({ type: "move-survey-team", teamIndex, path });
+    }
+  }
+  return actions;
+}
+
 export function getStage1Winner(
   state: Stage1MatchState,
 ): Stage1Player | "draw" | null {

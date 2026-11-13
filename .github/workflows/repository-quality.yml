@@ -82,3 +82,6 @@ jobs:
 
       - name: Verify map topology workbench in Chromium when available
         run: node scripts/verify_map_workbench_browser.js
+
+      - name: Verify Stage 1 interactive rules lab in Chromium when available
+        run: node scripts/verify_stage1_workbench_browser.js
