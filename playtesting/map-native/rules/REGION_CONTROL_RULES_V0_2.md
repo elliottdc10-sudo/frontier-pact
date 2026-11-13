@@ -15,7 +15,7 @@ Does contesting regions create interesting decisions because of their position, 
 
 ## 2. Board and initial state
 
-Use the exact 11-node, 18-edge graph in The Long Wind Greybox v0.1.
+Use the exact 11-node, 18-edge graph in The Long Wind Greybox v0.1. Abstract edge weights are map-analysis metadata only; they do not affect region adjacency, action legality, or scoring.
 
 - The two start nodes are immutable anchors and are not contestable or scored.
 - The remaining nine nodes are eligible regions.
