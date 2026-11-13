@@ -44,3 +44,6 @@ jobs:
 
       - name: Run legacy prototype characterization tests
         run: node scripts/verify_legacy_prototype.js
+
+      - name: Run headless browser smoke test when Chromium is available
+        run: node scripts/verify_legacy_browser.js
