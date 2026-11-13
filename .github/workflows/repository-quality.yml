@@ -68,6 +68,9 @@ jobs:
       - name: Validate repository
         run: python scripts/validate_repo.py
 
+      - name: Verify Stage 1 paper rules packet consistency
+        run: python scripts/verify_stage1_rules_packets.py
+
       - name: Run legacy prototype characterization tests
         run: node scripts/verify_legacy_prototype.js
 

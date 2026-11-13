@@ -2,6 +2,17 @@
 
 This folder turns design hypotheses into repeatable tests. A playtest is evidence about a specific build, ruleset, map, and player sample; it is not a universal verdict about the game.
 
+## Current map-native research program
+
+- [Map-Native Paper Prototype Test Program](map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) defines the proposed controlled study.
+- [Stage 1 Rules Readiness and Structural Dry-Run](map-native/STAGE1_DRY_RUN_AND_RULES_READINESS.md) records the initial isomorphism audit and current packet-readiness gate.
+- [Stage 1 Rules Packets](map-native/rules/README.md) contains three mechanically distinct v0.1 hypotheses and their crosswalk.
+- [Stage 1 Deterministic Engine](../src/stage1/README.md) executes the packets and runs the ten adversarial scenario dry-runs.
+- [Strategic Control Models and Core-Loop Alternatives](../research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) compares region control, route control, and objective-access contest.
+- [Map-Native Core-Rules Comparative Research Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) defines the staged decision gates.
+
+Keep two questions separate: **what** players contest (regions, routes, or objective access) and **when/how** they submit actions (sequential, simultaneous, or possibly real-time). Compare all three control models on the same Long Wind baseline before changing order timing. Do not confound map, control model, and timing in the same comparison. The first structural dry-run found that a naive shared-marker interpretation makes the candidates mechanically identical. Three distinct packets now exist, but human comparison remains blocked until independent reviewers can execute every rule and adversarial scenario without facilitator invention.
+
 ## Before a session
 
 1. Link the exact build, rules version, map, mode, and configuration.

@@ -70,6 +70,10 @@ The six maps are authored design briefs. They are not yet implemented or ranked-
 - [Build Roadmap](docs/BUILD_ROADMAP.md) — phased architecture for the simulation core, replay, AI agents, balance lab, multiplayer, maps, and production.
 - [Mode Portfolio Candidates](docs/MODE_PORTFOLIO_CANDIDATES.md) — candidate formats, scenarios, seasonal modifiers, and mode approval criteria.
 - [Playtesting Protocol](playtesting/README.md) and [Session Template](playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of clarity, strategic depth, fairness, and rematch experience.
+- [Strategic Control Models and Core-Loop Alternatives](research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — comparative research on region, route, and objective-access control, kept separate from order timing.
+- [Map-Native Paper Prototype Test Program](playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — staged tests that separate what players contest from how and when they submit orders.
+- [Stage 1 Rules Packets](playtesting/map-native/rules/README.md) — three distinct, complete experimental hypotheses for region control, route control, and objective access.
+- [Stage 1 Deterministic Engine](src/stage1/README.md) — isolated experimental engine for the three paper models and ten adversarial scenario dry-runs.
 - [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source claims, limitations, design implications, and validation status.
 - [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) — case studies and recommendations for VORAVA's core-loop candidates, modes, factions, and Siltturn theme.
 - [Pre-Build Research Handbook](docs/prebuild/README.md) — 24 planning chapters, readiness checklist, map-native comparison framework, and research evidence register.

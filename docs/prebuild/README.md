@@ -7,7 +7,7 @@ This handbook extends existing research and remains separate from the formal gam
 ### Product and gameplay
 1. [Product Promise and Player Experience](01_PRODUCT_AND_PLAYER_EXPERIENCE.md)
 2. [Ruleset Readiness and Candidate Core Loops](02_RULESET_READINESS_AND_CANDIDATES.md)
-24. [Map-Native Core-Rules Comparison Dossier](24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md)
+24. [Map-Native Core-Rules Comparative Research Dossier](24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md)
 3. [World, Map Topology and Generation](03_WORLD_MAP_AND_GENERATION.md)
 4. [Economy, Territory, Logistics and Conflict](04_ECONOMY_TERRITORY_AND_CONFLICT.md)
 17. [Action Model and Resolution Contract](17_ACTION_MODEL_AND_RESOLUTION_CONTRACT.md)
@@ -47,12 +47,14 @@ This handbook extends existing research and remains separate from the formal gam
 - \`docs/BUILD_ROADMAP.md\` remains the engineering phase plan.
 - Existing world, map, theme and cosmetic bibles remain their respective creative authorities.
 - This handbook supplements those files; it does not supersede them.
+- [Map-Native Paper Prototype Test Program](../../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — staged paper tests for control models, order timing, map portability, and player comprehension.
 
 ## Critical constraints
 
 - ROOST, TOLL, FRACTURE and Frontier Pact are historical concepts/prototypes, not the active set of four competing build targets.
 - The current provisional direction is map-native strategy across the six authored maps.
-- Route-Control Contest (A) and Simultaneous Route Orders (B) are competing test structures; neither is selected.
+- Region control, route control, and objective-access contest are separate control-model hypotheses; none is selected.
+- Sequential and simultaneous orders are separate timing hypotheses tested only after a provisional control model emerges; real-time remains conditional.
 - The final action system, timing model, economy, scoring, and victory conditions remain unresolved.
 - The Siltturn must be deterministic, symmetric, visible and learnable if it ever affects ranked play.
 - Factions remain provisional and initially mostly symmetric.
