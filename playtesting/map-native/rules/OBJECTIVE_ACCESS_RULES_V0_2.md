@@ -7,7 +7,7 @@
 **Match length:** 12 rounds  
 **Purpose:** Test whether temporary access and presence at public objectives creates meaningful timing and rotation decisions without permanent territorial ownership.
 
-> Version 0.2 re-issues this candidate in the matched Stage 1 v0.2 comparison set. Its control mechanics are unchanged from v0.1; the objective-access movement rule is versioned separately so the candidate set has one explicit contract.
+> Version 0.2 supersedes the v0.1 objective-access movement rule. The v0.1 packet treated abstract map edge weights as movement costs; this version uses a two-edge unweighted graph-hop limit instead. No human sessions were conducted under v0.1.
 
 ## 1. Strategic question
 
