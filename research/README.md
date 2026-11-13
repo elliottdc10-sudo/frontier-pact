@@ -17,7 +17,7 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
 - [Frontier Pact Research Blueprint](FRONTIER_PACT_RESEARCH_BLUEPRINT.md) — full text of the original browser-strategy research blueprint, including its evidence-strength labels, proposed supply-network/temporary-alliance direction, counterplay, technical plan, and references.
 
-## How to interpret this archive
+## VORAVA visual, accessibility and cosmetic research\n\n- [Palette and Cosmetics Research](VORAVA_PALETTE_AND_COSMETICS_RESEARCH.md) — contrast audit of the current palette, candidate extensions, faction/biome separation, cosmetic motivations, catalogue architecture, progression and competitive fairness.\n- [Competitive Readability and Cosmetic Economy Research](VORAVA_COMPETITIVE_READABILITY_AND_COSMETIC_ECONOMY_RESEARCH.md) — map/UI clarity, color-vision accessibility, cosmetic perceptual parity, Fieldbook research, ethical progression and the next validation programme.\n\nThese reports are evidence reviews and test plans, not claims that the palette or cosmetic system has passed production validation. The existing CSS tokens have not been changed by these reports.\n\n## How to interpret this archive
 
 - Published studies and primary sources are evidence; design translations are hypotheses.
 - Market reports and platform statistics are time-sensitive and must be rechecked before business decisions.
