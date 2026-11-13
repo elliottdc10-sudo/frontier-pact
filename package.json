@@ -7,7 +7,9 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core.json",
     "test": "vitest run",
     "build": "vite build",
-    "simulate": "node scripts/run_match.mjs"
+    "simulate": "node scripts/run_match.mjs",
+    "simulate:stage1": "node scripts/run_stage1_tournament.mjs",
+    "verify:stage1-tournament": "node scripts/verify_stage1_tournament.js"
   },
   "devDependencies": {
     "typescript": "6.0.3",

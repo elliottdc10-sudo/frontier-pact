@@ -758,6 +758,10 @@ A separate `core-preview.html` and `src/client/core-preview.ts` provide a browse
 - Failed/stalled matches retain useful diagnostic traces.
 - Performance baseline is recorded.
 
+**Stage 1 diagnostic-agent slice — 13 November 2026**
+
+A separate experimental baseline layer now supplies deterministic legal-random, one-step score-greedy, and frontier-expansion agents for each of the three Stage 1 control hypotheses. A mirrored-seat and rotated-initiative tournament runner produces a versioned JSON report. This is an adversarial diagnostic tool only; it does not complete Phase 4 for the eventual selected ruleset and does not provide human evidence.
+
 ### Phase 4 — Baseline agents
 
 **Work**
