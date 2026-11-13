@@ -22,7 +22,7 @@ See the [Stage 1 Packet Crosswalk](STAGE1_RULES_PACKET_CROSSWALK.md) for a side-
 - Every model has a maximum of 36 score units available per round and 432 across 12 rounds.
 - All outcomes are deterministic and resolved immediately after the acting player's action.
 - A tie after round 12 is a draw. No overtime or sudden-death rule is added.
-- The map graph and its weights are frozen during a matched comparison. Changing the map version invalidates direct comparisons unless the change is explicitly stratified.
+- The map graph and its weight metadata are frozen during a matched comparison. **No Stage 1 packet interprets edge weights as movement costs**; objective-team movement counts graph edges only. Changing the map version invalidates direct comparisons unless the change is explicitly stratified.
 
 ## Participant care and data minimization
 
