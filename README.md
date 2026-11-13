@@ -43,6 +43,8 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 
 - [Agent and Contributor Instructions](AGENTS.md) — shared context, constraints, coding workflow, and definition of done for AI coding tools and contributors.
 - [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md) — what is established, what remains a hypothesis, and which major rules are still open.
+- [Build Roadmap](docs/BUILD_ROADMAP.md) — phased implementation architecture for the simulation core, replays, headless runner, agents, balance lab, multiplayer, maps, and production.
+- [Engineering Research](research/ENGINEERING_RESEARCH.md) — source-backed review of determinism, testing, AI methods, statistical experiments, browser technology, and multiplayer hosting.
 - [Gameplay Specification](docs/GAMEPLAY_SPEC.md) — formal rules framework; unresolved mechanics remain explicitly marked TBD.
 - [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source-level claims, evidence limitations, design implications, and validation status.
 - [Playtesting Protocol](playtesting/README.md) — repeatable tests for strategic depth, fairness, counterplay, comeback quality, and rematch motivation.
@@ -61,4 +63,4 @@ The report's recommendations are design research, not legal advice or trademark 
 
 ## Research archive
 
-The complete research record is in [`research/`](research/README.md), including the master design dossier and the two original research documents. Treat research-backed design translations as hypotheses until tested.
+The complete research record is in [`research/`](research/README.md), including the master design dossier, original research reports, and engineering research. Treat research-backed design translations as hypotheses until tested.
