@@ -11,7 +11,7 @@ import type {
 
 const PLAYERS: readonly Stage1Player[] = ["west", "east"];
 const MATCH_ROUNDS = 12;
-const OBJECTIVE_MOVE_BUDGET = 2.0;
+const OBJECTIVE_MAX_EDGES_PER_ACTION = 2;
 const WEST_START = "start-west";
 const EAST_START = "start-east";
 
@@ -172,7 +172,7 @@ function validateObjectivePath(
     }
   }
 
-  let totalWeight = 0;
+  let traversedEdges = 0;
   for (let index = 1; index < path.length; index += 1) {
     const from = path[index - 1];
     const to = path[index];
@@ -182,10 +182,10 @@ function validateObjectivePath(
       (candidate.from === to && candidate.to === from),
     );
     if (!edge) return { valid: false, reason: "path-uses-missing-edge" };
-    totalWeight += edge.weight;
+    traversedEdges += 1;
   }
-  if (totalWeight > OBJECTIVE_MOVE_BUDGET + 0.000001) {
-    return { valid: false, reason: "movement-budget-exceeded" };
+  if (traversedEdges > OBJECTIVE_MAX_EDGES_PER_ACTION) {
+    return { valid: false, reason: "movement-range-exceeded" };
   }
   return { valid: true, destination: path[path.length - 1] ?? current };
 }
@@ -332,6 +332,33 @@ export function findStage1Path(startId: string, targetId: string): string[] | nu
   return path;
 }
 
+function findObjectivePathWithinRange(startId: string, targetId: string): string[] | null {
+  if (!LONG_WIND_V01.nodes.some((node) => node.id === startId) ||
+      !LONG_WIND_V01.nodes.some((node) => node.id === targetId)) return null;
+  if (startId === targetId) return [startId];
+
+  const queue: string[][] = [[startId]];
+  const visited = new Set<string>([startId]);
+  while (queue.length > 0) {
+    const path = queue.shift();
+    if (!path) continue;
+    if (path.length - 1 >= OBJECTIVE_MAX_EDGES_PER_ACTION) continue;
+    const current = path[path.length - 1];
+    if (!current) continue;
+
+    for (const edge of LONG_WIND_V01.edges) {
+      if (edge.from !== current && edge.to !== current) continue;
+      const next = edge.from === current ? edge.to : edge.from;
+      if (visited.has(next)) continue;
+      const nextPath = [...path, next];
+      if (next === targetId) return nextPath;
+      visited.add(next);
+      queue.push(nextPath);
+    }
+  }
+  return null;
+}
+
 export function getStage1LegalActions(state: Stage1MatchState): Stage1Action[] {
   if (state.finished) return [];
   const player = state.activePlayer;
@@ -352,7 +379,7 @@ export function getStage1LegalActions(state: Stage1MatchState): Stage1Action[] {
   for (const teamIndex of [0, 1] as const) {
     const current = state.teams[player][teamIndex];
     for (const node of LONG_WIND_V01.nodes) {
-      const path = findStage1Path(current, node.id);
+      const path = findObjectivePathWithinRange(current, node.id);
       if (!path) continue;
       const checked = validateObjectivePath(state, player, teamIndex, path);
       if (checked.valid) actions.push({ type: "move-survey-team", teamIndex, path });
@@ -371,5 +398,6 @@ export function getStage1Winner(
 }
 
 export const STAGE1_MATCH_ROUNDS = MATCH_ROUNDS;
-export const STAGE1_OBJECTIVE_MOVE_BUDGET = OBJECTIVE_MOVE_BUDGET;
+export const STAGE1_OBJECTIVE_MAX_EDGES_PER_ACTION = OBJECTIVE_MAX_EDGES_PER_ACTION;
+export const STAGE1_RULESET_VERSION = "0.2.0";
 export const STAGE1_PLAYERS = PLAYERS;

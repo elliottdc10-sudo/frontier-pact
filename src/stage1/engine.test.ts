@@ -71,27 +71,28 @@ describe("Stage 1 experimental rules engine", () => {
     expect(getStage1ActiveRouteNetwork(state, "west").edges.size).toBe(1);
   });
 
-  it("allows a one-action central objective move but rejects a two-edge flank cost above budget", () => {
-    let state = createStage1Match("objective");
-    const flank = applyStage1Action(state, {
-      type: "move-survey-team",
-      teamIndex: 0,
-      path: ["start-west", "west-north", "measure-north"],
-    });
-    expect(flank.applied).toBe(false);
-    if (!flank.applied) expect(flank.reason).toBe("movement-budget-exceeded");
+  it("allows two-edge access to all three objectives and rejects paths longer than two edges", () => {
+    const objectivePaths = [
+      ["start-west", "west-north", "measure-north"],
+      ["start-west", "west-center", "open-measure"],
+      ["start-west", "west-south", "measure-south"],
+    ];
+    for (const path of objectivePaths) {
+      const result = applyStage1Action(createStage1Match("objective"), {
+        type: "move-survey-team",
+        teamIndex: 0,
+        path,
+      });
+      expect(result.applied).toBe(true);
+    }
 
-    state = apply(state, {
+    const tooLong = applyStage1Action(createStage1Match("objective"), {
       type: "move-survey-team",
       teamIndex: 0,
-      path: ["start-west", "west-center", "open-measure"],
+      path: ["start-west", "west-north", "measure-north", "open-measure"],
     });
-    state = apply(state, {
-      type: "move-survey-team",
-      teamIndex: 0,
-      path: ["start-east", "east-center", "open-measure"],
-    });
-    expect(state.scores).toEqual({ west: 0, east: 0 });
+    expect(tooLong.applied).toBe(false);
+    if (!tooLong.applied) expect(tooLong.reason).toBe("movement-range-exceeded");
   });
 
   it("scores exclusive objective access and not shared presence", () => {
@@ -149,8 +150,14 @@ describe("Stage 1 experimental rules engine", () => {
     const route = getStage1LegalActions(createStage1Match("route"));
     expect(route).toHaveLength(3);
     const objective = getStage1LegalActions(createStage1Match("objective"));
-    expect(objective.some((action) => action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === "open-measure")).toBe(true);
-    expect(objective.some((action) => action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === "measure-north")).toBe(false);
+    for (const objectiveId of ["measure-north", "open-measure", "measure-south"]) {
+      const move = objective.find((action) =>
+        action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === objectiveId);
+      expect(move).toBeDefined();
+      if (move?.type === "move-survey-team") {
+        expect(move.path.length - 1).toBeLessThanOrEqual(2);
+      }
+    }
   });
 
   it("finds deterministic shortest paths and returns null for unknown nodes", () => {
