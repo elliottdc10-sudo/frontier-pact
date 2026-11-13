@@ -62,15 +62,17 @@ Do not test all combinations at once. First compare all three control models on 
 
 Use the exact [The Long Wind Greybox v0.1](../../docs/maps/LONG_WIND_GREYBOX_V0_1.md) graph for all Stage 1 candidates. Its node/edge IDs and abstract weights are fixed for a matched comparison. The topology workbench at [map-workbench.html](../../map-workbench.html) is an inspection aid, not a rules engine. A map revision requires a new version and a documented decision about whether earlier sessions remain comparable.
 
-## 5. Active Stage 1 packet version
+## 5. Rules-readiness prerequisite
+
+The first structural dry-run is recorded in [Stage 1 Rules Readiness and Structural Dry-Run](STAGE1_DRY_RUN_AND_RULES_READINESS.md). Its initial audit found that the conceptual descriptions were incomplete and that a naive shared-marker implementation made the three labels mechanically isomorphic. That finding predates the executable packets below.
+
+### Active Stage 1 packet version
 
 The active candidate set is **Stage 1 Rules Packet v0.2.0**. See [the v0.2 packet index](rules/README.md) for the three active packets and [the v0.2 crosswalk](rules/STAGE1_RULES_PACKET_CROSSWALK_V0_2.md) for their shared contract. The v0.1 packets remain historical references and are not silently rewritten.
 
 In Objective Access v0.2, one survey-team action may traverse at most two graph edges. The Long Wind edge weights remain abstract topology-analysis metadata and do not act as movement points. Keep this rule version fixed during any matched comparison.
 
-## 6. Rules-readiness prerequisite
-
-The first structural dry-run is recorded in [Stage 1 Rules Readiness and Structural Dry-Run](STAGE1_DRY_RUN_AND_RULES_READINESS.md). It found that the current candidate descriptions are conceptual rather than executable. A naive shared-marker implementation makes region, route, and objective labels mechanically isomorphic. Do not recruit participants or claim a matched comparison until each candidate has complete legal actions, state transitions, control and tie rules, scoring, terminal conditions, and adversarial scenario coverage.
+Before human sessions, two independent reviewers must execute each active packet and S1–S10 without inventing rules, identify any unresolved ambiguity, and confirm the same map and experiment controls are used.
 
 ## 6. The three paper prototypes
 
@@ -211,7 +213,7 @@ Primary questions:
 
 Do not give high ground an automatic combat bonus. Test elevation as visible geography first. Add functional height only as a separate experiment with an explicit, symmetric rule.
 
-## 7. Minimal paper materials
+## 8. Minimal paper materials
 
 Prepare:
 - one printed map and a digital copy;
@@ -226,7 +228,7 @@ Prepare:
 
 The map and route overlay must use the same IDs. Never let the test facilitator rely on a private rule that the player cannot see or infer.
 
-## 8. Rules to keep identical across early comparisons
+## 9. Rules to keep identical across early comparisons
 
 To make a fair comparison:
 - use two players;
@@ -240,7 +242,7 @@ To make a fair comparison:
 
 The exact number of commitments, scoring values, and match rounds should be set in the prototype sheet before the session. They are adjustable test parameters, not final game balance values. Do not quietly change them between players.
 
-## 9. Session structure
+## 10. Session structure
 
 ### Before the match
 - Explain the goal and controls.
@@ -274,7 +276,7 @@ Ask:
 
 Ask the loser and winner separately where possible. A polite claim that the game was fun is weaker evidence than a player being able to name a new strategy they want to test.
 
-## 10. Metrics and definitions
+## 11. Metrics and definitions
 
 | Metric | How to record it | What it helps diagnose |
 |---|---|---|
@@ -291,9 +293,9 @@ Ask the loser and winner separately where possible. A polite claim that the game
 
 Do not collapse these into one score during early testing. A game can have high action diversity but poor clarity, or high win balance but weak rematch interest.
 
-## 11. Analysis method
+## 12. Analysis method
 
-### 10.1 Qualitative coding
+### 12.1 Qualitative coding
 
 Tag each observed decision as:
 - route commitment;
@@ -311,7 +313,7 @@ Tag each observed decision as:
 
 This creates a useful record of what players actually did rather than relying only on post-game opinions.
 
-### 10.2 Comparative analysis
+### 12.2 Comparative analysis
 
 Compare prototypes by:
 - decision diversity;
@@ -326,7 +328,7 @@ Use multiple starting-seat and map orientations. Separate first-time player beha
 
 Do not claim statistical significance from a tiny pilot. Use the paper phase to discover rule problems, improve the test, and decide which candidate deserves a larger controlled study.
 
-## 12. Kill or redesign criteria
+## 13. Kill or redesign criteria
 
 Stop or redesign a candidate when:
 - one opening action or route consistently dominates all reasonable responses;
@@ -350,7 +352,7 @@ A candidate can continue when:
 
 These are qualitative gates. Numeric thresholds should be pre-registered only after pilot data establishes a baseline and the team knows which measures are stable enough to compare.
 
-## 13. Adversarial test scripts
+## 14. Adversarial test scripts
 
 Run explicit scenarios with players or facilitator-controlled opponents:
 
@@ -365,7 +367,7 @@ Run explicit scenarios with players or facilitator-controlled opponents:
 9. **Visual art overlay:** add realistic art while keeping graph data unchanged. Do players infer the same routes?
 10. **Resolution explanation:** show a short replay of a key action. Can a spectator explain the outcome?
 
-## 14. Digital greybox exit requirements
+## 15. Digital greybox exit requirements
 
 Do not commission detailed art or implement online multiplayer until the paper phase produces:
 - one provisional control model;
@@ -380,7 +382,7 @@ Do not commission detailed art or implement online multiplayer until the paper p
 
 Then build a local deterministic simulator and greybox. Keep the same experiment measures from paper tests so results can be compared across formats.
 
-## 15. Required experiment record
+## 16. Required experiment record
 
 For each test, record:
 - experiment ID and date;
@@ -402,7 +404,7 @@ For each test, record:
 
 A test without a fixed rules sheet is not comparable to another test. A test without a record is a story, not evidence.
 
-## 16. What this program deliberately does not decide
+## 17. What this program deliberately does not decide
 
 This test program does not approve:
 - armies, troops, buildings, or combat;
