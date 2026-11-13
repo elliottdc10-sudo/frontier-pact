@@ -50,9 +50,15 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 - [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the historical playtest plan for the earlier separate concepts. Use it as archived concept research, not as the current implementation roadmap.
 - [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — corrected 13 November 2026 deterministic bot and simulation screening summary for the tested TOLL versions and ROOST physics parameter sweep.
 
-### Prototype lab artifact availability
+### Prototype lab artifacts and reproducibility
 
-The current main-branch tree contains the Prototype Lab Results summary and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. It does not contain the runnable research/prototypes directory, the raw CSV/JSON trial ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. The single segment does not establish that a full bundle is present. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting suite is runnable until the missing scripts, ledgers, and complete bundle are restored and verified.
+- [Complete TOLL/ROOST reproducible bundle](bundles/VORAVA_P0_LABS_REPRODUCIBLE_BUNDLE.zip) — source simulators, candidate-check runner, regression tests, detailed reports, raw CSV trial data, aggregate JSON summaries, and console logs.
+- [Bundle extraction/readme](bundles/README.md) — file inventory and restore instructions.
+- [Prototype run instructions](prototypes/README.md) — Python/NumPy setup, exact reproduction commands, and evidence limitations.
+- [TOLL P0 simulation report](reports/TOLL_P0_SIMULATION_REPORT.md) and [ROOST physics lab report](reports/ROOST_PHYSICS_LAB_REPORT.md) — full test methods, P0 disposition, assumptions, and next experiments.
+- [Prototype lab results summary](PROTOTYPE_LAB_RESULTS.md) — concise comparative scorecard.
+
+The raw trial records are part of the committed ZIP archive under `research/results/prototype-labs/`. The same bundle includes editable copies of the scripts, tests, and reports under `research/prototypes/` and `research/reports/`. Extracting it at the repository root restores these paths. These are automated bot/simulation results; human first-action, comprehension, movement-prediction, loss-sentence, spectator, and rematch gates remain open.
 
 ## Original research preserved separately
 
