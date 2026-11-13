@@ -1242,61 +1242,57 @@ Sweep parameter sets systematically. For every set, run hundreds or thousands of
 
 
 
-## 18.5 TOLL paper-prototype simulation: first P0 screening (13 November 2026)
+## 18.5 TOLL paper-prototype simulation: corrected automated P0 pass (13 November 2026)
 
-**Evidence status:** deterministic bot tournament, not a human paper session. Full summary: [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md).
+**Evidence status:** deterministic bot tournament, not a human paper session. Full summary: [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md); detailed scripts and data are archived in [prototypes/](prototypes/README.md) and the [reproducible ZIP bundle](bundles/VORAVA_P0_LABS_BUNDLE.zip).
 
-A Python harness ran **2,000 matches**: 1,000 under each of the two separate rules interpretations documented in section 11.3. Five archetypes (hoarder, aggressor, spreader, pattern-reader, randomized) were paired across all 25 combinations, with 40 seeds per pairing per model. Start purse was 12; +4 income was credited before rounds 2–12; no more than three junctions could receive positive bids per player; every bid was spent. The symmetric board had seven junctions valued 1, 1, 3, 2, 2, 1, 1.
+The corrected harness ran **2,000 matches**, 1,000 under each of the two distinct rules interpretations in section 11.3. Five archetypes (hoarder, aggressor, spreader, pattern-reader, randomized) were paired across all 25 combinations, with 40 seeds per pairing per model. Each player began with 12 chips, received +4 income before rounds 2–12, could bid positively on at most three junctions, and paid every bid regardless of outcome. The symmetric board had seven junctions valued 1, 1, 3, 2, 2, 1, 1.
 
 | P0 measure | Model A: permanent one-time acquisition | Model B: recurring re-contestable control |
 |---|---:|---:|
 | Matches with a 3+ round dead-player streak | 0/1,000 | 0/1,000 |
 | Aggregate chips spent / score paid | 2.009:1 | 1.303:1 |
-| Player-rounds spending ≤20% of purse | 33.8% | 23.7% |
-| Player-rounds spending ≥50% of purse | 21.8% | 25.1% |
+| Player-rounds spending ≤20% of starting purse | 33.8% | 23.7% |
+| Player-rounds spending ≥50% of starting purse | 21.8% | 25.1% |
 | First meaningful action under 30 seconds | Not measured | Not measured |
 | Three rounds without a rules dispute | Not measured | Not measured |
-| Mean match length | 3.09 rounds | 5.619 rounds |
+| Mean match length | 3.090 rounds | 5.619 rounds |
 | Full-board exhaustion before round 12 | 100% | 0% |
-| Aggressor archetype win share | 63.0% | 79.25% |
+| Aggressor archetype win share | 63.0% | 79.2% |
 
-**Model A fails the intended match structure:** every match captures all seven nodes, ending after 3.09 rounds on average. The board cannot supply the proposed 12-round acquisition loop. The spend/prize ratio is near the low end of the 2–5× single-prize all-pay reference from the economic research, but that does not rescue the structural failure.
+The "dead player" proxy is purse below two chips plus no meaningful one-chip target under a previous-opponent-bid heuristic. It is not a human-agency measure. The low-spend and high-spend thresholds reveal both spending tails but do not constitute a formal statistical test of bimodality.
 
-**Model B fails the strategy-dominance screen:** the aggressor wins 79.25% of its appearances, above the provisional 70% warning threshold. Its 1.303:1 spend-to-score ratio is below the single-prize reference, although recurring control payouts make the comparison imperfect.
+**Model A diagnosis:** every match captures all seven nodes, ending after 3.09 rounds on average. The current objective supply cannot support the proposed 12-round loop. Its spend/prize ratio sits within the 2–5× single-prize all-pay lab reference, but the depleted board structure is a hard failure.
 
-The dead-player proxy was purse below two chips plus no meaningful one-chip target under a previous-opponent-bid heuristic. Neither model recorded a dead round under this definition. The hoard/overspend thresholds (≤20% and ≥50% of starting purse) reveal both spending tails, but do not constitute a formal statistical test of bimodality.
+**Model B diagnosis:** recurring control avoids permanent board depletion, but the aggressive archetype wins 79.2% of appearances, above the provisional 70% dominance warning. Its 1.303:1 spend/score ratio is not directly comparable with a single-prize all-pay contest because the model pays recurring score.
 
-**P0 disposition:** no-go on either current rules configuration. Preserve the models as separate alternatives. Repair the six rule decisions in section 2.1 of the playtest plan; increase/replenish Model A's objective supply or revise its end structure; reduce Model B recurring score and/or introduce a consistently defined holding cost. Then rerun the same tournament. Human first-action and comprehension gates still require 5–8 first-time participants.
+**P0 disposition: no-go on both current TOLL configurations.** Keep the models separate. Rework Model A's objective supply or end structure. For Model B, revise recurring score and/or define a holding cost, then rerun the same tournament. First-action time and rules comprehension still require first-time human participants.
 
-## 18.6 ROOST physics lab: candidate band, but not full readability (13 November 2026)
+## 18.6 ROOST physics lab: dynamics-only band, no viable gameplay band (13 November 2026)
 
-**Evidence status:** deterministic software prototype and bot diagnostics, not human prediction testing or a rendered UI.
+**Evidence status:** deterministic software prototype and bot diagnostics, not human prediction testing or a production renderer. Full assumptions and data are in [ROOST Physics Lab Report](prototypes/ROOST_PHYSICS_LAB_REPORT.md).
 
-The baseline used 48 boids in a 400 × 240 arena, a fixed 0.1-second timestep, 60 steps per six-second reveal, neighbor radius 34, Gaussian token influence radius 105, separation weight 1.25, alignment weight 0.45, Lure acceleration 7, two nests, two-boid attrition each round, a 12-round cap, and a 20-bank win condition. Lure/Scare forces were applied continuously during the reveal; same-cell stacks used diminishing returns controlled by an exponent.
+The provisional baseline used 48 boids in a 400 × 240 arena, fixed 0.1-second timestep, six-second reveal, neighbor radius 34, Gaussian token influence radius 105, separation weight 1.25, alignment weight 0.45, Lure acceleration 7, two nests, two-boid attrition per round, a 12-round cap, and a 20-bank win condition. The sweep crossed five cohesion values (1.80, 1.45, 1.10, 0.85, 0.60), three Scare strengths (5, 8, 11), and five stack exponents (0.78, 0.80, 0.82, 0.84, 0.86): **75 parameter cells**.
 
-The sweep crossed five cohesion values (1.80, 1.45, 1.10, 0.85, 0.60), three Scare strengths (5, 8, 11), and five stacking exponents (0.78, 0.80, 0.82, 0.84, 0.86): **75 parameter cells**. It ran 120 single-Scare split trials, 750 one-reveal stack-versus-spread bot trials, 90 ahead-of-motion versus centered-Lure trials, five repeated replay-hash checks, and one full-match ledger trace.
+The first screen found **13/75 dynamics-only cells** meeting its limited split/dissolution and two-policy stack/spread thresholds. This is not a playable band. The stricter tests found:
 
-**A physics candidate band exists: 13/75 cells** met the provisional thresholds of meaningful splits in at least 35% of split trials, dissolution in no more than 10%, neither tested stack/spread policy winning more than 70% of decisive outcomes, and boid-count conservation. One conservative starting cell from the coherent end is:
+- **0/75** cells passed the 24-token hotspot marker-overlap proxy.
+- **0/78** candidate full-match runs reached 20 banked boids; all 78 conserved the 48-boid ledger.
+- The 12 reference full matches banked zero boids.
+- **5/5** deterministic replay checks reproduced identical hashes.
+- The forward-Lure momentum diagnostic beat a centered Lure in **90/90 trials**, by 50.73 world units on average. Active opposing counter-placement was not included, so this is not proof of a dominant exploit.
 
-| Cohesion | Scare | Stack exponent | Good split | Dissolve | Stack vs spread |
-|---:|---:|---:|---:|---:|---:|
-| 1.80 | 8.0 | 0.82 | 62.5% | 0% | 6–4 |
+A separate stacking trade-off experiment at cohesion 1.80 / Scare 8 tested nine exponents. At 0.82, stack/spread scored 12–8 and six full matches banked zero. At 0.83, it scored 14–6 with zero banking. At 0.84, stack won 18–2 and banking started, but stack was already dominant. At 0.95, five of six full matches reached 20 banked, but stack won all 20 one-reveal control trials. **No setting met both objective delivery and counterplay.** The 24-token geometric proxy produced 0–8.3% marker overlap for distributed sectors and 75–95.8% for all tokens at one hotspot.
 
-Other candidate rows reached 75–87.5% split rates without dissolution, but the higher-cohesion cell is the safer baseline for continuing from the coherent side of the sweep.
+The corrected code also fixes an origin-attraction bug affecting boids with no neighbors, counts isolated boids rather than small components, alternates stack/spread seats in full-match tests, and reconciles momentum trial metadata. The NumPy reference and Numba integrator match within numerical tolerance in regression tests.
 
-**The full readability proxy did not pass:** no cell met the extra 24-token hotspot marker-overlap limit of 35%. Distributed sector placement had only 0–8.3% marker overlap, while the worst-case all-on-one-hotspot arrangement had 75–95.8%. This is a geometric UI stress proxy, not a rendered screenshot test. It points toward explicit stack/cluster rendering and placement rules for dense FFA hotspots.
+**P0 disposition: no-go for human PvP.** Keep this as a physics research baseline only. Make objective banking possible during a reveal, add active counter-Lure/Scare policies, test cluster rendering at actual UI zoom levels, and extend seeded full-match checks before recruiting human predictors.
 
-The ahead-of-heading Lure beat a centered Lure in **90/90 trials**, with mean centroid-displacement advantage of 50.73 world units. This confirms a strong momentum effect in the simplified setup; because the test did not include active opposing counter-placement, it does not yet prove a dominant exploit. Add counter-Lure and Scare responses before deciding whether to tune it down.
+## 18.7 Comparative decision after the corrected labs
 
-The one-reveal stack-versus-spread tests banked **zero boids across 750 trials**. One 12-round full-match trace banked 10, attrited 24, and retained 14 active boids; the ledger conserved all 48, but the 20-bank end condition was not reached. Thus split behavior and deterministic replay are promising, while objective delivery remains a failed/unresolved P0 check. Five of five repeated traces produced identical hashes.
+The current evidence does not select either concept. TOLL's two models fail for different reasons: Model A exhausts its board, while Model B is dominated by aggressive bidding in the tested bot population. ROOST demonstrates deterministic, tunable flock dynamics but no combined score-delivery and counterplay parameter cell.
 
-**P0 disposition:** keep the physics workstream alive, but do not advance to human PvP yet. Make an understandable bank possible during a reveal; measure first-bank time and bank rate per round; add active counter-placement bot strategies; stress-test 24-token grouping at real interface zoom levels; and expand full-match seeds. Human forecast accuracy remains untested.
-
-## 18.7 Comparative decision after the first automated labs
-
-The new evidence does not justify selecting TOLL or ROOST as the final game. TOLL is cheaper to paper-test but both current rule variants fail a structural or dominance screen. ROOST has a candidate physics band and deterministic replay, but the current control policies do not bank during a reveal and the 24-token hotspot proxy remains unreadable.
-
-These are **engineering screens**, not proof of fun, fairness, or player retention. Keep the concepts separate. The next valid comparison requires repaired TOLL rules, an ROOST bank/counterplay pass, then moderated first-time human sessions using the existing loss-sentence, prediction, comprehension, and rematch instruments.
+These are engineering screens, not proof of fun, human balance, or retention. Keep ROOST and TOLL separate. The next valid comparison requires corrected TOLL rules, a ROOST objective-delivery/counterplay pass, and then moderated first-time human sessions using the existing comprehension, prediction, loss-sentence, and rematch instruments.
 
 # 19. Master bibliography and source index
 
