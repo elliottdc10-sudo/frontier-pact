@@ -11,7 +11,7 @@ import type {
 
 const PLAYERS: readonly Stage1Player[] = ["west", "east"];
 const MATCH_ROUNDS = 12;
-const OBJECTIVE_MOVE_BUDGET = 2.0;
+const OBJECTIVE_MAX_EDGES_PER_ACTION = 2;
 const WEST_START = "start-west";
 const EAST_START = "start-east";
 
@@ -172,7 +172,7 @@ function validateObjectivePath(
     }
   }
 
-  let totalWeight = 0;
+  let traversedEdges = 0;
   for (let index = 1; index < path.length; index += 1) {
     const from = path[index - 1];
     const to = path[index];
@@ -182,10 +182,10 @@ function validateObjectivePath(
       (candidate.from === to && candidate.to === from),
     );
     if (!edge) return { valid: false, reason: "path-uses-missing-edge" };
-    totalWeight += edge.weight;
+    traversedEdges += 1;
   }
-  if (totalWeight > OBJECTIVE_MOVE_BUDGET + 0.000001) {
-    return { valid: false, reason: "movement-budget-exceeded" };
+  if (traversedEdges > OBJECTIVE_MAX_EDGES_PER_ACTION) {
+    return { valid: false, reason: "movement-range-exceeded" };
   }
   return { valid: true, destination: path[path.length - 1] ?? current };
 }
@@ -296,5 +296,5 @@ export function getStage1Winner(
 }
 
 export const STAGE1_MATCH_ROUNDS = MATCH_ROUNDS;
-export const STAGE1_OBJECTIVE_MOVE_BUDGET = OBJECTIVE_MOVE_BUDGET;
+export const STAGE1_OBJECTIVE_MAX_EDGES_PER_ACTION = OBJECTIVE_MAX_EDGES_PER_ACTION;
 export const STAGE1_PLAYERS = PLAYERS;
