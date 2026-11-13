@@ -153,7 +153,7 @@ function runMapWorkbenchSmokeTest(): void {
   const northNode = mapElement.querySelector<SVGGElement>('[data-node-id="measure-north"]');
   const centralNode = mapElement.querySelector<SVGGElement>('[data-node-id="open-measure"]');
   const initialSelection = selectedNodeId === "open-measure";
-  northNode?.click();
+  northNode?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   const mouseSelection = selectedNodeId === "measure-north";
   centralNode?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
   const keyboardSelection = selectedNodeId === "open-measure";
