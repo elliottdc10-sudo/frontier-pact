@@ -11,6 +11,7 @@ These instructions apply to every coding assistant and contributor working in th
 - **World and naming source of truth:** [VORAVA World Identity](docs/VORAVA_WORLD_IDENTITY.md).
 - **Research source of truth:** [Research Archive](research/README.md), [Master Game Design Dossier](research/MASTER_GAME_DESIGN_DOSSIER.md), and [Engineering Research](research/ENGINEERING_RESEARCH.md).
 - **Engineering sequence:** [Build Roadmap](docs/BUILD_ROADMAP.md). Follow its phase gates; do not jump straight to reinforcement learning, a production multiplayer stack, or a new rendering engine.
+- **Mode and theme candidates:** [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) and [Mode Portfolio Candidates](docs/MODE_PORTFOLIO_CANDIDATES.md). Treat these as research, not approved rules. Keep ROOST, TOLL, Frontier Pact, and FRACTURE as separate core-loop experiments until a design decision explicitly selects one.
 - **Decision status:** see [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md). Exact core gameplay is not locked.
 
 ## Non-negotiable design discipline
