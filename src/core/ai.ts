@@ -90,6 +90,8 @@ export function takeLegacyAiTurn(state: MatchState, faction: AiFactionId): Legac
       to: destination.id,
       owner: faction,
       units: send,
+      // New orders are created after the tick's existing marches resolve.
+      // They therefore receive the same two full subsequent ticks as player orders.
       eta: 2,
     });
     events.push({

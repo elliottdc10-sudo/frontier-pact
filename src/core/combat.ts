@@ -49,7 +49,9 @@ function resolveArrival(state: MatchState, march: PendingMarch): LegacyCombatEve
     const remaining = march.units - defense;
     const previousOwner = destination.owner;
     destination.owner = march.owner;
-    destination.units = Math.max(2, Math.floor(remaining * 0.72));
+    // Defense already includes troop count and fort/capital bonuses. Keep
+    // survivors as the literal troop remainder, without a second multiplier.
+    destination.units = remaining;
     destination.fort = Math.max(0, destination.fort - 1);
     destination.depot = false;
 
@@ -62,7 +64,11 @@ function resolveArrival(state: MatchState, march: PendingMarch): LegacyCombatEve
     };
   }
 
-  destination.units = Math.max(1, Math.floor(defense - march.units * 0.65));
+  // Forts and capitals absorb attack strength before troops are lost.
+  // Defensive bonuses are not troops and must not inflate survivor counts.
+  const defensiveBonus = destination.fort * 9 + (destination.capital ? 24 : 0);
+  const damageToGarrison = Math.max(0, march.units - defensiveBonus);
+  destination.units = Math.max(0, destination.units - damageToGarrison);
   return {
     type: "attack-repelled",
     faction: march.owner,

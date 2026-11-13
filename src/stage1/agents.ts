@@ -75,16 +75,38 @@ function frontierValue(
   const isObjective = node?.kind === "objective";
   const ownAtDestination = before.teams[player].includes(destination ?? "");
   const enemyAtDestination = before.teams[other(player)].includes(destination ?? "");
-  const pathCost = action.path.slice(1).reduce((sum, id, index) => {
-    const from = action.path[index];
-    const edge = LONG_WIND_V01.edges.find((candidate) =>
-      (candidate.from === from && candidate.to === id) || (candidate.to === from && candidate.from === id));
-    return sum + (edge?.weight ?? 0);
-  }, 0);
+  const hopDistance = (start: string, targets: readonly string[]): number => {
+    const targetSet = new Set(targets);
+    if (targetSet.has(start)) return 0;
+    const queue: { id: string; distance: number }[] = [{ id: start, distance: 0 }];
+    const visited = new Set<string>([start]);
+    while (queue.length > 0) {
+      const current = queue.shift();
+      if (!current) break;
+      for (const edge of LONG_WIND_V01.edges) {
+        const next = edge.from === current.id ? edge.to : edge.to === current.id ? edge.from : null;
+        if (!next || visited.has(next)) continue;
+        if (targetSet.has(next)) return current.distance + 1;
+        visited.add(next);
+        queue.push({ id: next, distance: current.distance + 1 });
+      }
+    }
+    return Number.POSITIVE_INFINITY;
+  };
+  const availableObjectives = LONG_WIND_V01.nodes
+    .filter((candidate) => candidate.kind === "objective")
+    .map((candidate) => candidate.id)
+    .filter((id) => !before.teams[player].includes(id) || before.teams[other(player)].includes(id));
+  const start = action.path[0] ?? "";
+  const destinationHopDistance = hopDistance(destination ?? "", availableObjectives);
+  const originHopDistance = hopDistance(start, availableObjectives);
+  const approachGain = Number.isFinite(originHopDistance) && Number.isFinite(destinationHopDistance)
+    ? originHopDistance - destinationHopDistance
+    : 0;
   return (afterScore - beforeScore) * 10
     + (isObjective && !ownAtDestination ? 2 : 0)
     + (isObjective && enemyAtDestination ? 1 : 0)
-    - pathCost * 0.05;
+    + approachGain * 0.5;
 }
 
 function chooseByValue(

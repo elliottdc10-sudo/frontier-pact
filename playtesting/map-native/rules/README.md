@@ -1,18 +1,19 @@
 # Stage 1 control-model rules packets
 
-**Status:** three complete experimental hypotheses; none is an approved VORAVA ruleset.
+**Active comparison set:** v0.2.0  
+**Status:** three experimental hypotheses; none is an approved VORAVA ruleset.
 
-These packets operationalize three mechanically distinct ways to make the Long Wind map strategically relevant. They share the same map version, player count, full-information baseline, turn cadence, match length, and normalized scoring ceiling. They deliberately differ in the state being controlled and the action grammar.
+The v0.2.0 set is the active candidate set for future matched evaluation. The original v0.1 packets remain in this folder as historical records and must not be silently rewritten or used as if they described v0.2.
 
-## Packets
+## Active v0.2 packets
 
-1. [Region Control v0.1](REGION_CONTROL_RULES_V0_1.md) — persistent influence on strategic nodes; expansion and reinforcement determine regional control.
-2. [Route Control v0.1](ROUTE_CONTROL_RULES_V0_1.md) — persistent influence on graph edges; only routes connected to a player's start through controlled edges score.
-3. [Objective Access v0.1](OBJECTIVE_ACCESS_RULES_V0_1.md) — two mobile survey teams contest temporary access to three public objectives; there is no persistent node or edge ownership.
+1. [Region Control v0.2](REGION_CONTROL_RULES_V0_2.md) — persistent influence on strategic nodes; mechanics are unchanged from v0.1 and re-issued under the matched v0.2 set.
+2. [Route Control v0.2](ROUTE_CONTROL_RULES_V0_2.md) — persistent influence on graph edges; only routes connected to a player's start through controlled edges score. Mechanics are unchanged from v0.1 and re-issued under the matched v0.2 set.
+3. [Objective Access v0.2](OBJECTIVE_ACCESS_RULES_V0_2.md) — two mobile survey teams per player contest temporary access to three public objectives. A team may traverse at most two graph edges per action. Abstract edge weights are not movement costs.
 
-The [deterministic engine](../../../src/stage1/README.md) executes these packets for reproducible dry-runs.
+See the [v0.2 packet crosswalk](STAGE1_RULES_PACKET_CROSSWALK_V0_2.md) for the matched comparison contract. The [v0.1 crosswalk](STAGE1_RULES_PACKET_CROSSWALK.md) and individual v0.1 packets are retained for historical traceability.
 
-See the [Stage 1 Packet Crosswalk](STAGE1_RULES_PACKET_CROSSWALK.md) for a side-by-side contract and the [paper-test program](../MAP_NATIVE_PAPER_TEST_PROGRAM.md) for matched evaluation.
+The [deterministic Stage 1 engine](../../../src/stage1/README.md) implements the active v0.2 movement rule and executes reproducible dry-runs.
 
 ## Shared experimental controls
 
@@ -22,7 +23,7 @@ See the [Stage 1 Packet Crosswalk](STAGE1_RULES_PACKET_CROSSWALK.md) for a side-
 - Every model has a maximum of 36 score units available per round and 432 across 12 rounds.
 - All outcomes are deterministic and resolved immediately after the acting player's action.
 - A tie after round 12 is a draw. No overtime or sudden-death rule is added.
-- The map graph and its weights are frozen during a matched comparison. Changing the map version invalidates direct comparisons unless the change is explicitly stratified.
+- The map graph and its abstract weight metadata are frozen during a matched comparison. **No v0.2 packet interprets edge weights as movement costs**; objective-team movement counts graph edges only. Changing the map version invalidates direct comparisons unless the change is explicitly stratified.
 
 ## Participant care and data minimization
 
@@ -30,6 +31,6 @@ Playtests must be voluntary. Explain the activity and allow anyone to stop witho
 
 ## Interpretation rule
 
-The packets are designed to be testable, not to guarantee fun. Bot or facilitator dry-runs can identify ambiguity and obvious exploits; they cannot establish human enjoyment, fairness, comprehension, or rematch intent. No model advances without the packet gate, scenario coverage, and human evidence described in the paper-test program.
+The packets are designed to be testable, not to guarantee fun. Automated dry-runs can identify ambiguity and obvious exploits; they cannot establish human enjoyment, fairness, comprehension, or rematch intent. No model advances without the packet gate, scenario coverage, and human evidence described in the paper-test program.
 
 Packet structure and shared controls are checked by `python scripts/verify_stage1_rules_packets.py` in CI.

@@ -7,7 +7,7 @@ import {
   getStage1LegalActions,
   getStage1RegionController,
   STAGE1_MATCH_ROUNDS,
-  STAGE1_OBJECTIVE_MOVE_BUDGET,
+  STAGE1_OBJECTIVE_MAX_EDGES_PER_ACTION,
 } from "../stage1/engine";
 import type { Stage1Action, Stage1MatchState, Stage1Model, Stage1Player } from "../stage1/types";
 
@@ -61,14 +61,9 @@ function nodeLabel(nodeId: string): string {
 function actionLabel(action: Stage1Action): string {
   if (action.type === "place-region-influence") return `Place influence · ${nodeLabel(action.regionId)}`;
   if (action.type === "place-route-influence") return `Claim route · ${edgeLabel(action.edgeId)}`;
-  const pathCost = action.path.slice(1).reduce((sum, id, index) => {
-    const previous = action.path[index];
-    const edge = LONG_WIND_V01.edges.find((candidate) =>
-      (candidate.from === previous && candidate.to === id) || (candidate.to === previous && candidate.from === id));
-    return sum + (edge?.weight ?? 0);
-  }, 0);
+  const pathEdges = Math.max(0, action.path.length - 1);
   const destination = action.path[action.path.length - 1] ?? "";
-  return `Move Team ${action.teamIndex + 1} · ${nodeLabel(destination)} (${pathCost.toFixed(2)})`;
+  return `Move Team ${action.teamIndex + 1} · ${nodeLabel(destination)} (${pathEdges} graph edge${pathEdges === 1 ? "" : "s"})`;
 }
 function recordAction(action: Stage1Action, actor: Stage1Player, round: number): void {
   actionLog.unshift(`R${round} · ${actor.toUpperCase()} · ${actionLabel(action)}`);
@@ -82,7 +77,7 @@ function resetMatch(): void {
     ? "Choose one legal region action. The opponent acts immediately afterward."
     : model === "route"
       ? "Choose one legal route touching your connected network."
-      : "Choose one of your teams, then select a destination within the movement budget.";
+      : "Choose one of your teams, then select a destination within two connected graph edges.";
   render();
 }
 function setModel(next: Stage1Model): void {
@@ -95,8 +90,9 @@ function setModel(next: Stage1Model): void {
     ? "SELECT A REGION TO PLACE ONE INFLUENCE MARKER"
     : model === "route"
       ? "SELECT A ROUTE TOUCHING YOUR CONNECTED NETWORK"
-      : "SELECT A DESTINATION WITHIN 2.00 ROUTE-COST UNITS";
+      : "SELECT A DESTINATION WITHIN 2 GRAPH EDGES";
   $("team-controls").hidden = model !== "objective";
+  $("route-network-legend").hidden = model !== "route";
   resetMatch();
 }
 function chooseAction(action: Stage1Action): void {
@@ -128,7 +124,7 @@ function selectNode(nodeId: string): void {
     const action = getStage1LegalActions(state).find((item) =>
       item.type === "move-survey-team" && item.teamIndex === selectedTeam && item.path[item.path.length - 1] === nodeId);
     if (action) chooseAction(action);
-    else { message = `That destination is outside Team ${selectedTeam + 1}'s movement budget.`; render(); }
+    else { message = `That destination is beyond Team ${selectedTeam + 1}'s two-edge movement range.`; render(); }
   }
 }
 function selectEdge(edgeId: string): void {
@@ -151,17 +147,66 @@ function renderMap(): void {
     const a = nodePosition(edge.from);
     const b = nodePosition(edge.to);
     let edgeClass = `edge ${edge.band}`;
+    let routeOwner: Stage1Player | null = null;
+    let routeActive = false;
+    let routeStatus: "active" | "dormant" | "contested" | "neutral" = "neutral";
+    let west = 0;
+    let east = 0;
+
     if (model === "route") {
       const index = LONG_WIND_V01.edges.findIndex((item) => item.id === edge.id);
-      const west = state.routeInfluence.west[index] ?? 0;
-      const east = state.routeInfluence.east[index] ?? 0;
-      if (west > east) edgeClass += " control-west";
-      else if (east > west) edgeClass += " control-east";
-      else if (west > 0 && east > 0) edgeClass += " contested";
+      west = state.routeInfluence.west[index] ?? 0;
+      east = state.routeInfluence.east[index] ?? 0;
+      if (west > east) {
+        routeOwner = "west";
+        routeActive = westNetwork?.edges.has(edge.id) ?? false;
+      } else if (east > west) {
+        routeOwner = "east";
+        routeActive = eastNetwork?.edges.has(edge.id) ?? false;
+      }
+
+      if (routeOwner) {
+        routeStatus = routeActive ? "active" : "dormant";
+        edgeClass += ` control-${routeOwner} route-${routeStatus}`;
+      } else if (west > 0 && east > 0) {
+        routeStatus = "contested";
+        edgeClass += " contested";
+      }
     }
-    const line = svg("line", { x1: String(a.x), y1: String(a.y), x2: String(b.x), y2: String(b.y), class: edgeClass });
+
+    const line = svg("line", {
+      x1: String(a.x),
+      y1: String(a.y),
+      x2: String(b.x),
+      y2: String(b.y),
+      class: edgeClass,
+    });
+    line.dataset.edgeId = edge.id;
+    line.setAttribute("aria-hidden", "true");
+    if (model === "route") {
+      line.dataset.routeOwner = routeOwner ?? "none";
+      line.dataset.routeStatus = routeStatus;
+      line.dataset.routeActive = String(routeActive);
+    }
     mapElement.append(line);
-    const hit = svg("line", { x1: String(a.x), y1: String(a.y), x2: String(b.x), y2: String(b.y), class: "edge-hit", tabindex: model === "route" ? "0" : "-1", role: model === "route" ? "button" : "presentation", "aria-label": edgeLabel(edge.id) });
+
+    const routeDescription = model !== "route"
+      ? edgeLabel(edge.id)
+      : routeOwner
+        ? `${routeOwner.toUpperCase()} controlled, ${routeActive ? "connected and included in scoring" : "dormant and excluded from scoring"}; West influence ${west}, East influence ${east}`
+        : routeStatus === "contested"
+          ? `contested; West influence ${west}, East influence ${east}`
+          : `unclaimed; West influence ${west}, East influence ${east}`;
+    const hit = svg("line", {
+      x1: String(a.x),
+      y1: String(a.y),
+      x2: String(b.x),
+      y2: String(b.y),
+      class: "edge-hit",
+      tabindex: model === "route" ? "0" : "-1",
+      role: model === "route" ? "button" : "presentation",
+      "aria-label": `${edgeLabel(edge.id)}. ${routeDescription}.`,
+    });
     hit.dataset.edgeId = edge.id;
     hit.addEventListener("click", () => selectEdge(edge.id));
     hit.addEventListener("keydown", (event) => {
@@ -171,13 +216,9 @@ function renderMap(): void {
       }
     });
     mapElement.append(hit);
-    if (model === "route") {
-      const index = LONG_WIND_V01.edges.findIndex((item) => item.id === edge.id);
-      const west = state.routeInfluence.west[index] ?? 0;
-      const east = state.routeInfluence.east[index] ?? 0;
-      if (west + east > 0) addText(mapElement, (a.x + b.x) / 2, (a.y + b.y) / 2 - 7, `W${west}:E${east}`, "edge-label");
-    } else if (model === "objective" && edge.band !== "cross-link") {
-      addText(mapElement, (a.x + b.x) / 2, (a.y + b.y) / 2 - 7, edge.weight.toFixed(2), "edge-label");
+
+    if (model === "route" && west + east > 0) {
+      addText(mapElement, (a.x + b.x) / 2, (a.y + b.y) / 2 - 7, `W${west}:E${east}`, "edge-label");
     }
   }
 
@@ -192,9 +233,18 @@ function renderMap(): void {
       if (controller) nodeClass += ` control-${controller}`;
       else if (west > 0 && east > 0) nodeClass += " contested";
     }
-    const group = svg("g", { class: nodeClass, transform: `translate(${x} ${y})`, tabindex: model === "route" ? "-1" : "0", role: "button", "aria-label": node.label });
+    const group = svg("g", {
+      class: nodeClass,
+      transform: `translate(${x} ${y})`,
+      tabindex: model === "route" ? "-1" : "0",
+      role: "button",
+      "aria-label": node.label,
+    });
     group.dataset.nodeId = node.id;
-    group.append(svg("circle", { class: "base", r: node.kind === "objective" ? "17" : node.kind === "start" ? "16" : "13" }));
+    group.append(svg("circle", {
+      class: "base",
+      r: node.kind === "objective" ? "17" : node.kind === "start" ? "16" : "13",
+    }));
     if (model === "region" && node.kind !== "start") {
       const index = LONG_WIND_V01.nodes.findIndex((item) => item.id === node.id);
       const west = state.regionInfluence.west[index] ?? 0;
@@ -206,7 +256,12 @@ function renderMap(): void {
         state.teams[player].forEach((position, teamIndex) => {
           if (position !== node.id) return;
           const offset = teamIndex === 0 ? -5 : 5;
-          const token = svg("circle", { cx: String(offset), cy: "-1", r: "5.5", class: `team-token ${player}` });
+          const token = svg("circle", {
+            cx: String(offset),
+            cy: "-1",
+            r: "5.5",
+            class: `team-token ${player}`,
+          });
           group.append(token);
         });
       }
@@ -220,10 +275,6 @@ function renderMap(): void {
       }
     });
     mapElement.append(group);
-  }
-  if (model === "route") {
-    void westNetwork;
-    void eastNetwork;
   }
 }
 function renderActions(): void {
@@ -281,7 +332,7 @@ function render(): void {
   $("team-1").setAttribute("aria-pressed", String(selectedTeam === 1));
   $("team-controls").hidden = model !== "objective";
   $("action-help").textContent = model === "objective"
-    ? `Team ${selectedTeam + 1} moves at most ${STAGE1_OBJECTIVE_MOVE_BUDGET.toFixed(2)} route-cost units per action.`
+    ? `Team ${selectedTeam + 1} moves at most ${STAGE1_OBJECTIVE_MAX_EDGES_PER_ACTION} graph edges per action.`
     : "Choose a highlighted map element or use the legal-action list.";
   renderMap();
   renderActions();
@@ -314,12 +365,32 @@ function runSmokeTest(): void {
   const regionAfterRound = state.round === 2 && state.scores.west === 4 && state.scores.east === 4;
 
   setModel("route");
-  const routeWest = mapElement.querySelector<SVGLineElement>('[data-edge-id="west-start-center"]');
+  const routeWest = mapElement.querySelector<SVGLineElement>('.edge-hit[data-edge-id="west-start-center"]');
   routeWest?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   const routeAfterWest = state.activePlayer === "east";
-  const routeEast = mapElement.querySelector<SVGLineElement>('[data-edge-id="east-center-start"]');
+  const routeEast = mapElement.querySelector<SVGLineElement>('.edge-hit[data-edge-id="east-center-start"]');
   routeEast?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   const routeAfterRound = state.round === 2 && state.scores.west === 2 && state.scores.east === 2;
+
+  // Cut West's connection to Open Measure and verify that its downstream claim becomes visibly dormant.
+  resetMatch();
+  const routeDenialSequence: Stage1Action[] = [
+    { type: "place-route-influence", edgeId: "west-start-center" },
+    { type: "place-route-influence", edgeId: "east-center-start" },
+    { type: "place-route-influence", edgeId: "west-to-open-measure" },
+    { type: "place-route-influence", edgeId: "open-measure-to-east" },
+    { type: "place-route-influence", edgeId: "open-measure-south" },
+    { type: "place-route-influence", edgeId: "west-to-open-measure" },
+  ];
+  for (const action of routeDenialSequence) chooseAction(action);
+  const activeRoute = mapElement.querySelector<SVGLineElement>('.edge[data-edge-id="west-start-center"]');
+  const dormantRoute = mapElement.querySelector<SVGLineElement>('.edge[data-edge-id="open-measure-south"]');
+  const dormantRouteHit = mapElement.querySelector<SVGLineElement>('.edge-hit[data-edge-id="open-measure-south"]');
+  const routeConnectivityVisible = activeRoute?.dataset.routeStatus === "active"
+    && dormantRoute?.dataset.routeOwner === "west"
+    && dormantRoute.dataset.routeStatus === "dormant"
+    && dormantRoute.classList.contains("route-dormant")
+    && (dormantRouteHit?.getAttribute("aria-label") ?? "").includes("dormant and excluded from scoring");
 
   setModel("objective");
   const objectiveWest = mapElement.querySelector<SVGGElement>('[data-node-id="open-measure"]');
@@ -328,7 +399,19 @@ function runSmokeTest(): void {
   const objectiveEast = mapElement.querySelector<SVGGElement>('[data-node-id="open-measure"]');
   objectiveEast?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   const objectiveAfterRound = state.round === 2 && state.scores.west === 0 && state.scores.east === 0;
-  const checks = { regionAfterWest, regionAfterRound, routeAfterWest, routeAfterRound, objectiveAfterWest, objectiveAfterRound };
+
+  const objectiveMovementCopy = $("map-instruction").textContent.includes("2 GRAPH EDGES") &&
+    $("action-help").textContent.includes("2 graph edges per action");
+  const checks = {
+    regionAfterWest,
+    regionAfterRound,
+    routeAfterWest,
+    routeAfterRound,
+    routeConnectivityVisible,
+    objectiveAfterWest,
+    objectiveAfterRound,
+    objectiveMovementCopy,
+  };
   const passed = Object.values(checks).every(Boolean);
   document.body.dataset.stage1Smoke = passed ? "pass" : "fail";
   document.body.dataset.stage1SmokeResults = encodeURIComponent(JSON.stringify(checks));

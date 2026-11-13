@@ -176,10 +176,10 @@ describe("Legacy Prototype v1 player commands", () => {
     const tickTwo = resolveLegacyMarchTick(tickOne);
     expect(tickTwo.marches).toHaveLength(0);
     expect(tickTwo.regions[1]?.owner).toBe("player");
-    expect(tickTwo.regions[1]?.units).toBe(18);
+    expect(tickTwo.regions[1]?.units).toBe(25);
   });
 
-  it("preserves the two-unit minimum survivor and removes a captured fort and depot", () => {
+  it("uses exact troop remainder on capture and removes a captured fort and depot", () => {
     const state = createLegacyV1State("duel");
     Object.assign(state.regions[1]!, {
       owner: "neutral",
@@ -191,10 +191,19 @@ describe("Legacy Prototype v1 player commands", () => {
     state.marches.push({ from: 0, to: 1, owner: "player", units: 20, eta: 1 });
     const resolved = resolveLegacyMarchTick(state);
     expect(resolved.regions[1]?.owner).toBe("player");
-    expect(resolved.regions[1]?.units).toBe(2);
+    expect(resolved.regions[1]?.units).toBe(1);
     expect(resolved.regions[1]?.fort).toBe(0);
     expect(resolved.regions[1]?.depot).toBe(false);
     expect(calculateLegacyDefense(state.regions[1]!)).toBe(19);
+  });
+
+  it("applies fortification damage before reducing actual defending troops", () => {
+    const state = createLegacyV1State("duel");
+    Object.assign(state.regions[1]!, { owner: "neutral", units: 10, fort: 1, capital: false });
+    state.marches.push({ from: 0, to: 1, owner: "player", units: 15, eta: 1 });
+    const resolved = resolveLegacyMarchTick(state);
+    expect(resolved.regions[1]?.owner).toBe("neutral");
+    expect(resolved.regions[1]?.units).toBe(4);
   });
 });
 
@@ -249,15 +258,12 @@ describe("Legacy Prototype v1 terminal checks", () => {
     expect(evaluateLegacyTerminalState(state)).toBeNull();
   });
 
-  it("preserves the legacy Teams defeat asymmetry when an ally survives", () => {
+  it("does not defeat the player while a Teams ally retains territory", () => {
     const state = createLegacyV1State("teams");
     state.regions[0]!.owner = "red";
     state.regions[1]!.owner = "gold";
     expect(state.regions.some((region) => region.owner === "gold")).toBe(true);
-    expect(evaluateLegacyTerminalState(state)).toEqual({
-      outcome: "defeat",
-      reason: "capital-lost-and-no-territory",
-    });
+    expect(evaluateLegacyTerminalState(state)).toBeNull();
   });
 });
 
@@ -309,7 +315,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
     });
   });
 
-  it("preserves the AI march's same-tick ETA decrement", () => {
+  it("gives AI marches the same two full ticks as player marches", () => {
     let state = createLegacyV1State("duel");
     state.paused = false;
     let thirdTick: ReturnType<typeof advanceLegacyV1Step> | undefined;
@@ -321,7 +327,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
 
     expect(state.tick).toBe(3);
     expect(state.marches).toEqual([
-      { from: 4, to: 3, owner: "red", units: 17, eta: 1 },
+      { from: 4, to: 3, owner: "red", units: 17, eta: 2 },
     ]);
     expect(thirdTick?.events).toContainEqual({
       type: "ai-march-launched",
@@ -332,15 +338,17 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
     });
 
     const fourthTick = advanceLegacyV1Step(state);
-    expect(fourthTick.state.marches).toHaveLength(0);
-    expect(fourthTick.state.regions[3]!.owner).toBe("red");
-    expect(fourthTick.state.regions[3]!.units).toBe(12);
-    expect(fourthTick.events).toContainEqual({
+    expect(fourthTick.state.marches[0]?.eta).toBe(1);
+    expect(fourthTick.state.regions[3]!.owner).toBe("neutral");
+    const fifthTick = advanceLegacyV1Step(fourthTick.state);
+    expect(fifthTick.state.marches).toHaveLength(0);
+    expect(fifthTick.state.regions[3]!.owner).toBe("red");
+    expect(fifthTick.events).toContainEqual({
       type: "region-captured",
       faction: "red",
       previousOwner: "neutral",
       regionId: 3,
-      survivingUnits: 12,
+      survivingUnits: 17,
     });
   });
 
@@ -361,9 +369,9 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
     const secondTick = advanceLegacyV1Step(firstTick.state);
 
     expect(secondTick.state.regions[1]!.owner).toBe("player");
-    expect(secondTick.state.regions[1]!.units).toBe(18);
+    expect(secondTick.state.regions[1]!.units).toBe(25);
     expect(secondTick.state.regions[0]!.units).toBe(17);
-    expect(secondTick.state.gold).toBe(124);
+    expect(secondTick.state.gold).toBe(126);
     expect(secondTick.state.manpower).toBe(82);
     expect(secondTick.state.marches).toHaveLength(0);
   });
@@ -399,7 +407,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
     expect(result.events).toContainEqual({ type: "match-ended", result: result.terminal });
   });
 
-  it("keeps the legacy team-defeat asymmetry when an ally retains land", () => {
+  it("keeps the match alive when a Teams ally retains land", () => {
     const initial = createLegacyV1State("teams");
     initial.paused = false;
     initial.regions[0]!.owner = "red";
@@ -407,12 +415,9 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
 
     const result = advanceLegacyV1Step(initial);
 
-    expect(result.terminal).toEqual({
-      outcome: "defeat",
-      reason: "capital-lost-and-no-territory",
-    });
+    expect(result.terminal).toBeNull();
     expect(result.state.regions[1]!.owner).toBe("gold");
-    expect(result.state.ended).toBe(true);
+    expect(result.state.ended).toBe(false);
   });
 
   it("returns a victory event after a player-side enemy-capital capture", () => {

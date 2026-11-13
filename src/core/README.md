@@ -28,7 +28,7 @@ This folder is the first host-independent TypeScript extraction of the existing 
 - Paused or ended states do not advance.
 - The legacy AI/player march timing difference is intentionally preserved as a characterization fact until a separate design decision changes it.
 
-The order inside a running tick is: increment tick, process player economy and active AI turns, apply fifth-tick passive growth, resolve pending marches in reverse queue order, then evaluate the player's terminal state.
+The order inside a running tick is: increment tick, resolve marches that were already in flight (in reverse queue order), process player economy and active AI turns, apply fifth-tick passive growth, then evaluate the player's terminal state. Orders launched during the AI phase are not decremented until the next tick, so AI and player marches both receive two full subsequent ticks.
 
 ## Validation boundary
 
