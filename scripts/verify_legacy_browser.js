@@ -103,7 +103,7 @@ const injectedTest = [
   "    victoryLand.forEach(function (r) { r.owner = 'player'; }); checkWin();",
   "    record('LP-07 fifteen-region victory', regions.filter(function (r) { return r.owner === 'player'; }).length === 15 && ended, { playerRegions: regions.filter(function (r) { return r.owner === 'player'; }).length, ended: ended });",
   "    fresh('teams');",
-  "    const alliedLand = regions.filter(function (r) { return !r.capital && r.owner === 'neutral'; }).slice(0,14);",
+  "    const alliedLand = regions.filter(function (r) { return !r.capital && r.owner === 'neutral'; }).slice(0,13);",
   "    alliedLand.forEach(function (r) { r.owner = 'gold'; }); checkWin();",
   "    record('LP-07 shared-team victory', regions.filter(function (r) { return r.owner === 'player'; }).length === 1 && regions.filter(function (r) { return teamOf(r.owner) === 'allies' && r.owner !== 'neutral'; }).length === 15 && ended, { playerRegions: regions.filter(function (r) { return r.owner === 'player'; }).length, alliedRegions: regions.filter(function (r) { return teamOf(r.owner) === 'allies' && r.owner !== 'neutral'; }).length, ended: ended });",
   "    fresh('duel'); regions[0].owner = 'red'; checkWin();",
