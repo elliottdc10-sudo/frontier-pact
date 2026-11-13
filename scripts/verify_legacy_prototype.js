@@ -178,13 +178,16 @@ test("Player march takes two subsequent ticks and captures an undefended adjacen
   );
 });
 
-test("AI march loses one ETA tick in the tick it is created", () => {
+test("AI march resolves after two subsequent ticks, matching player timing", () => {
   game.setup("duel"); game.paused = false;
-  game.step(); game.step(); game.step(); game.paused = true;
+  game.step(); game.step(); game.step();
   const march = game.marches.find((m) => m.owner === "red");
   assert.ok(march, "Redmere should issue a march on tick three");
+  assert.equal(march.eta, 2);
+  game.step();
   assert.equal(march.eta, 1);
-  game.paused = false; game.step(); game.paused = true;
+  assert.equal(game.regions[march.to].owner, "neutral");
+  game.step(); game.paused = true;
   assert.equal(game.marches.some((m) => m.owner === "red"), false);
   assert.equal(game.regions[march.to].owner, "red");
 });
@@ -201,18 +204,39 @@ test("Supply follows connected same-owner regions from the capital", () => {
   assert.equal(game.income("player"), 2);
 });
 
-test("Capture arithmetic floors survivor count at two and removes fort/depot", () => {
+test("Capture arithmetic leaves exactly the force remaining after defense", () => {
   game.setup("duel"); game.paused = true; game.marches.length = 0;
   Object.assign(game.regions[1], {owner:"neutral",units:10,fort:1,depot:true,capital:false});
   game.marches.push({from:0,to:1,owner:"player",units:20,eta:1});
   game.resolveMarches();
   assert.equal(game.regions[1].owner, "player");
-  assert.equal(game.regions[1].units, 2);
+  assert.equal(game.regions[1].units, 1);
   assert.equal(game.regions[1].fort, 0);
   assert.equal(game.regions[1].depot, false);
   assert.equal(game.marches.length, 0);
 });
 
+
+test("Repelled attacks never turn static defense bonuses into garrison units", () => {
+  game.setup("duel"); game.paused = true; game.marches.length = 0;
+  Object.assign(game.regions[1], {owner:"neutral",units:10,fort:1,capital:true,capitalFaction:"red"});
+  game.marches.push({from:0,to:1,owner:"player",units:20,eta:1});
+  game.resolveMarches();
+  assert.equal(game.regions[1].owner, "neutral");
+  assert.equal(game.regions[1].units, 5);
+  assert.equal(game.regions[1].fort, 1);
+  assert.equal(game.regions[1].capital, true);
+});
+
+test("A fort with no garrison does not generate surviving troops", () => {
+  game.setup("duel"); game.paused = true; game.marches.length = 0;
+  Object.assign(game.regions[1], {owner:"neutral",units:0,fort:1,capital:false});
+  game.marches.push({from:0,to:1,owner:"player",units:5,eta:1});
+  game.resolveMarches();
+  assert.equal(game.regions[1].owner, "neutral");
+  assert.equal(game.regions[1].units, 0);
+  assert.equal(game.regions[1].fort, 1);
+});
 
 test("Capturing an enemy capital triggers player victory", () => {
   game.setup("duel"); game.paused = true;
@@ -259,12 +283,30 @@ test("Losing the capital does not end the match while another player region rema
   assert.equal(game.paused, true);
 });
 
-test("Teams mode can mark the player defeated while an ally still owns territory", () => {
+test("Opening New match pauses the previous simulation", () => {
+  game.setup("duel"); game.paused = false; game.step();
+  const tickBeforeModal = game.tick;
+  game.click("restartBtn");
+  assert.equal(game.element("intro").style.display, "grid");
+  assert.equal(game.paused, true);
+  game.step();
+  assert.equal(game.tick, tickBeforeModal);
+});
+
+test("Teams mode does not defeat the player while a teammate owns territory", () => {
   game.setup("teams"); game.paused = true;
   game.regions[0].owner = "red";
   game.regions[1].owner = "gold";
   game.checkWin();
   assert.equal(game.regions[1].owner, "gold");
+  assert.equal(game.ended, false);
+});
+
+test("Teams defeat requires the whole allied team to lose its territory", () => {
+  game.setup("teams"); game.paused = true;
+  game.regions[0].owner = "red";
+  game.regions[20].owner = "red";
+  game.checkWin();
   assert.equal(game.ended, true);
 });
 
