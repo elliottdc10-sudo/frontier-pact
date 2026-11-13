@@ -39,6 +39,19 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 
 **Frontier Pact**, **LINEWARD**, and **GRADIAL** are earlier working directions, not the current preferred public identity. The repository slug **frontier-pact** is retained for continuity and does not override the VORAVA direction.
 
+## Project operating system
+
+- [Agent and Contributor Instructions](AGENTS.md) — shared context, constraints, coding workflow, and definition of done for AI coding tools and contributors.
+- [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md) — what is established, what remains a hypothesis, and which major rules are still open.
+- [Gameplay Specification](docs/GAMEPLAY_SPEC.md) — formal rules framework; unresolved mechanics remain explicitly marked TBD.
+- [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source-level claims, evidence limitations, design implications, and validation status.
+- [Playtesting Protocol](playtesting/README.md) — repeatable tests for strategic depth, fairness, counterplay, comeback quality, and rematch motivation.
+- [Playtest Session Template](playtesting/SESSION_TEMPLATE.md) — consistent match notes and hypothesis tracking.
+
+## Quality checks
+
+Run `python scripts/validate_repo.py` to check required files, relative Markdown links, and basic prototype integrity. GitHub Actions runs this check on pushes and pull requests.
+
 ## Research
 
 The earlier naming-system research report is available at:
