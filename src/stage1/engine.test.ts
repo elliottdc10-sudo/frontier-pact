@@ -3,6 +3,8 @@ import {
   applyStage1Action,
   calculateStage1RoundScore,
   createStage1Match,
+  findStage1Path,
+  getStage1LegalActions,
   getStage1ActiveRouteNetwork,
   getStage1RegionController,
   getStage1Winner,
@@ -138,6 +140,23 @@ describe("Stage 1 experimental rules engine", () => {
       expect(afterFinish.applied).toBe(false);
       if (!afterFinish.applied) expect(afterFinish.reason).toBe("match-finished");
     }
+  });
+
+
+  it("exposes only legal actions for each experimental model", () => {
+    const region = getStage1LegalActions(createStage1Match("region"));
+    expect(region.map((action) => action.type)).toEqual(["place-region-influence", "place-region-influence", "place-region-influence"]);
+    const route = getStage1LegalActions(createStage1Match("route"));
+    expect(route).toHaveLength(3);
+    const objective = getStage1LegalActions(createStage1Match("objective"));
+    expect(objective.some((action) => action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === "open-measure")).toBe(true);
+    expect(objective.some((action) => action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === "measure-north")).toBe(false);
+  });
+
+  it("finds deterministic shortest paths and returns null for unknown nodes", () => {
+    expect(findStage1Path("start-west", "open-measure")).toEqual(["start-west", "west-center", "open-measure"]);
+    expect(findStage1Path("start-west", "measure-north")).toEqual(["start-west", "west-north", "measure-north"]);
+    expect(findStage1Path("missing", "open-measure")).toBeNull();
   });
 
   it("supports a mirrored first-player seat assignment", () => {
