@@ -53,6 +53,13 @@ The six maps are authored design briefs. They are not yet implemented or ranked-
 - [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, regional identities, strategic roles, map fairness and production QA.
 - [VORAVA Six-Map Design Library](docs/maps/README.md) — six competitive map briefs and cross-map research.
 
+## Core development (Phase 1 in progress)
+
+- [Deterministic Core Notes](src/core/README.md) — module boundaries, tick order, validation rules, and current migration limits.
+- Local checks: `npm install --no-package-lock --no-audit --no-fund`, `npm run typecheck`, `npm test`, and `npm run build`.
+- Headless deterministic match runner: `npm run simulate -- --mode duel --ticks 50` (supports `ffa`, `duel`, and `teams`; emits a JSON report and state checksum).
+- The Vite dev server serves the frozen legacy `index.html` at `/` and the extracted-core developer preview at `/core-preview.html`. The main legacy page remains untouched while parity is established.
+
 ## Project operating system
 
 - [Agent and Contributor Instructions](AGENTS.md) — shared context and workflow for coding agents and contributors.

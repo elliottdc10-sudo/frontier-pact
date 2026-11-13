@@ -714,6 +714,17 @@ The gates below define order and exit evidence, not calendar promises.
 - The browser prototype runs through the new core without a second copy of the rules.
 - The characterization fixture suite identifies expected changes rather than hiding them.
 
+
+**Implementation checkpoint — 13 November 2026**
+
+The first host-independent Legacy Prototype v1 core slice is committed on `feat/phase-1-core-contract`. It now contains typed map/state definitions, FFA/Duel/Teams setup, faction relationships, supply and income, player command validation/application, deterministic AI policy, march and combat resolution, terminal evaluation, a fixed tick orchestrator, typed events, and state invariants.
+
+The repository workflow currently verifies strict TypeScript compilation, 31 Vitest cases, a Vite multi-page production build, the repository validator, the 16-case legacy Node characterization harness, the 18-check real-Chromium legacy suite, and a real-Chromium integration check of the extracted core preview. The legacy `index.html` remains unchanged.
+
+A separate `core-preview.html` and `src/client/core-preview.ts` now provide a browser adapter that issues typed commands, displays core state/events, and delegates each simulation step to `advanceLegacyV1Step`. The browser owns only the wall-clock timer; the extracted core owns simulation transitions.
+
+This is an **in-progress extraction milestone**, not the Phase 1 exit gate. The main browser experience still runs the legacy inline rules. Remaining Phase 1 work includes migrating the primary page to the new core, removing duplicate legacy browser-side simulation logic only after parity is verified, and expanding integrated browser checks across more actions, modes, and terminal outcomes.
+
 ### Phase 2 — Deterministic replay and snapshots
 
 **Work**

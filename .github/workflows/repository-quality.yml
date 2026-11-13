@@ -5,13 +5,14 @@ on:
     branches:
       - main
       - "chore/**"
+      - "docs/**"
       - "feat/**"
       - "fix/**"
-      - "docs/**"
   pull_request:
     branches:
       - main
       - "chore/**"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:
@@ -39,6 +40,31 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Generate reproducible npm lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Upload resolved npm lockfile for repository pinning
+        uses: actions/upload-artifact@v4
+        with:
+          name: vorava-npm-lockfile
+          path: package-lock.json
+          retention-days: 1
+
+      - name: Install the TypeScript toolchain
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Type-check the deterministic core
+        run: npm run typecheck
+
+      - name: Run deterministic core unit tests
+        run: npm test
+
+      - name: Verify deterministic headless match runner
+        run: node scripts/verify_headless_runner.js
+
+      - name: Build the static browser prototype
+        run: npm run build
+
       - name: Validate repository
         run: python scripts/validate_repo.py
 
@@ -47,3 +73,6 @@ jobs:
 
       - name: Run headless browser smoke test when Chromium is available
         run: node scripts/verify_legacy_browser.js
+
+      - name: Verify extracted core in Chromium when available
+        run: node scripts/verify_core_browser.js
