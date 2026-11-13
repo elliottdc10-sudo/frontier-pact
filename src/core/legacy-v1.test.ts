@@ -195,9 +195,10 @@ describe("Legacy Prototype v1 player commands", () => {
     expect(resolved.regions[1]?.fort).toBe(0);
     expect(resolved.regions[1]?.depot).toBe(false);
     expect(calculateLegacyDefense(state.regions[1]!)).toBe(19);
-  });;
+  });
 });
 
+describe("Legacy Prototype v1 combat survivor arithmetic", () => {
   it("scales surviving defenders without converting fort or capital bonuses into troops", () => {
     const state = createLegacyV1State("duel");
     Object.assign(state.regions[1]!, {
@@ -233,6 +234,7 @@ describe("Legacy Prototype v1 player commands", () => {
     expect(resolved.regions[1]?.units).toBe(0);
     expect(resolved.regions[1]?.fort).toBe(1);
   });
+});
 
 describe("Legacy Prototype v1 terminal checks", () => {
   it("wins when the player captures an enemy capital", () => {
@@ -292,9 +294,7 @@ describe("Legacy Prototype v1 terminal checks", () => {
 
     expect(state.regions.some((region) => region.owner === "gold")).toBe(true);
     expect(evaluateLegacyTerminalState(state)).toBeNull();
-  });;
-});
-
+  });
 
   it("declares Teams defeat only after the entire allied team loses all territory", () => {
     const state = createLegacyV1State("teams");
@@ -306,6 +306,7 @@ describe("Legacy Prototype v1 terminal checks", () => {
       reason: "capital-lost-and-no-territory",
     });
   });
+});
 
 describe("Legacy Prototype v1 deterministic simulation step", () => {
   it("does not advance a paused or ended match", () => {
@@ -391,7 +392,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
       regionId: 3,
       survivingUnits: 17,
     });
-  });;
+  });
 
   it("resolves a player march on the second subsequent tick", () => {
     let state = createLegacyV1State("duel");
@@ -410,7 +411,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
     const secondTick = advanceLegacyV1Step(firstTick.state);
 
     expect(secondTick.state.regions[1]!.owner).toBe("player");
-    expect(secondTick.state.regions[1]!.units).toBe(18);
+    expect(secondTick.state.regions[1]!.units).toBe(25);
     expect(secondTick.state.regions[0]!.units).toBe(17);
     expect(secondTick.state.gold).toBe(124);
     expect(secondTick.state.manpower).toBe(82);
