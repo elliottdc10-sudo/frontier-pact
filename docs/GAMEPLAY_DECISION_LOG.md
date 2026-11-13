@@ -67,8 +67,27 @@ Copy this section for a new decision.
 - **Acceptance criteria:**
 - **Date/status changed:**
 
+
+### D-008 — Deterministic simulation-core boundary
+
+- **Date opened:** 13 November 2026
+- **Status:** Established engineering constraint; gameplay semantics remain open.
+- **Problem:** The current prototype combines rules, browser lifecycle, rendering, and AI in one inline script, preventing reuse in a headless runner or authoritative server.
+- **Decision scope:** Phase 1 architecture and compatibility behavior only.
+- **Options considered:** Keep the monolith; duplicate rules for each runtime; extract one host-independent core with browser/server/CLI adapters.
+- **Chosen direction:** Extract one deterministic TypeScript core and make browser, CLI, agents, and future server consumers use the same rules implementation.
+- **Why this direction:** A single transition implementation reduces behavioral drift and makes replay, testing, and competitive validation possible.
+- **Evidence and source links:** [Phase 0 Legacy Prototype Audit](LEGACY_PROTOTYPE_AUDIT.md); [Build Roadmap](BUILD_ROADMAP.md); [ADR 0001](ADR/0001-deterministic-core-boundary.md). The existing characterization suite passed in [Repository quality run #61](https://github.com/elliottdc10-sudo/frontier-pact/actions/runs/43444983633).
+- **Assumptions and uncertainty:** TypeScript is the proposed implementation language; exact package layout and toolchain remain subject to repository inspection and a minimal build proof.
+- **Gameplay and technical consequences:** Legacy Prototype v1 is the compatibility target during extraction. Browser APIs, rendering, wall-clock scheduling, persistence, and network transport stay outside the core.
+- **Risks and counterarguments:** A strict compatibility port can preserve defects. Those defects must remain labeled and be changed only through separate, explicit rules/bug-fix decisions.
+- **Validation plan:** Extract map/state helpers first; test invariants and compare every slice against existing characterization fixtures; keep the original browser prototype available until adapter parity is proven.
+- **Acceptance criteria:** Core has no host dependencies; tests cover every extracted helper; existing Node and Chromium characterization suites remain green; no unapproved gameplay rules are added.
+- **Date/status changed:** 13 November 2026 — established as the engineering boundary. The game rules themselves remain open.
+
 ## Change history
 
 | Date | Change |
 |---|---|
 | 12 Nov 2026 | Initial decision record created from the current README, identity brief, and master research dossier. |
+| 13 Nov 2026 | Added D-008 to establish the deterministic-core boundary and legacy compatibility contract. |
