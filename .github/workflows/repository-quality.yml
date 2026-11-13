@@ -59,6 +59,9 @@ jobs:
       - name: Run deterministic core unit tests
         run: npm test
 
+      - name: Verify deterministic headless match runner
+        run: node scripts/verify_headless_runner.js
+
       - name: Build the static browser prototype
         run: npm run build
 
