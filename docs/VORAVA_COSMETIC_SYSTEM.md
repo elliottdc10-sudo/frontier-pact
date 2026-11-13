@@ -338,3 +338,18 @@ These sources inform design hypotheses. They do not establish the exact best pri
 - Which environmental cosmetics can pass the strict competitive map readability tests.
 
 **Current design decision:** VORAVA's cosmetics are a player-expression and world-history system. They never change the competitive rules, and the acquisition system favors direct choice and permanent earnable rewards over randomness and scarcity pressure.
+
+
+## 14. Research basis and validation programme
+
+The evidence review supporting this specification is recorded in [VORAVA Palette and Cosmetics Research](../research/VORAVA_PALETTE_AND_COSMETICS_RESEARCH.md). The next-stage study plan is in [VORAVA Competitive Readability and Cosmetic Economy Research](../research/VORAVA_COMPETITIVE_READABILITY_AND_COSMETIC_ECONOMY_RESEARCH.md).
+
+Key implications:
+
+- Cosmetic parity is perceptual as well as mechanical. A skin can leave statistics untouched but still reduce visibility, recognition or cue clarity.
+- Color-vision simulation is an early testing tool, not a substitute for human validation with players with color-vision deficiencies.
+- The Fieldbook should preserve an item's provenance and context, support player curation and optional sharing, and remain separate from the core competitive loop.
+- Earnable permanent content should be tested before any paid or time-limited progression system is considered.
+- No candidate color, cosmetic finish or acquisition model is production-approved solely because it appears in a research report.
+
+The release gate is task performance against the standard asset across all supported biomes, zoom levels and important accessibility conditions. If a cosmetic reduces tactical recognition or obscures essential information, it does not ship in competitive play.
