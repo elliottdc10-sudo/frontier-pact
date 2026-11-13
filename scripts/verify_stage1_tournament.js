@@ -21,7 +21,7 @@ function run() {
   for (const model of report.models) {
     if (model.matchCount !== 36) throw new Error("Unexpected fixture count for " + model.model);
     for (const [agent, stats] of Object.entries(model.agents)) {
-      if (stats.games !== 24 || stats.wins + stats.draws + stats.losses !== stats.games) {
+      if (stats.games !== 16 || stats.wins + stats.draws + stats.losses !== stats.games) {
         throw new Error("Invalid head-to-head totals for " + model.model + "/" + agent);
       }
     }
