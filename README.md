@@ -43,3 +43,7 @@ The earlier naming-system research report is available at:
 https://agent.tinyfish.ai/research/01a1d302-0301-7d75-8d22-bbeba4f0df57
 
 The report's recommendations are design research, not legal advice or trademark clearance.
+
+## Research archive
+
+The complete research record is in [`research/`](research/README.md), including the master design dossier and the two original research documents. Treat research-backed design translations as hypotheses until tested.
