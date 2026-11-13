@@ -157,7 +157,22 @@ export function canonicalizeLegacyReplayValue(value: unknown): string {
  * must never be used for authentication, anti-cheat, or security decisions.
  */
 export function calculateLegacyStateChecksum(state: MatchState): string {
-  const bytes = new TextEncoder().encode(canonicalizeLegacyReplayValue(state));
+  const canonical = canonicalizeLegacyReplayValue(state);
+  const bytes: number[] = [];
+  for (let index = 0; index < canonical.length; index += 1) {
+    const codePoint = canonical.codePointAt(index);
+    if (codePoint === undefined) continue;
+    if (codePoint > 0xffff) index += 1;
+    if (codePoint <= 0x7f) {
+      bytes.push(codePoint);
+    } else if (codePoint <= 0x7ff) {
+      bytes.push(0xc0 | (codePoint >> 6), 0x80 | (codePoint & 0x3f));
+    } else if (codePoint <= 0xffff) {
+      bytes.push(0xe0 | (codePoint >> 12), 0x80 | ((codePoint >> 6) & 0x3f), 0x80 | (codePoint & 0x3f));
+    } else {
+      bytes.push(0xf0 | (codePoint >> 18), 0x80 | ((codePoint >> 12) & 0x3f), 0x80 | ((codePoint >> 6) & 0x3f), 0x80 | (codePoint & 0x3f));
+    }
+  }
   const mask = 0xffffffffffffffffn;
   let hash = 0xcbf29ce484222325n;
   for (const byte of bytes) {
