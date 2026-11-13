@@ -1,40 +1,76 @@
 /*
- * VORAVA design tokens
- * Creative theme baseline. Fonts should be self-hosted in production where practical.
- * This file defines visual tokens only; it does not assume a specific component framework.
+ * VORAVA design tokens — approved visual-system revision
+ * Date: 2026-11-12
+ *
+ * The brand palette, biome palette, faction identities, and tactical-state
+ * system are deliberately separate. Treat all faction swatches as candidates
+ * until tested in real competitive scenes.
  */
 
 :root {
   color-scheme: dark;
 
-  /* Core surfaces */
+  /* Brand and interface foundation */
   --v-abyss-ink: #17282E;
   --v-basalt: #344247;
   --v-survey-paper: #EAE5D8;
   --v-chalkline: #F7F4EA;
   --v-contour-grey: #A7B0AA;
+  --v-surface: #22343A;
+  --v-surface-raised: #344247;
+  --v-surface-overlay: #1D3036;
+  --v-text: #F7F4EA;
+  --v-text-muted: #BBC5BF;
+  --v-border: rgba(234, 229, 216, 0.18);
 
-  /* Brand and interaction accents */
-  --v-tideglass: #4F98A0;
-  --v-cinder-coral: #E77D5C;
-  --v-lichen-gold: #D5B45C;
-  --v-moss: #687F63;
-  --v-ridge-violet: #9186AF;
+  /* Signature brand accents: deliberately narrow roles */
+  --v-tideglass: #4F98A0;       /* brand / water / decorative emphasis */
+  --v-cinder-coral: #E77D5C;    /* signature attention / contested accent */
+  --v-lichen-gold: #D5B45C;     /* discovery / resources / rewards */
+  --v-moss: #687F63;            /* environmental art, not small UI text */
+  --v-ridge-violet: #9186AF;    /* archive and unusual-material accent */
 
-  /* UI states */
-  --v-state-neutral: #78868A;
-  --v-state-friendly: #4F98A0;
+  /* Functional controls: dark-enough fills for light text */
+  --v-action-primary: #286A72;
+  --v-action-attention: #A34636;
+  --v-focus-dark: #E8C66E;
+  --v-focus-light: #8A641B;
+
+  /* Tactical semantic accents. Every state also needs a non-color cue. */
+  --v-state-neutral: #89969A;
   --v-state-contested: #E77D5C;
   --v-state-resource: #D5B45C;
   --v-state-warning: #C68A43;
-  --v-state-disabled: #687276;
   --v-state-information: #9186AF;
+  --v-state-selected: #F7F4EA;
+  --v-state-friendly: #0072B2; /* overwritten per player's faction */
+  --v-state-opposing: #D55E00; /* overwritten per opponent faction */
 
-  /* Faction candidates: keep visually distinct and pair with shape/icon patterns */
-  --v-faction-velthari: #3F7285;
-  --v-faction-dravul: #A85E43;
-  --v-faction-liminate: #527D76;
-  --v-faction-marven: #745F91;
+  /* Four provisional Color Universal Design faction candidates */
+  --v-faction-velthari: #0072B2; /* concentric rings / circular marker */
+  --v-faction-dravul: #D55E00;   /* stepped strata / angular marker */
+  --v-faction-liminate: #009E73; /* confluence branches / branching marker */
+  --v-faction-marven: #CC79A7;   /* revision grid / offset-square marker */
+
+  /* Environmental palette: use for biome art, not faction/state semantics */
+  --v-biome-deep-ocean: #183B4A;
+  --v-biome-ocean-shelf: #28586A;
+  --v-biome-shallow-water: #91C1B9;
+  --v-biome-wetland: #465F55;
+  --v-biome-wetland-light: #81947A;
+  --v-biome-forest: #304E43;
+  --v-biome-forest-canopy: #617A58;
+  --v-biome-steppe: #8B9569;
+  --v-biome-steppe-light: #B1A16A;
+  --v-biome-desert: #B99A70;
+  --v-biome-salt: #D8C7A0;
+  --v-biome-basalt: #3B4142;
+  --v-biome-volcanic-earth: #75564A;
+  --v-biome-highland: #758D98;
+  --v-biome-glacier: #B7C8C7;
+  --v-biome-mineral: #777B82;
+  --v-biome-mineral-warm: #A88E69;
+  --v-biome-redglass: #955D4D;
 
   /* Typography */
   --v-font-display: "Space Grotesk", "Avenir Next", Avenir, sans-serif;
@@ -43,6 +79,7 @@
   --v-font-lore: "Newsreader", Georgia, serif;
 
   /* Type scale */
+  --v-text-2xs: 0.6875rem;
   --v-text-xs: 0.75rem;
   --v-text-sm: 0.875rem;
   --v-text-md: 1rem;
@@ -50,36 +87,48 @@
   --v-text-xl: 1.75rem;
   --v-text-2xl: clamp(2rem, 4vw, 3.75rem);
 
-  /* Shape, spacing, and depth */
+  /* Shape and depth */
   --v-radius-sm: 0.4rem;
   --v-radius-md: 0.75rem;
   --v-radius-lg: 1.1rem;
-  --v-border-subtle: rgba(234, 229, 216, 0.14);
   --v-shadow-panel: 0 12px 36px rgba(0, 0, 0, 0.22);
+}
 
-  /* Default application theme */
+/* Light atlas surfaces use dark text and dark accent fills. */
+[data-v-theme="atlas-light"] {
+  color-scheme: light;
+  --v-bg: #EAE5D8;
+  --v-surface: #F7F4EA;
+  --v-surface-raised: #FFFFFF;
+  --v-surface-overlay: #DED8C8;
+  --v-text: #17282E;
+  --v-text-muted: #526166;
+  --v-border: rgba(23, 40, 46, 0.2);
+  --v-action-primary: #286A72;
+  --v-action-attention: #A34636;
+  --v-focus-color: #8A641B;
+}
+
+/* Default dark theme */
+:root,
+[data-v-theme="atlas-dark"] {
   --v-bg: var(--v-abyss-ink);
   --v-surface: #22343A;
   --v-surface-raised: var(--v-basalt);
+  --v-surface-overlay: #1D3036;
   --v-text: var(--v-chalkline);
   --v-text-muted: #BBC5BF;
-  --v-border: var(--v-border-subtle);
-  --v-accent: var(--v-tideglass);
-  --v-accent-strong: var(--v-cinder-coral);
-  --v-focus: #E8C66E;
+  --v-border: rgba(234, 229, 216, 0.18);
+  --v-focus-color: var(--v-focus-dark);
 }
 
-[data-v-theme="atlas-light"] {
-  color-scheme: light;
-  --v-bg: var(--v-survey-paper);
-  --v-surface: #F7F4EA;
-  --v-surface-raised: #FFFFFF;
-  --v-text: #17282E;
-  --v-text-muted: #526166;
-  --v-border: rgba(23, 40, 46, 0.16);
-  --v-accent: #357C84;
-  --v-accent-strong: #BD5F47;
-  --v-focus: #8A641B;
+/* Optional high-contrast mode. Keep text and markers strong rather than neon. */
+[data-v-accessibility="high-contrast"] {
+  --v-text: #FFFFFF;
+  --v-text-muted: #E1E8E4;
+  --v-border: rgba(255, 255, 255, 0.55);
+  --v-focus-color: #FFE27A;
+  --v-state-neutral: #D7DFE1;
 }
 
 .vorava-theme {
@@ -110,8 +159,9 @@
 }
 
 .vorava-theme :where(:focus-visible) {
-  outline: 2px solid var(--v-focus);
+  outline: 2px solid var(--v-focus-color);
   outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--v-bg);
 }
 
 .vorava-panel {
@@ -133,37 +183,117 @@
 .vorava-contour-rule {
   height: 1px;
   border: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--v-border),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--v-border), transparent);
+}
+
+.vorava-action-primary {
+  color: #FFFFFF;
+  background: var(--v-action-primary);
+  border: 1px solid transparent;
+}
+
+.vorava-action-attention {
+  color: #FFFFFF;
+  background: var(--v-action-attention);
+  border: 1px solid transparent;
 }
 
 /*
- * Map overlays must use icon, line, or pattern differences in addition to color.
- * Suggested semantic classes:
- * .is-friendly, .is-contested, .is-neutral, .is-resource, .is-warning
+ * Tactical markers:
+ * Never remove the icon, label, shape or line-style cue when changing color.
  */
 .vorava-map-marker {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1rem;
+  min-height: 1rem;
   border: 2px solid currentColor;
-  border-radius: 50%;
-  min-width: 0.75rem;
-  min-height: 0.75rem;
+  color: var(--v-state-neutral);
+  background: var(--v-bg);
+  box-shadow: 0 0 0 1px var(--v-bg);
 }
 
-.vorava-map-marker.is-friendly { color: var(--v-state-friendly); }
+.vorava-map-marker.is-selected {
+  border: 3px double var(--v-state-selected);
+  outline: 2px solid var(--v-abyss-ink);
+  outline-offset: 1px;
+}
+
 .vorava-map-marker.is-contested {
   color: var(--v-state-contested);
   border-style: dashed;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    rgba(231, 125, 92, 0.28) 3px 5px
+  );
 }
+
 .vorava-map-marker.is-neutral {
   color: var(--v-state-neutral);
   border-style: dotted;
+  border-radius: 50%;
 }
-.vorava-map-marker.is-resource { color: var(--v-state-resource); }
+
+.vorava-map-marker.is-resource {
+  color: var(--v-state-resource);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
 .vorava-map-marker.is-warning {
   color: var(--v-state-warning);
-  border-radius: var(--v-radius-sm);
+  border-radius: 2px 2px 50% 50%;
+}
+
+.vorava-map-marker.is-information {
+  color: var(--v-state-information);
+  border-radius: 50%;
+}
+
+/* Faction symbols pair color with shape and pattern. */
+.vorava-faction-marker.is-velthari {
+  color: var(--v-faction-velthari);
+  border-radius: 50%;
+  border-style: double;
+}
+
+.vorava-faction-marker.is-dravul {
+  color: var(--v-faction-dravul);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.vorava-faction-marker.is-liminate {
+  color: var(--v-faction-liminate);
+  border-radius: 50% 50% 2px 2px;
+  border-style: dashed;
+}
+
+.vorava-faction-marker.is-marven {
+  color: var(--v-faction-marven);
+  border-radius: 2px;
+  border-style: double;
+}
+
+/* Cosmetic previews should not change tactical sizing or geometry. */
+.vorava-cosmetic-preview {
+  isolation: isolate;
+  position: relative;
+}
+
+.vorava-cosmetic-preview :where(.is-gameplay-critical) {
+  filter: none;
+  opacity: 1;
+}
+
+/* Optional reduction of nonessential visual decoration and motion. */
+[data-v-effects="reduced"] .vorava-decorative-motion,
+[data-v-effects="off"] .vorava-decorative-motion {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-v-effects="off"] .vorava-cosmetic-particles {
+  display: none !important;
 }
