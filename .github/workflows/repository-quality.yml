@@ -71,6 +71,9 @@ jobs:
       - name: Verify Stage 1 paper rules packet consistency
         run: python scripts/verify_stage1_rules_packets.py
 
+      - name: Run deterministic Stage 1 diagnostic tournament
+        run: npm run verify:stage1-tournament
+
       - name: Run legacy prototype characterization tests
         run: node scripts/verify_legacy_prototype.js
 
