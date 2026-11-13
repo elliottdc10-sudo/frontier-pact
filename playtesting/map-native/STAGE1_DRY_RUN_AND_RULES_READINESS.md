@@ -1,11 +1,11 @@
 # VORAVA Stage 1 — Rules Readiness and Structural Dry-Run
 
 **Prepared:** 13 November 2026  
-**Status:** Analytical dry-run completed; human playtest not yet conducted  
+**Status:** Initial analytical dry-run completed; three mechanically distinct paper packets are now drafted; human playtest not yet conducted  
 **Experiment:** Stage 1 — region control vs route control vs objective-access contest  
-**Map:** The Long Wind, abstract topology overlay v0.1  
-**Order protocol:** Alternating sequential turns; one control commitment per player turn; first player rotated  
-**Decision:** No candidate advances. The current descriptions are not yet three executable, distinguishable rulesets.
+**Map:** The Long Wind Greybox v0.1  
+**Order protocol:** Alternating sequential turns; one action per player per round; first player rotated across matched sessions  
+**Decision:** The naive shared-marker interpretation was rejected as isomorphic. Three distinct v0.1 packets now exist, but no candidate advances until independent rules review and human testing.
 
 ## 1. What was actually tested
 
@@ -13,14 +13,9 @@ This document records a rules-completeness and structural-isomorphism audit. It 
 
 The audit asks a prerequisite question: **Do the three candidate descriptions define different games clearly enough that a matched comparison could tell us something?**
 
-The current descriptions say:
-- region control contests named places;
-- route control contests connections;
-- objective-access contests access to public objectives.
+The initial descriptions said only that region control contests places, route control contests connections, and objective access contests public objectives. They did not define legal actions, persistence, conflict resolution, scoring, or terminal conditions. A facilitator would have had to invent those rules.
 
-But they do not yet define exact legal actions, how control is acquired, what persists, how conflicts resolve, how points are earned, or what ends a match. A facilitator would have to invent those rules. That would make different sessions incomparable.
-
-The first dry-run therefore tests the simplest plausible common implementation to see whether the labels alone create different decision structures.
+The first dry-run therefore tested the simplest common-marker interpretation. It remains a valid warning: labels alone do not create distinct mechanics. The three new packets in [rules/](rules/README.md) now define different state, actions, legal frontiers, and scoring. They are hypotheses for review, not approved game rules.
 
 ## 2. Frozen Long Wind test topology
 
@@ -231,3 +226,17 @@ Do not select a winner and do not build a digital prototype from this audit. The
 ### Evidence boundary
 
 This document is an analytical audit of the current written candidate definitions. It is not a bot simulation, a human experiment, or an empirical result. The prior TOLL and ROOST automated screens are separate historical studies and are not used as evidence for or against these three map-native candidates.
+
+
+## 11. Updated packet readiness status
+
+Three complete v0.1 experimental packets have been drafted against the exact Long Wind Greybox v0.1:
+
+- [Region Control](rules/REGION_CONTROL_RULES_V0_1.md) uses persistent influence on nodes and local frontier expansion.
+- [Route Control](rules/ROUTE_CONTROL_RULES_V0_1.md) uses persistent influence on edges and scores only start-connected routes.
+- [Objective Access](rules/OBJECTIVE_ACCESS_RULES_V0_1.md) uses two mobile survey teams per player and temporary exclusive presence at public objectives.
+- [Packet Crosswalk](rules/STAGE1_RULES_PACKET_CROSSWALK.md) shows the shared controls and the mechanical differences.
+
+The packets share 12 rounds, one action per player per round, full information, no economy, no randomness, and a 36-point maximum per round. The shared maximum normalizes the score scale, not balance or strategic value.
+
+**Current decision remains inconclusive.** The next gate is an independent rules-completeness review and deterministic dry-run of S1–S10 for each packet. Do not recruit participants until two reviewers can execute every packet without facilitator invention. Human testing must then be voluntary, privacy-minimizing, and appropriately supervised; no personal identifiers are needed.
