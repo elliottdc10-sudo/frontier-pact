@@ -41,6 +41,22 @@ The existing 5×5 Frontier Pact prototype is a legacy reference, not the standar
 
 A hybrid is a fifth candidate. Do not quietly add flock control to logistics or hidden objectives to network bidding during an evaluation and then attribute the result to one of the original concepts.
 
+## 3.1 Relationship to the existing prioritized test plan
+
+The existing research does not give all four candidates equal test maturity. The current low-cost sequence prioritizes **TOLL's paper-rule repair and economy test** and **ROOST's deterministic flock-physics lab**. That is a resource-allocation recommendation based on the work already completed, not a final ranking or selection.
+
+Preserve that distinction:
+
+- **TOLL — immediate paper test candidate.** Resolve the documented contradictions in ownership persistence, toll payout, front caps, tie/jackpot timing, attrition order, and final-round scoring before inviting players. The previous P0 plan already identifies dead-player states, spend-to-prize ratio, allocation patterns, first-action time, and rules disputes as measurements.
+- **ROOST — immediate simulation-lab candidate.** Validate deterministic flock behavior and a readable parameter range before human playtests. Do not ask people to evaluate the strategic loop while the underlying flock motion is still unstable or difficult to predict.
+- **Frontier Pact — comparison candidate requiring a clean rules packet.** Its existing browser prototype is useful evidence and a source of testable hypotheses, but its current implementation must not be mistaken for a finished, balanced or network-ready ruleset.
+- **FRACTURE — comparison candidate requiring a bounded playable scenario.** Preserve the hidden-objective and deduction premise, but specify evidence, objective progress, elimination, ties, and anti-collusion assumptions before comparing player experience.
+
+The first practical work sequence is therefore: repair and paper-test TOLL; run the ROOST simulation sweep; bring Frontier Pact and FRACTURE to comparable rules-completeness; then use the shared cross-candidate protocol for a fair decision. If resources permit a small early concept-screening test of all four, label it exploratory and do not treat it as the final comparison.
+
+A candidate that is not ready for a playable test is **not yet comparable**, not automatically weak. Do not lower the rules-completeness standard to keep the schedule moving. The previous ROOST/TOLL plan remains the detailed P0 operational plan for those two candidates; this dossier governs the broader four-candidate comparison and final decision record.
+
+
 ## 3. Freeze a comparable concept packet
 
 Before inviting participants, create one concept packet for each candidate. Each packet must use the same structure and approximately the same amount of explanation:
