@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         legacy: resolve(process.cwd(), "index.html"),
         corePreview: resolve(process.cwd(), "core-preview.html"),
+        mapWorkbench: resolve(process.cwd(), "map-workbench.html"),
       },
     },
   },
