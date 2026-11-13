@@ -180,3 +180,20 @@ The industry norm is 2–5 external playtests per year for established studios; 
 - **Both fail:** the shared design thesis (secret commit → reveal → resolve → diagnose) is challenged, not just its two instantiations. Return to the concept stage with the failure data — that is the cheapest outcome to detect and the most valuable.
 
 Every gate in this document is falsifiable with the instruments named, every instrument maps to a numbered risk in the dossier or a research finding with a source, and nothing is scheduled that depends on the concepts already being fun.
+
+---
+
+# 8. Corrected automated P0 screening pass (13 November 2026)
+
+The corrected simulation outputs are summarized in [PROTOTYPE_LAB_RESULTS.md](PROTOTYPE_LAB_RESULTS.md) and master dossier sections 18.5–18.7. The original write-up refers to runnable scripts, raw trial CSVs, aggregate JSON, console logs, detailed reports, and a ZIP bundle, but those supporting artifacts are not present in the current repository snapshot. See the artifact-availability note in the [research archive index](README.md); the surviving summary must not be represented as independently reproducible.
+
+- **TOLL:** 2,000 bot matches, 1,000 per rules model. Model A exhausted the seven-node board in every match (3.09 mean rounds). Model B did not exhaust the map early but the aggressive archetype won 79.2% of appearances. No 3+ round dead-player streaks were recorded using the code proxy. Spend/score was 2.009:1 for Model A and 1.303:1 for Model B. First-action time and rules comprehension remain unmeasured because they require human participants. Current decision: no-go on both models pending rule/economy revision.
+- **ROOST:** 75 physics cells, 13 dynamics-only candidates, zero combined gameplay candidates. No cell passed the added 24-token hotspot readability proxy; zero of 78 candidate full-match runs reached 20 banked boids. All candidate runs conserved the 48-boid ledger; 5/5 replay checks were identical. Current decision: continue physics research, but fix banking and active counterplay before human PvP.
+- **Evidence boundary:** ROOST's force law, token field falloff, stack exponent, nest geometry, banking rule, and attrition selection remain explicit baseline assumptions used to operationalize underspecified rules. They are not approved final mechanics. Bot results cannot pass human prediction, comprehension, loss-sentence, spectator, or rematch gates.
+
+## 8.1 Immediate iteration order
+
+1. Repair TOLL Model A's exhausted objective supply/end structure and Model B's aggressive-strategy advantage without merging the payout models.
+2. For ROOST, add active counter-Lure/Scare bot policies and tune nest access so a visible bank occurs during a reveal without creating a dominant stack strategy.
+3. Re-run deterministic replay, conservation, and full-match tests after every rules or force-model change.
+4. Only then run 5–8 first-time participants with blind moderation. Measure first-action time, rules disputes, movement predictions, loss-sentence quality, spectator understanding, and voluntary rematches.
