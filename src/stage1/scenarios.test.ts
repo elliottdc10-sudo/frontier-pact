@@ -127,7 +127,7 @@ describe("Stage 1 adversarial dry-run scenarios", () => {
     expect(objective.scores).toEqual({ west: 0, east: 0 });
   });
 
-  it("S5 late rotation: a player can move from the center toward the south approach", () => {
+  it("S5 alternate-front expansion or late rotation remains available in all three models", () => {
     let region = createStage1Match("region");
     region = play(region, { type: "place-region-influence", regionId: "west-north" });
     region = play(region, { type: "place-region-influence", regionId: "east-center" });
