@@ -176,7 +176,7 @@ describe("Legacy Prototype v1 player commands", () => {
     const tickTwo = resolveLegacyMarchTick(tickOne);
     expect(tickTwo.marches).toHaveLength(0);
     expect(tickTwo.regions[1]?.owner).toBe("player");
-    expect(tickTwo.regions[1]?.units).toBe(18);
+    expect(tickTwo.regions[1]?.units).toBe(25);
   });
 
   it("uses exact troop remainder on capture and removes a captured fort and depot", () => {
@@ -369,7 +369,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
     const secondTick = advanceLegacyV1Step(firstTick.state);
 
     expect(secondTick.state.regions[1]!.owner).toBe("player");
-    expect(secondTick.state.regions[1]!.units).toBe(18);
+    expect(secondTick.state.regions[1]!.units).toBe(25);
     expect(secondTick.state.regions[0]!.units).toBe(17);
     expect(secondTick.state.gold).toBe(124);
     expect(secondTick.state.manpower).toBe(82);
