@@ -22,21 +22,22 @@ But they do not yet define exact legal actions, how control is acquired, what pe
 
 The first dry-run therefore tests the simplest plausible common implementation to see whether the labels alone create different decision structures.
 
-## 2. Frozen Long Wind test abstraction
+## 2. Frozen Long Wind test topology
 
-The Long Wind map brief establishes three broad approaches: North Windline, Central Measure, and South Windline. The center is the shortest and most exposed approach; the flanks are longer alternatives. It also says the playable geometry should be mirrored for 1v1 and should permit lateral repositioning.
+The paper-test board now uses the versioned [The Long Wind Greybox v0.1](../../docs/maps/LONG_WIND_GREYBOX_V0_1.md) and its [interactive topology workbench](../../map-workbench.html). This replaces the earlier prose-only abstraction with an exact, reproducible candidate graph. It remains a map-structure hypothesis, not approved production geography or a gameplay ruleset.
 
-For this dry-run, use the following **abstract graph**, not a claim that the production map already has these exact nodes or edges:
+The frozen v0.1 graph contains:
+- 11 strategic nodes and 18 undirected route links.
+- West and East mirrored 1v1 start slots.
+- Three approach bands: North Windline, Central Measure, and South Windline.
+- Three candidate contest points: North Windline, Open Measure, and South Windline.
+- Six lateral cross-links that permit route switching.
+- No terrain, elevation, visibility, weather, resource, or movement modifiers.
+- Abstract positive route weights only: Open Measure is 1.90 route units from either start; each flank candidate is 2.15 units away.
 
-- West and East are mirrored starting sides.
-- North, Central, and South are the three broad approach bands.
-- Each band has three ordered segments between the starts.
-- A north-to-central and central-to-south lateral connection exists at the first and second intermediate positions.
-- All segments are traversable. No terrain, elevation, visibility, weather, resource, or movement modifier is active.
-- The central band is the shortest path. North and South are equal-length flank alternatives.
-- Mirrored starts have equal access to equivalent positions.
+The central route is therefore shorter by 0.25 abstract units in this candidate. That number is not seconds, a movement cost, a scoring bonus, or proof that the center is correctly valued. The map data, exact coordinates, edges, weights, and mirror relationships are stored in `src/map/long-wind.ts` and structurally tested by `src/map/metrics.test.ts`.
 
-The graph exists to standardize the paper board. Before a real session, the facilitator must attach a numbered diagram and exact adjacency list to the rules packet. The current map brief does not supply exact coordinates or a canonical graph, so this abstraction must not silently become production map data.
+The topology must remain frozen during a matched Stage 1 comparison. If it changes, increment the map version and restart or explicitly stratify the affected sessions. The rules packet should identify this exact graph version so a facilitator does not invent a different board.
 
 ## 3. Common Stage 1 test harness
 
