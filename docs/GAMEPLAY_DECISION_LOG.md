@@ -77,3 +77,4 @@ Copy this section for a new decision.
 | 12 Nov 2026 | Initial decision record created from the current README, identity brief, and master research dossier. |
 | 13 Nov 2026 | Updated the product-format label to leave timing open; clarified the historical status of legacy concepts; added D-008 to separate control-model research from order timing, economy, and information experiments. |
 | 13 Nov 2026 | Added three mechanically distinct Stage 1 paper packets and a separate deterministic engine; ten adversarial scenario dry-runs pass. No control model advances and no human playtest result is claimed. |
+| 13 Nov 2026 | Corrected four confirmed legacy prototype defects: AI/player march timing parity, pausing on New match modal open, Teams defeat only after allied elimination, and deterministic survivor arithmetic that keeps static defense bonuses out of troop counts. These maintenance fixes do not approve the legacy rules as VORAVA final rules. |
