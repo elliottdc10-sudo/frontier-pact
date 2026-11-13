@@ -1047,6 +1047,23 @@ The bible defines each map's story, reason for recognition, geographic compositi
 
 The companion references are now indexed in the repository's [research archive](README.md), alongside the [Theme Bible](../docs/VORAVA_THEME_BIBLE.md), [Cosmetic System](../docs/VORAVA_COSMETIC_SYSTEM.md), and [CSS tokens](../design/vorava-theme.css).
 
+## 15.7 Six priority map specifications and research record
+
+The first six proposed regional maps now have separate full design and playability documents in the [VORAVA Six-Map Design Library](../docs/maps/README.md):
+
+1. [The Long Wind](../docs/maps/01_THE_LONG_WIND.md) — open-field benchmark, first competitive map, three broad approaches, and baseline strategic readability.
+2. [The Threaded Isles](../docs/maps/02_THE_THREADED_ISLES.md) — island-chain crossings, access graph, route redundancy, and explicit water-traversal requirements.
+3. [The Divided Current](../docs/maps/03_THE_DIVIDED_CURRENT.md) — branching distributaries, cross-links, rejoining routes, and a non-maze river graph.
+4. [The Black Divide](../docs/maps/04_THE_BLACK_DIVIDE.md) — three mountain passes, controlled bottlenecks, lateral rotations, and anti-lockout tests.
+5. [The Still Mirror](../docs/maps/05_THE_STILL_MIRROR.md) — groundwater-fed fen ecology, pools and hummocks, local route reading, and strict figure-ground clarity.
+6. [The Copper Steps](../docs/maps/06_THE_COPPER_STEPS.md) — layered basalt terraces, three ascent routes, lateral bench movement, and explicit treatment of elevation rules.
+
+The cross-map evidence and synthesis are recorded in [Map Design Research Foundations](../docs/maps/MAP_DESIGN_RESEARCH_FOUNDATIONS.md). Sources include Blizzard's official mapmaking workflow, Riot's map-geometry and map-diversity developer articles, research on RTS chokepoints and terrain decomposition, simulation-driven level balancing, Microsoft accessibility guidance, and government physical-geography sources.
+
+The six map briefs specify a clear strategic job and distinguish the different topology of each map. They also keep three candidate game systems separate: ROOST arena geometry, TOLL route graphs, and Frontier Pact-style territorial/supply graphs. No map document claims a gameplay effect is already implemented merely because it appears in the proposal.
+
+**Status:** six full proposed design documents created; no map has yet been greyboxed, playtested, balance-approved, or promoted to ranked content.
+
 ---
 
 # 16. Vercel deployment and implementation ledger
