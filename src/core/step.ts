@@ -33,6 +33,12 @@ export function advanceLegacyV1Step(state: MatchState): LegacyStepResult {
   const events: LegacyStepEvent[] = [];
   next.tick += 1;
 
+  // Resolve only marches that were already in flight at the start of this
+  // tick. Orders launched below begin counting down on the next tick.
+  const marchResolution = resolveLegacyMarchTickWithEvents(next);
+  const afterMarches = marchResolution.state;
+  events.push(...marchResolution.events);
+
   for (const faction of LEGACY_TURN_ORDER) {
     if (faction !== "player" && next.mode === "duel" && faction !== "red") continue;
 
@@ -45,24 +51,20 @@ export function advanceLegacyV1Step(state: MatchState): LegacyStepResult {
     }
   }
 
-  if (next.tick % 5 === 0) {
-    for (const region of next.regions) {
+  if (afterMarches.tick % 5 === 0) {
+    for (const region of afterMarches.regions) {
       if (region.owner === "neutral" || region.capital) continue;
-      const supplied = getLegacySuppliedRegionIds(next, region.owner);
+      const supplied = getLegacySuppliedRegionIds(afterMarches, region.owner);
       if (supplied.has(region.id)) region.units += 1;
     }
   }
 
-  const marchResolution = resolveLegacyMarchTickWithEvents(next);
-  const resolved = marchResolution.state;
-  events.push(...marchResolution.events);
-
-  const terminal = evaluateLegacyTerminalState(resolved);
+  const terminal = evaluateLegacyTerminalState(afterMarches);
   if (terminal) {
-    resolved.ended = true;
-    resolved.paused = true;
+    afterMarches.ended = true;
+    afterMarches.paused = true;
     events.push({ type: "match-ended", result: terminal });
   }
 
-  return { state: resolved, events, terminal };
+  return { state: afterMarches, events, terminal };
 }
