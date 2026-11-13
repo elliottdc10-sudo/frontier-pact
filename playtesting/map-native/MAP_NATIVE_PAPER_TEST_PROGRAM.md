@@ -58,11 +58,15 @@ There are two independent research dimensions.
 
 Do not test all combinations at once. First compare all three control models on the same Long Wind baseline using alternating sequential turns with one control commitment per player turn. Rotate the first player across matched sessions. Then keep the strongest provisional control model and compare order timing. This sequential baseline is an experimental control, not an approved final timing model. Stage 2 and later map tests assess portability; they must not be confused with the initial control-model comparison.
 
-## 4. Rules-readiness prerequisite
+## 4. Frozen map version
+
+Use the exact [The Long Wind Greybox v0.1](../../docs/maps/LONG_WIND_GREYBOX_V0_1.md) graph for all Stage 1 candidates. Its node/edge IDs and abstract weights are fixed for a matched comparison. The topology workbench at [map-workbench.html](../../map-workbench.html) is an inspection aid, not a rules engine. A map revision requires a new version and a documented decision about whether earlier sessions remain comparable.
+
+## 5. Rules-readiness prerequisite
 
 The first structural dry-run is recorded in [Stage 1 Rules Readiness and Structural Dry-Run](STAGE1_DRY_RUN_AND_RULES_READINESS.md). It found that the current candidate descriptions are conceptual rather than executable. A naive shared-marker implementation makes region, route, and objective labels mechanically isomorphic. Do not recruit participants or claim a matched comparison until each candidate has complete legal actions, state transitions, control and tie rules, scoring, terminal conditions, and adversarial scenario coverage.
 
-## 5. The three paper prototypes
+## 6. The three paper prototypes
 
 These are deliberately narrow research prototypes, not three final game pitches.
 
@@ -118,7 +122,7 @@ Record:
 
 Do not begin with hidden objectives. All test objectives should be public so that the experiment isolates map access and contest mechanics.
 
-## 6. Map order
+## 7. Map order
 
 The first control-model comparison must use the **same frozen version of The Long Wind for all three models**. Do not assign each control model a different first map: doing so would confound the control object with map topology.
 
