@@ -397,3 +397,15 @@ The Phase 0 engineering audit is complete. The remaining work is not more charac
 Full manual match playtesting, responsive visual QA, and balance validation are not claimed by this CI evidence; they remain later roadmap activities.
 
 See [Legacy Prototype Fixtures](../playtesting/legacy-fixtures/README.md), [Gameplay Specification](GAMEPLAY_SPEC.md), [Gameplay Decision Log](GAMEPLAY_DECISION_LOG.md), and [Build Roadmap](BUILD_ROADMAP.md).
+## 14. Remediation update — 13 November 2026
+
+The four findings below were confirmed as implementation defects and corrected in the browser prototype and extracted deterministic core. The observations above remain as the original audit record; this section records the subsequent behavior.
+
+| Finding | Remediation | Regression evidence |
+|---|---|---|
+| L-01 — AI marches resolved one tick early | AI launches are queued with an entry-tick offset because they are created before the same tick's march resolver. After that resolver pass, AI and player marches both have two complete subsequent ticks before arrival. | Core step test and browser probes compare the launch ETA, intermediate ETA, and arrival tick for AI marches against player-march timing. |
+| L-10 — New Match did not pause the old match | Opening the New match modal now sets the current simulation to paused and re-renders the paused state. Choosing a mode and starting the next match resets the simulation as before. | Browser test opens the modal after a running tick, attempts another step, and asserts the tick does not advance. |
+| L-18 — Teams defeat ignored allied territory | Teams defeat now requires the player's capital to be lost **and** the entire allied team to own zero territory. FFA and Duel retain the player-only elimination check. | Core and browser tests cover an ally retaining territory and the separate full-team-elimination case. |
+| L-07/L-08 — Combat survivor arithmetic | A successful attacker keeps exactly attacking units minus total defense strength. A repelled attack leaves the floor of (original garrison × remaining defense strength ÷ total defense strength) defenders. Fortification and capital bonuses affect defense strength only; they do not become troops. No minimum survivor floor or unexplained 0.72/0.65 multipliers remain. | Core and browser tests cover an undefended capture, a fortified capture, a fortified/capital defense with surviving garrison, and a fort with no garrison. |
+
+These changes repair the behavior of the existing prototype; they do **not** select the legacy combat model, victory conditions, or real-time order model as the final VORAVA rules. The combat formula is now deterministic and internally consistent for regression purposes, but it still requires separate design review and playtesting before any final-rules approval.
