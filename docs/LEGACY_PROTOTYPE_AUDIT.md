@@ -4,7 +4,7 @@
 **Audit date:** 13 November 2026  
 **Audited baseline:** `index.html` at commit `894ea4e673e0c259e545f7e28ba787b65d654e12`  
 **Prototype blob:** `4559cdc05c9471df77cfe64c965fc071ec738e3a`  
-**Status:** static source audit complete; browser replay and behavior-intent review remain open
+**Status:** source audit and automated characterization complete; human behavior-intent review remains open
 
 > This document records what the current prototype implements. It does not approve those mechanics for VORAVA. A behavior can be deterministic and still be accidental, unfair, or unsuitable for the final game.
 
@@ -26,7 +26,7 @@ It currently implements:
 
 It does **not** implement a replay format, a configurable/random map generator, human multiplayer, diplomacy, fog of war, terrain effects, a server-authoritative match, or an automated headless runner. The three mode buttons are real setup differences, but they do not represent distinct, fully specified competitive modes.
 
-The prototype should remain playable and unchanged during this characterization pass. No gameplay code was changed for this audit.
+The prototype remains playable and unchanged. The audit's seven fixture groups are covered by the Node characterization harness and live Chromium smoke suite; these tests verify observed behavior, not whether the behavior is good design.
 
 ## 2. Mutable state inventory
 
@@ -375,3 +375,16 @@ Still required before closing Phase 0:
 - Confirm the prototype still launches and remains playable after documentation changes.
 
 See [Legacy Prototype Fixtures](../playtesting/legacy-fixtures/README.md), [Gameplay Specification](GAMEPLAY_SPEC.md), [Gameplay Decision Log](GAMEPLAY_DECISION_LOG.md), and [Build Roadmap](BUILD_ROADMAP.md).
+
+
+## 15. Verification update — 13 November 2026
+
+The Phase 0 automated characterization gate passed at commit `436aea50be70b9765b0e23c2d1d76b526099c739` in [Repository quality run #61](https://github.com/elliottdc10-sudo/frontier-pact/actions/runs/43444983633):
+
+- Repository validator: passed.
+- Node legacy characterization harness: 16 tests passed.
+- Headless Chromium characterization: 18 checks passed.
+- The browser run included the documented LP-01 through LP-07 fixture groups and defect probes L-01, L-10, and L-18.
+- The LP-04 two-tick player march trace matched the expected source, destination, resource, and pending-march values.
+
+This closes the automated Phase 0 verification gap. It does not claim human playtesting, visual/accessibility QA, or approval of the legacy rules. Those remain separate activities.
