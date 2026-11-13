@@ -1159,6 +1159,10 @@ The Frontier Pact game and NYX atlas are separate deployments/artifacts. The fir
 
 # 18. Full prototype test plans and kill criteria
 
+**Round-three research and operational companions:**
+- [Core Gameplay Research](CORE_GAMEPLAY_RESEARCH.md) — experimental and practitioner evidence on TOLL's all-pay economy, Colonel Blotto allocation, ROOST's swarm-control abstraction, decision time, yomi, WEGO precedents, and playtesting methodology.
+- [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the staged P0–P3 falsification schedule, rules-repair gates, TOLL paper-prototype instruments, ROOST physics sweep and readability tests, session-fit gates, scale-up order, recruitment plan, and go/no-go decisions.
+
 ## 18.1 TOLL paper test sheet
 
 For each round, record:
