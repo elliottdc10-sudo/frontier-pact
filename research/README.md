@@ -6,25 +6,46 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 
 - [Master Game Design Dossier](MASTER_GAME_DESIGN_DOSSIER.md) — consolidated project history, evidence synthesis, concept evolution, prototype audit, ROOST and TOLL proposals, council synthesis, formal rules audit, technical architecture, competitive fairness, retention, map atlas, implementation ledger, claims ledger, test plans, bibliography, and source crosswalk. It includes full appendices reproducing the original deep-research report and Frontier Pact research blueprint.
 
-## Approved visual and cosmetic system
+## Engineering and game-design research
+
+- [Engineering Research](ENGINEERING_RESEARCH.md) — deterministic simulation, automated testing, agents, balance experiments, browser rendering, networking, hosting, telemetry, and asset pipelines.
+- [Game Modes and Theme Research](GAME_MODES_AND_THEME_RESEARCH.md) — strategy-game case studies, research on first-time reasoning and motivation, faction asymmetry, diplomacy, VORAVA world identity, and mode candidates.
+- [Mode Portfolio Candidates](../docs/MODE_PORTFOLIO_CANDIDATES.md) — practical candidate brief for ranked 1v1, private play, FFA, teams, co-op scenarios, and Siltturn challenges.
+- [Research Evidence Ledger](EVIDENCE_LEDGER.md) — source claims, confidence, limitations, and the distinction between external evidence and VORAVA design hypotheses.
+- [Playtesting Protocol](../playtesting/README.md) and [Session Template](../playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of player comprehension, strategic depth, fairness, and rematch motivation.
+
+## Approved world, map, visual and cosmetic system
 
 - [VORAVA Theme Bible](../docs/VORAVA_THEME_BIBLE.md) — approved mineral-dark/survey-paper foundation, narrowed brand-accent roles, semantic UI states, provisional color-universal faction candidates, and biome-art guidance.
+- [VORAVA World & Map Playability Bible](../docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary geography and history, The Shattered Crown, The Vesper Continent, fourteen individually named regional map identities, strategic purposes, fair-map criteria, Siltturn variants, and map QA.
 - [VORAVA Cosmetic System](../docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, history-based collections, Fieldbook inventory, visual-parity requirements, accessibility controls, and transparent acquisition principles.
 - [VORAVA CSS tokens](../design/vorava-theme.css) — implementation tokens for brand surfaces, faction accents, tactical states, environmental art, themes, and reduced-effects settings.
 
-## Engineering research
+## Round two: habit formation and retention research
 
-- [Engineering Research](ENGINEERING_RESEARCH.md) — deterministic simulation, automated testing, agents, balance experiments, browser rendering, networking, hosting, telemetry, and asset pipelines.
+- [Habit Formation and Retention Research](HABIT_AND_RETENTION_RESEARCH.md) — November 12, 2026 follow-up covering behavioral science of habit formation, retention benchmarks, engagement mechanics, web onboarding, session architecture, horizontal-only meta-progression, social retention features, leaderboards, game feel, ethical guardrails, and a first-build telemetry plan.
 
-## Game modes and thematic direction
+## Competitive map design research
 
-- [Game Modes and Theme Research](GAME_MODES_AND_THEME_RESEARCH.md) — strategy-game case studies, research on first-time reasoning and motivation, faction asymmetry, diplomacy, VORAVA world identity, and mode candidates.
-- [Mode Portfolio Candidates](../docs/MODE_PORTFOLIO_CANDIDATES.md) — practical candidate brief for ranked 1v1, private play, FFA, teams, co-op scenarios, and Siltturn challenges.
+- [VORAVA Six-Map Design Library](../docs/maps/README.md) — index for the six full map design briefs.
+- [Map Design Research Foundations](../docs/maps/MAP_DESIGN_RESEARCH_FOUNDATIONS.md) — cross-map evidence on developer workflows, terrain topology, procedural balancing, geography, and accessibility.
+
+## Round three: core gameplay evidence and the prioritized playtest plan
+
+- [Core Gameplay Research](CORE_GAMEPLAY_RESEARCH.md) — November 2026 round covering laboratory evidence on all-pay auctions, Colonel Blotto allocation, human-swarm control, decision-time versus decision-quality, GTO versus exploitative play, WEGO design case studies, and playtesting methodology.
+- [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — operational plan for instrumented concept tests, P0–P3 gates, onboarding, session fit, FFA/mode scaling, recruitment, and explicit concept-selection rules.
 
 ## Original research preserved separately
 
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
 - [Frontier Pact Research Blueprint](FRONTIER_PACT_RESEARCH_BLUEPRINT.md) — full text of the original browser-strategy research blueprint, including its evidence-strength labels, proposed supply-network/temporary-alliance direction, counterplay, technical plan, and references.
+
+## VORAVA visual, accessibility and cosmetic research
+
+- [Palette and Cosmetics Research](VORAVA_PALETTE_AND_COSMETICS_RESEARCH.md) — contrast audit of the current palette, candidate extensions, faction/biome separation, cosmetic motivations, catalogue architecture, progression, and competitive fairness.
+- [Competitive Readability and Cosmetic Economy Research](VORAVA_COMPETITIVE_READABILITY_AND_COSMETIC_ECONOMY_RESEARCH.md) — map/UI clarity, color-vision accessibility, cosmetic perceptual parity, Fieldbook research, ethical progression, and the next validation programme.
+
+These reports are evidence reviews and test plans, not claims that the palette or cosmetic system has passed production validation. The existing CSS tokens have not been changed by these reports.
 
 ## How to interpret this archive
 

@@ -44,6 +44,8 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) — approved visual, environmental, narrative and production direction.
 - [VORAVA CSS tokens](design/vorava-theme.css) — implementation-ready visual variables.
 - [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic taxonomy, visual-parity rules, collections and fair acquisition principles.
+- [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, two macro-regions, fourteen regional map identities, strategic roles, map fairness and production QA.
+- [VORAVA Six-Map Design Library](docs/maps/README.md) — six full competitive map briefs and cross-map research.
 
 ## Project operating system
 
@@ -56,10 +58,6 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source claims, limitations, design implications, and validation status.
 - [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) — case studies and recommendations for VORAVA's core-loop candidates, modes, factions, and Siltturn theme.
 
-## Quality checks
-
-Run `python scripts/validate_repo.py` to check required files, local Markdown links, and basic prototype integrity. GitHub Actions runs the check on pushes and pull requests.
-
 ## Research
 
 The earlier naming-system research report is available at:
@@ -69,4 +67,4 @@ The report's recommendations are design research, not legal advice or trademark 
 
 ## Research archive
 
-The complete research record is in [`research/`](research/README.md), including the original design reports, engineering research, and game-mode/theme research. Treat research-backed design translations as hypotheses until tested.
+The complete research record is in [`research/`](research/README.md), including the master design dossier, original research documents, and dedicated VORAVA visual-readability and cosmetic-economy studies. Treat research-backed design translations as hypotheses until tested.

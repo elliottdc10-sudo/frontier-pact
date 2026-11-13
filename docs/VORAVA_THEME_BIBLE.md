@@ -9,6 +9,8 @@
 
 This document turns the VORAVA identity into a usable art and worldbuilding system. It is a production guide, not a claim that every listed faction, biome, story event, or gameplay effect has already been implemented. The exact ruleset remains under prototype testing.
 
+**Map and playability companion:** See [VORAVA World & Map Playability Bible](VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) for the full planetary history, atlas-region stories, individual map identities, strategic purposes, fair-map requirements, and production QA. The Theme Bible owns the brand and visual-system rules; the companion bible owns regional identity and playable map design.
+
 ---
 
 # 1. The creative thesis
@@ -920,3 +922,12 @@ This section records the currently approved design decisions and takes precedenc
 - The four faction palettes remain provisional until tested on every competitive map, at actual gameplay zoom levels, in grayscale, and under common color-vision simulations.
 - Accessibility options such as high-contrast mode, reduced visual effects, and alternate map markers are gameplay usability features, not paid cosmetics.
 - The theme bible defines intended art direction; it does not mean all art, cosmetics, factions, or interface elements have already been implemented.
+
+
+## 20. Research basis and validation status
+
+The palette and cosmetics evidence review is documented in [Palette and Cosmetics Research](../research/VORAVA_PALETTE_AND_COSMETICS_RESEARCH.md). The follow-on competitive readability and cosmetic-economy programme is documented in [Competitive Readability and Cosmetic Economy Research](../research/VORAVA_COMPETITIVE_READABILITY_AND_COSMETIC_ECONOMY_RESEARCH.md).
+
+These research documents refine the implementation constraints without silently approving new colors or assets. The current CSS tokens remain the working implementation baseline. Candidate colors, faction combinations and cosmetic finishes remain provisional until they pass interface contrast checks, map-context tests, common color-vision simulations, human accessibility review and competitive playtesting.
+
+**Authority:** the theme bible defines intended visual direction; the research archive records evidence and test requirements; actual player testing determines whether a visual choice is fit for competitive release.
