@@ -35,7 +35,7 @@ Do not record identifying or sensitive personal information.
 
 ## Staged-test discipline
 
-For Stage 1 control-model comparisons, use the same frozen Long Wind map and a fixed simple order protocol for region control, route control, and objective-access contest. Do not compare different control models on different first maps.
+For Stage 1 control-model comparisons, use the same frozen Long Wind map and alternating sequential turns with one control commitment per player turn for region control, route control, and objective-access contest. Rotate which player starts across matched tests. Do not compare different control models on different first maps.
 
 For order-timing tests, hold the provisional control model, map, legal actions, and information model constant while comparing sequential and simultaneous orders. Real-time is tested only when justified by prior results.
 

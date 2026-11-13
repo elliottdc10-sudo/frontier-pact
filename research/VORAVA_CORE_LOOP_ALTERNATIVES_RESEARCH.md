@@ -242,6 +242,7 @@ Use a staged factorial approach:
 
 **Stage 1 — Control object**
 - Keep the map, player count, information visibility, and order timing as similar as possible.
+- Use alternating sequential turns with one control commitment per player turn; rotate the first player across matched tests.
 - Compare region control, route control, and objective-access contest.
 - Record which map features players actually use in their decisions.
 

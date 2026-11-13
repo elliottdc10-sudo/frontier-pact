@@ -56,7 +56,7 @@ There are two independent research dimensions.
 - 2: Simultaneous hidden commitment and reveal.
 - 3: Real-time order submission, only if the earlier tests suggest the intended experience needs continuous timing.
 
-Do not test all combinations at once. First compare all three control models on the same Long Wind baseline under one simple and consistent order protocol. Then keep the strongest provisional control model and compare order timing. Stage 2 and later map tests assess portability; they must not be confused with the initial control-model comparison.
+Do not test all combinations at once. First compare all three control models on the same Long Wind baseline using alternating sequential turns with one control commitment per player turn. Rotate the first player across matched sessions. Then keep the strongest provisional control model and compare order timing. This sequential baseline is an experimental control, not an approved final timing model. Stage 2 and later map tests assess portability; they must not be confused with the initial control-model comparison.
 
 ## 4. The three paper prototypes
 
@@ -120,7 +120,7 @@ The first control-model comparison must use the **same frozen version of The Lon
 
 ### Stage 1 — The Long Wind: matched control-model baseline
 
-Compare Region Control, Route Control, and Objective-Access Contest using the same open map, player count, public information, starting seats, and simple fixed order protocol. The purpose is to discover which control object creates better decisions under comparable spatial conditions.
+Compare Region Control, Route Control, and Objective-Access Contest using the same open map, player count, public information, and starting seats. Use alternating sequential turns with one control commitment per player turn, and rotate which player starts across matched sessions. The purpose is to discover which control object creates better decisions under comparable spatial conditions.
 
 ### Stage 2 — one topology stress test for the provisional survivor
 

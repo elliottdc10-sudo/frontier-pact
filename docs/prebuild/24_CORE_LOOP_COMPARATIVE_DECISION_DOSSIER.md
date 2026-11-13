@@ -129,11 +129,13 @@ Hold constant:
 - same starting side and mirrored/rotated variants;
 - same public information;
 - same neutral introduction and rules-teach time;
-- same simple, fixed order protocol;
+- alternating sequential turns with one control commitment per player turn; first player rotated across matched sessions;
 - same test-session length and interview;
 - similar prototype materials and feedback quality.
 
 The exact actions and state effects must be specified separately for each control model, but the test must not introduce a new timing system, resource economy, hidden-information layer, or map gimmick for one model only.
+
+The Stage 1 order protocol is alternating sequential turns with exactly one control commitment per player turn. Rotate which player acts first across matched sessions and rotate or mirror seats where the map permits. This is a test-harness baseline only, not a decision that VORAVA's final matches should be turn-based.
 
 The Long Wind is a baseline because its open, multi-approach geography is intended to make control choices easier to observe. It is not assumed to be balanced or strategically solved.
 

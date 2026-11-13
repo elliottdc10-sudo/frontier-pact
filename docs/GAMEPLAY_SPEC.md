@@ -38,7 +38,7 @@ The first map-native study separates four independent variables:
 3. **Economic pressure:** any action limit, commitment budget, or resource is tested only after a baseline control/order structure exists.
 4. **Information model:** establish a full-information baseline, then test one information restriction at a time.
 
-Stage 1 compares the three control models on the same frozen version of The Long Wind using one simple, fixed order protocol. Stage 2 compares order timing only after a provisional control model emerges. Stages 3 and 4 add economic pressure and information restrictions separately. Changing several variables at once makes the result uninterpretable.
+Stage 1 compares the three control models on the same frozen version of The Long Wind using alternating sequential turns with one control commitment per player turn and a rotated first player. This is only a test baseline, not an approved final timing model. Stage 2 compares order timing only after a provisional control model emerges. Stages 3 and 4 add economic pressure and information restrictions separately. Changing several variables at once makes the result uninterpretable.
 
 These are research questions, not approved mechanics. The [Map-Native Core-Rules Comparative Research Dossier](prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) and [Map-Native Paper Prototype Test Program](../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) define the evaluation procedure.
 

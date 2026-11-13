@@ -178,7 +178,7 @@ Compare three separate control models on the same frozen version of **The Long W
 - **Route control:** players contest connections, crossings, passes, and alternative paths; regions act as anchors.
 - **Objective-access contest:** players contest public objectives; regions and routes determine access and opportunity.
 
-Use the same player count, map geometry, objective layout, public information, start-slot rotations, neutral facilitator script, and simple fixed order protocol. The actions and state effects must be complete enough to play, but do not introduce a different timing system, resource economy, or hidden-information layer for one model only.
+Use the same player count, map geometry, objective layout, public information, start-slot rotations, and neutral facilitator script. Stage 1 uses alternating sequential turns with one control commitment per player turn; rotate which player moves first across matched tests. The actions and state effects must be complete enough to play, but do not introduce a different timing system, resource economy, or hidden-information layer for one model only.
 
 The Long Wind is a baseline for observing the control question, not a claim that the map is already fair or solved. If one model advances, test it on a structurally different map such as The Threaded Isles, The Black Divide, or The Divided Current.
 

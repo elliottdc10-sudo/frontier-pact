@@ -13,7 +13,7 @@ Check an item only when evidence is linked.
 - [ ] Control model, order model, economic pressure, and information model are treated as separate experimental variables.
 
 - [ ] Region control, route control, and objective-access contest are compared on the same frozen Long Wind baseline.
-- [ ] Stage 1 keeps order timing, player count, objectives, public information, and start-slot rotation as similar as possible.
+- [ ] Stage 1 uses alternating sequential turns with one control commitment per player turn, rotating first player across matched tests; hold player count, objectives, public information, and start-slot rotation constant.
 - [ ] Concept comprehension is evaluated separately from playable-loop quality.
 - [ ] Test order, facilitator attention, and prototype polish are counterbalanced.
 - [ ] The provisional control model is tested on a structurally different map before advancement.
