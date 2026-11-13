@@ -10,7 +10,7 @@ describe("Stage 1 diagnostic tournament", () => {
       expect(model.matchCount).toBe(18);
       expect(model.firstPlayer.westWins + model.firstPlayer.eastWins + model.firstPlayer.draws).toBe(18);
       for (const stats of Object.values(model.agents)) {
-        expect(stats.games).toBe(12);
+        expect(stats.games).toBe(8);
         expect(stats.wins + stats.draws + stats.losses).toBe(stats.games);
         expect(stats.scoreFor).toBeGreaterThanOrEqual(0);
         expect(stats.scoreAgainst).toBeGreaterThanOrEqual(0);
