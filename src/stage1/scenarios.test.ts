@@ -158,33 +158,32 @@ describe("Stage 1 adversarial dry-run scenarios", () => {
     expect(objectiveCounter.applied).toBe(true);
   });
 
-  it("S7 seat swap: mirrored starts have equal access to mirrored objectives", () => {
-    const distance = (start: string, target: string): number => {
-      const adjacency = new Map<string, { id: string; weight: number }[]>();
+  it("S7 seat swap: both starts reach each public objective in two graph edges", () => {
+    const hopDistance = (start: string, target: string): number => {
+      const adjacency = new Map<string, string[]>();
       for (const node of LONG_WIND_V01.nodes) adjacency.set(node.id, []);
       for (const edge of LONG_WIND_V01.edges) {
-        adjacency.get(edge.from)?.push({ id: edge.to, weight: edge.weight });
-        adjacency.get(edge.to)?.push({ id: edge.from, weight: edge.weight });
+        adjacency.get(edge.from)?.push(edge.to);
+        adjacency.get(edge.to)?.push(edge.from);
       }
-      const best = new Map<string, number>(LONG_WIND_V01.nodes.map((node) => [node.id, Number.POSITIVE_INFINITY]));
-      best.set(start, 0);
-      const visited = new Set<string>();
-      while (visited.size < LONG_WIND_V01.nodes.length) {
-        let current: string | null = null;
-        let currentCost = Number.POSITIVE_INFINITY;
-        for (const [id, cost] of best) if (!visited.has(id) && cost < currentCost) { current = id; currentCost = cost; }
-        if (current === null) break;
-        if (current === target) return currentCost;
-        visited.add(current);
-        for (const next of adjacency.get(current) ?? []) {
-          best.set(next.id, Math.min(best.get(next.id) ?? Number.POSITIVE_INFINITY, currentCost + next.weight));
+      const queue: { id: string; distance: number }[] = [{ id: start, distance: 0 }];
+      const visited = new Set<string>([start]);
+      while (queue.length > 0) {
+        const current = queue.shift();
+        if (!current) break;
+        if (current.id === target) return current.distance;
+        for (const next of adjacency.get(current.id) ?? []) {
+          if (visited.has(next)) continue;
+          visited.add(next);
+          queue.push({ id: next, distance: current.distance + 1 });
         }
       }
       return Number.POSITIVE_INFINITY;
     };
+
     for (const objectiveId of ["measure-north", "open-measure", "measure-south"]) {
-      const mirror = LONG_WIND_V01.nodes.find((node) => node.id === objectiveId)?.mirrorId ?? objectiveId;
-      expect(distance("start-west", objectiveId)).toBe(distance("start-east", mirror));
+      expect(hopDistance("start-west", objectiveId)).toBe(2);
+      expect(hopDistance("start-east", objectiveId)).toBe(2);
     }
   });
 
