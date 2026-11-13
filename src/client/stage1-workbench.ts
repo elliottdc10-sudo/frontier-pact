@@ -7,7 +7,7 @@ import {
   getStage1LegalActions,
   getStage1RegionController,
   STAGE1_MATCH_ROUNDS,
-  STAGE1_OBJECTIVE_MOVE_BUDGET,
+  STAGE1_OBJECTIVE_MAX_EDGES_PER_ACTION,
 } from "../stage1/engine";
 import type { Stage1Action, Stage1MatchState, Stage1Model, Stage1Player } from "../stage1/types";
 
@@ -61,14 +61,9 @@ function nodeLabel(nodeId: string): string {
 function actionLabel(action: Stage1Action): string {
   if (action.type === "place-region-influence") return `Place influence · ${nodeLabel(action.regionId)}`;
   if (action.type === "place-route-influence") return `Claim route · ${edgeLabel(action.edgeId)}`;
-  const pathCost = action.path.slice(1).reduce((sum, id, index) => {
-    const previous = action.path[index];
-    const edge = LONG_WIND_V01.edges.find((candidate) =>
-      (candidate.from === previous && candidate.to === id) || (candidate.to === previous && candidate.from === id));
-    return sum + (edge?.weight ?? 0);
-  }, 0);
+  const pathEdges = Math.max(0, action.path.length - 1);
   const destination = action.path[action.path.length - 1] ?? "";
-  return `Move Team ${action.teamIndex + 1} · ${nodeLabel(destination)} (${pathCost.toFixed(2)})`;
+  return `Move Team ${action.teamIndex + 1} · ${nodeLabel(destination)} (${pathEdges} graph edge${pathEdges === 1 ? "" : "s"})`;
 }
 function recordAction(action: Stage1Action, actor: Stage1Player, round: number): void {
   actionLog.unshift(`R${round} · ${actor.toUpperCase()} · ${actionLabel(action)}`);
@@ -82,7 +77,7 @@ function resetMatch(): void {
     ? "Choose one legal region action. The opponent acts immediately afterward."
     : model === "route"
       ? "Choose one legal route touching your connected network."
-      : "Choose one of your teams, then select a destination within the movement budget.";
+      : "Choose one of your teams, then select a destination within two connected graph edges.";
   render();
 }
 function setModel(next: Stage1Model): void {
@@ -95,7 +90,7 @@ function setModel(next: Stage1Model): void {
     ? "SELECT A REGION TO PLACE ONE INFLUENCE MARKER"
     : model === "route"
       ? "SELECT A ROUTE TOUCHING YOUR CONNECTED NETWORK"
-      : "SELECT A DESTINATION WITHIN 2.00 ROUTE-COST UNITS";
+      : "SELECT A DESTINATION WITHIN 2 GRAPH EDGES";
   $("team-controls").hidden = model !== "objective";
   resetMatch();
 }
@@ -128,7 +123,7 @@ function selectNode(nodeId: string): void {
     const action = getStage1LegalActions(state).find((item) =>
       item.type === "move-survey-team" && item.teamIndex === selectedTeam && item.path[item.path.length - 1] === nodeId);
     if (action) chooseAction(action);
-    else { message = `That destination is outside Team ${selectedTeam + 1}'s movement budget.`; render(); }
+    else { message = `That destination is beyond Team ${selectedTeam + 1}'s two-edge movement range.`; render(); }
   }
 }
 function selectEdge(edgeId: string): void {
@@ -176,8 +171,6 @@ function renderMap(): void {
       const west = state.routeInfluence.west[index] ?? 0;
       const east = state.routeInfluence.east[index] ?? 0;
       if (west + east > 0) addText(mapElement, (a.x + b.x) / 2, (a.y + b.y) / 2 - 7, `W${west}:E${east}`, "edge-label");
-    } else if (model === "objective" && edge.band !== "cross-link") {
-      addText(mapElement, (a.x + b.x) / 2, (a.y + b.y) / 2 - 7, edge.weight.toFixed(2), "edge-label");
     }
   }
 
@@ -281,7 +274,7 @@ function render(): void {
   $("team-1").setAttribute("aria-pressed", String(selectedTeam === 1));
   $("team-controls").hidden = model !== "objective";
   $("action-help").textContent = model === "objective"
-    ? `Team ${selectedTeam + 1} moves at most ${STAGE1_OBJECTIVE_MOVE_BUDGET.toFixed(2)} route-cost units per action.`
+    ? `Team ${selectedTeam + 1} moves at most ${STAGE1_OBJECTIVE_MAX_EDGES_PER_ACTION} graph edges per action.`
     : "Choose a highlighted map element or use the legal-action list.";
   renderMap();
   renderActions();
@@ -328,7 +321,9 @@ function runSmokeTest(): void {
   const objectiveEast = mapElement.querySelector<SVGGElement>('[data-node-id="open-measure"]');
   objectiveEast?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   const objectiveAfterRound = state.round === 2 && state.scores.west === 0 && state.scores.east === 0;
-  const checks = { regionAfterWest, regionAfterRound, routeAfterWest, routeAfterRound, objectiveAfterWest, objectiveAfterRound };
+  const objectiveMovementCopy = $("map-instruction").textContent.includes("2 GRAPH EDGES") &&
+    $("action-help").textContent.includes("2 graph edges per action");
+  const checks = { regionAfterWest, regionAfterRound, routeAfterWest, routeAfterRound, objectiveAfterWest, objectiveAfterRound, objectiveMovementCopy };
   const passed = Object.values(checks).every(Boolean);
   document.body.dataset.stage1Smoke = passed ? "pass" : "fail";
   document.body.dataset.stage1SmokeResults = encodeURIComponent(JSON.stringify(checks));
