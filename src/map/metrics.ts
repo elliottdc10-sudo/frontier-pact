@@ -104,7 +104,11 @@ export function validateStrategicMap(map: StrategicMapDefinition): MapValidation
   }
 
   const existingEdges = new Set(map.edges.map((edge) => edgeKey(edge.from, edge.to)));
+  const seenUndirectedEdges = new Set<string>();
   for (const edge of map.edges) {
+    const undirectedKey = edgeKey(edge.from, edge.to);
+    if (seenUndirectedEdges.has(undirectedKey)) errors.push(`Duplicate route between ${edge.from} and ${edge.to}.`);
+    seenUndirectedEdges.add(undirectedKey);
     const from = nodeById.get(edge.from);
     const to = nodeById.get(edge.to);
     if (!from || !to) continue;
@@ -122,6 +126,10 @@ export function validateStrategicMap(map: StrategicMapDefinition): MapValidation
     if (!nodeById.has(slot.nodeId)) errors.push(`Start slot ${slot.id} references a missing node.`);
     const mirror = starts.find((candidate) => candidate.id === slot.mirrorId);
     if (!mirror || mirror.mirrorId !== slot.id) errors.push(`Start slot ${slot.id} has no reciprocal mirror slot.`);
+    const slotNode = nodeById.get(slot.nodeId);
+    const mirrorNode = mirror ? nodeById.get(mirror.nodeId) : undefined;
+    if (slotNode && slotNode.kind !== "start") errors.push(`Start slot ${slot.id} must reference a start node.`);
+    if (slotNode && mirrorNode && slotNode.mirrorId !== mirrorNode.id) errors.push(`Start slot ${slot.id} does not point to its mirrored start node.`);
   }
 
   const objectives = map.nodes.filter((node) => node.kind === "objective");
