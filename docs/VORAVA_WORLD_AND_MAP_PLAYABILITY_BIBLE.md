@@ -121,7 +121,65 @@ The Siltturn is important because it gives the planet a recognizable seasonal id
 
 The Siltturn is not a license to randomly change a ranked map during a match. In competitive play, any Siltturn scenario must be selected before the match, be visible to all players, have deterministic rules, and preserve side fairness. The default ranked map should remain stable during the match.
 
-### 3.3 The human and cultural history
+### 3.3 The procedural landform and biome system
+
+The procedural atlas uses a reusable physical-geography palette. These are **renderer classes**, not eleven mutually exclusive biomes and not gameplay movement rules. A single region can contain several classes, and a class can recur in several regions with different local materials, climate, vegetation, and lighting.
+
+The current NYX-04 terrain renderer classifies land into these eleven visual families:
+
+| Renderer class | Geographic formation and visual treatment |
+|---|---|
+| Open uplands | Rolling interior relief, broad divides, low hills, and open grassland or steppe cover |
+| Forest canopy | Irregular canopy masses concentrated in moisture-supported lowlands and upland belts; clearings and drainage corridors remain visible |
+| Folded alpine | High, steep, tectonically uplifted ridges, narrow spines, saddles, and exposed rock |
+| Volcanic provinces | Cones, crater rims, caldera remnants, lava benches, basalt fields, and mineralized slopes |
+| Mesas and terraces | Resistant caprock, flat or gently tilted tops, stepped scarps, and dissected margins |
+| Badlands | Dense gullies, branching ravines, exposed strata, alluvial fans, and strongly dissected slopes |
+| Dune fields | Wind-organized sand ridges and irregular dune patches, constrained by dry climate and sediment availability |
+| Wetlands | Low-gradient saturated ground, reed islands, pools, peat-like surfaces, and channel margins |
+| Cold uplands | High-elevation or high-latitude terrain with sparse cover, frost-weathered rock, and glacial or periglacial signatures |
+| Karst uplands | Irregular limestone-like plateaus, sink depressions, closed basins, and broken rock surfaces |
+| Coastal cliffs | Steep, wave-exposed land margins, headlands, notches, and abrupt transitions to shelf water |
+
+Water is classified separately from these land renderer classes. Deep ocean, shallow continental shelves, reefs, shoals, lakes, and river channels are hydrologic or bathymetric features, not extra land biomes. Rivers must be carved into the land mask and rendered as continuous water connected to their downstream receiving water body. Deltas may branch into distributaries; headwater streams should begin in high ground and merge downstream.
+
+#### Geographic causality
+
+The generator must not distribute these classes as independent random patches. Their placement follows a coherent causal order:
+
+1. Tectonic uplift and volcanic construction establish the major relief skeleton.
+2. Ridge orientation and elevation divide watersheds and influence precipitation.
+3. Drainage flows downhill, gathers tributaries, cuts valleys, and deposits sediment in lower-gradient basins.
+4. Wetlands and deltas occupy suitable low-gradient, water-fed settings; salt flats and dry basins occupy enclosed or poorly drained low points.
+5. Rain shadows, latitude, elevation, and moisture determine where forest, steppe, dune, and cold-upland cover can occur.
+6. Erosion and weathering modify slopes, scarps, terraces, gullies, and coastlines at several spatial scales.
+
+Natural irregularity should be multi-scale rather than uniformly noisy: large tectonic structures establish the silhouette, medium-scale erosion breaks up ridges and coastlines, and fine-scale texture adds local variation. Avoid repeated identical peaks, smooth capsule-shaped islands, evenly spaced gullies, and random rivers that ignore elevation.
+
+#### Regional identity is a separate layer
+
+The fourteen proposed atlas identities are not fourteen biome types. They are regional compositions with distinct geography:
+
+- **Glasswater Shelf — The Pale Census:** shallow shelf, shoals, sediment ridges, and reef outcrops.
+- **Vesper Shoals — The Threaded Isles:** island-chain crossings, shelves, reefs, and channels.
+- **Siltwake Delta — The Divided Current:** trunk river, distributaries, sediment islands, and wetland margins.
+- **Deepwater Rift — The Blue Cut:** abyssal boundary and steep continental shelf edge.
+- **Mosswake Canopy — The Green Vault:** humid forest canopy, clearings, root corridors, and upland edges.
+- **Mirrorfen — The Still Mirror:** groundwater-fed fen, patterned wet ground, pools, and firm hummocks.
+- **Reedglass Marsh — The Reedglass Reach:** marsh channels, reed islands, shallow pools, and saturated lowlands.
+- **Windcut Steppe — The Long Wind:** open grassland, wind-shaped relief, dry washes, and broad approaches.
+- **Saltwind Basin — The Whitepan:** enclosed low basin, evaporite flats, saline margins, and ephemeral drainage.
+- **Redglass Barrens — The Rusted Index:** arid mineral uplands, weathered rock, and exposed sedimentary surfaces.
+- **Emberfold Escarpment — The Copper Steps:** layered basalt, lava-flow benches, and staircase-like scarps.
+- **Basalt Spine — The Black Divide:** a major ridge system, broken passes, and volcanic rock.
+- **Bluefall Highlands — The Headwater Crown:** highland headwaters, steep tributaries, ridges, and cold upland zones.
+- **Shardstone Uplands — The Broken Table:** karst-like uplands, mesas, closed depressions, and eroded tablelands.
+
+A region can mix several renderer classes, but it must retain a recognizable geographic signature. The two NYX-04 macro-regions, **The Shattered Crown** and **The Vesper Continent**, remain existing visual studies; the fourteen entries above remain proposed regional identities until each receives its own authored map and validation.
+
+These classes describe appearance and environmental formation only. They do not independently grant movement penalties, concealment, line-of-sight changes, resource bonuses, or other gameplay effects. Those require separate rules and competitive tests.
+
+### 3.4 The human and cultural history
 
 Vorava should feel inhabited before the current competition begins. Its regions have local histories, names, working knowledge, and different reasons for valuing land and routes. The map's political history should not imply that a central survey institution invented the world or that local communities lacked geographic knowledge until an outside organization arrived.
 

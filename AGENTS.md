@@ -41,6 +41,7 @@ While changing code:
 
 Before declaring work complete:
 - Run `python scripts/validate_repo.py` when available.
+- Run `node scripts/verify_legacy_prototype.js` when present; run `node scripts/verify_legacy_browser.js` when a Chrome/Chromium binary is available.
 - Run relevant tests and report exactly which checks passed or were not run.
 - Manually verify the changed interaction in the target viewport(s) when UI behavior changes.
 - Check loading, empty, error, disabled, and edge states where applicable.

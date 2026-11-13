@@ -1,13 +1,13 @@
 # VORAVA Pre-Build Handbook
 
-This handbook extends existing research and remains separate from the formal gameplay specification and build roadmap. It records planning requirements and candidate hypotheses; it does not select or approve a core loop.
+This handbook extends existing research and remains separate from the formal gameplay specification and build roadmap. It records planning requirements and hypotheses for a provisional map-native strategy direction; it does not approve final match rules.
 
 ## Reading order
 
 ### Product and gameplay
 1. [Product Promise and Player Experience](01_PRODUCT_AND_PLAYER_EXPERIENCE.md)
 2. [Ruleset Readiness and Candidate Core Loops](02_RULESET_READINESS_AND_CANDIDATES.md)
-24. [Core-Loop Comparative Decision Dossier](24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md)
+24. [Map-Native Core-Rules Comparison Dossier](24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md)
 3. [World, Map Topology and Generation](03_WORLD_MAP_AND_GENERATION.md)
 4. [Economy, Territory, Logistics and Conflict](04_ECONOMY_TERRITORY_AND_CONFLICT.md)
 17. [Action Model and Resolution Contract](17_ACTION_MODEL_AND_RESOLUTION_CONTRACT.md)
@@ -50,8 +50,10 @@ This handbook extends existing research and remains separate from the formal gam
 
 ## Critical constraints
 
-- ROOST, TOLL, FRACTURE and Frontier Pact remain separate candidate core loops.
-- The final core loop remains unresolved.
+- ROOST, TOLL, FRACTURE and Frontier Pact are historical concepts/prototypes, not the active set of four competing build targets.
+- The current provisional direction is map-native strategy across the six authored maps.
+- Route-Control Contest (A) and Simultaneous Route Orders (B) are competing test structures; neither is selected.
+- The final action system, timing model, economy, scoring, and victory conditions remain unresolved.
 - The Siltturn must be deterministic, symmetric, visible and learnable if it ever affects ranked play.
 - Factions remain provisional and initially mostly symmetric.
 - No monetization during core-loop research.

@@ -8,13 +8,15 @@ Check an item only when evidence is linked.
 - [ ] Success measures include comprehension, agency, fairness and rematch intent.
 - [ ] Claims labeled evidence, practice, hypothesis or decision.
 - [ ] Existing docs cross-linked and contradictions logged.
-- [ ] ROOST, TOLL, FRACTURE and Frontier Pact remain separate.
+- [ ] Historical ROOST/TOLL screening results are preserved and not mistaken for current roadmap tasks.
+- [ ] The provisional map-native direction is clearly distinguished from approved final rules.
 
-- [ ] All candidates use a frozen, structurally equivalent concept packet.
+- [ ] Route-Control Contest (A) and Simultaneous Route Orders (B) use frozen, matched rules packets.
+- [ ] Both prototypes use the same versioned baseline map, objective layout, and tested start slots.
 - [ ] Concept comprehension is evaluated separately from playable-loop quality.
-- [ ] Test order, facilitator attention and prototype polish are counterbalanced.
-- [ ] Independent repeat sessions and seat rotations are recorded where applicable.
-- [ ] Candidate hard gates, confidence labels and contradictory evidence are documented.
+- [ ] Test order, facilitator attention, and prototype polish are counterbalanced.
+- [ ] The Long Wind baseline is followed by a structurally different map test.
+- [ ] Repeated sessions, rotated starts, hard gates, confidence labels, and contradictory evidence are recorded.
 
 ## Gate 1 — Paper prototype
 - [ ] Objective, terminal conditions, seats and initial state defined.
