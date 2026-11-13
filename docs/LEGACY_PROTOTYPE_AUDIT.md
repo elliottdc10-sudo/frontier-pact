@@ -306,6 +306,7 @@ The following items must remain visible during extraction. They should not be si
 | L-14 | Neutral regions count as hostile to every faction; allies are non-hostile in Teams | Important for action legality and march arrival | Baseline behavior; requires explicit design review |
 | L-15 | Recruitment and depot/fort construction do not require supply | Isolated holdings can still be developed using stored player treasury/manpower | Baseline behavior; intent unknown |
 | L-16 | `capitalFaction` is not cleared when all region fields are reset, although `capital` is cleared | Stale metadata remains on inactive former capital regions; current checks gate on the capital flag | Cleanup issue, currently masked by the flag |
+| L-17 | March's eight-unit availability rule and adjacency rule are enforced by UI state, not fully repeated in the click handler | Direct invocation of the handler can bypass UI-only validation | Validation-boundary weakness; future core must validate commands independently |
 
 Other gaps: no fog of war, visibility rules, diplomacy, trade, player-to-player input, objective contesting, map variants, match persistence, surrender, reconnect, server authority, anti-cheat, or production telemetry. These are not secretly implemented by the current UI.
 
