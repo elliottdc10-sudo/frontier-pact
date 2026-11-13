@@ -6,6 +6,14 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 
 - [Master Game Design Dossier](MASTER_GAME_DESIGN_DOSSIER.md) — consolidated project history, evidence synthesis, concept evolution, prototype audit, ROOST and TOLL proposals, council synthesis, formal rules audit, technical architecture, competitive fairness, retention, map atlas, implementation ledger, claims ledger, test plans, bibliography, and source crosswalk. It includes full appendices reproducing the original deep-research report and Frontier Pact research blueprint.
 
+## Engineering research
+
+- [Engineering Research](ENGINEERING_RESEARCH.md) — source-backed findings and recommendations for deterministic simulation, reproducible testing, AI agents, tournament design, balance statistics, browser rendering, multiplayer networking, Vercel/Colyseus hosting, telemetry, and asset delivery.
+
+## Build plan
+
+- [VORAVA Build Roadmap](../docs/BUILD_ROADMAP.md) — phased architecture and implementation gates. It keeps the core loop and unapproved rules explicitly unresolved.
+
 ## Original research preserved separately
 
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
