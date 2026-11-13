@@ -34,7 +34,8 @@ export function evaluateLegacyTerminalState(state: MatchState): LegacyTerminalRe
   if (state.mode === "teams" && alliedRegions >= 15) {
     return { outcome: "victory", reason: "team-threshold" };
   }
-  if (playerCapitalLost && playerRegions === 0) {
+  const remainingTeamRegions = state.mode === "teams" ? alliedRegions : playerRegions;
+  if (playerCapitalLost && remainingTeamRegions === 0) {
     return { outcome: "defeat", reason: "capital-lost-and-no-territory" };
   }
 
