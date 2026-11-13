@@ -76,3 +76,6 @@ jobs:
 
       - name: Verify extracted core in Chromium when available
         run: node scripts/verify_core_browser.js
+
+      - name: Verify map topology workbench in Chromium when available
+        run: node scripts/verify_map_workbench_browser.js

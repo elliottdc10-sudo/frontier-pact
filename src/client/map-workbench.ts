@@ -147,3 +147,35 @@ renderMetrics();
 document.body.dataset.mapValidation = validation.valid ? "pass" : "fail";
 document.body.dataset.mapNodeCount = String(metrics.nodeCount);
 document.body.dataset.mapEdgeCount = String(metrics.edgeCount);
+
+
+function runMapWorkbenchSmokeTest(): void {
+  const northNode = mapElement.querySelector<SVGGElement>('[data-node-id="measure-north"]');
+  const centralNode = mapElement.querySelector<SVGGElement>('[data-node-id="open-measure"]');
+  const initialSelection = selectedNodeId === "open-measure";
+  northNode?.click();
+  const mouseSelection = selectedNodeId === "measure-north";
+  centralNode?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  const keyboardSelection = selectedNodeId === "open-measure";
+  const checks = {
+    validTopology: validation.valid,
+    expectedNodeCount: metrics.nodeCount === 11,
+    expectedEdgeCount: metrics.edgeCount === 18,
+    expectedObjectiveCount: metrics.objectiveCount === 3,
+    centralRouteIsShorter: (metrics.centralVsFlankDelta ?? 0) > 0,
+    initialSelection,
+    mouseSelection,
+    keyboardSelection,
+  };
+  const passed = Object.values(checks).every(Boolean);
+  document.body.dataset.mapSmoke = passed ? "pass" : "fail";
+  document.body.dataset.mapSmokeResults = encodeURIComponent(JSON.stringify({
+    checks,
+    metrics,
+    errors: validation.errors,
+  }));
+}
+
+if (new URLSearchParams(window.location.search).get("smoke") === "1") {
+  runMapWorkbenchSmokeTest();
+}
