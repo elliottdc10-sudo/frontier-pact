@@ -6,6 +6,12 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 
 - [Master Game Design Dossier](MASTER_GAME_DESIGN_DOSSIER.md) — consolidated project history, evidence synthesis, concept evolution, prototype audit, ROOST and TOLL proposals, council synthesis, formal rules audit, technical architecture, competitive fairness, retention, map atlas, implementation ledger, claims ledger, test plans, bibliography, and source crosswalk. It includes full appendices reproducing the original deep-research report and Frontier Pact research blueprint.
 
+## Approved visual and cosmetic system
+
+- [VORAVA Theme Bible](../docs/VORAVA_THEME_BIBLE.md) — approved mineral-dark/survey-paper foundation, narrowed brand-accent roles, semantic UI states, provisional color-universal faction candidates, and biome-art guidance.
+- [VORAVA Cosmetic System](../docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, history-based collections, Fieldbook inventory, visual-parity requirements, accessibility controls, and transparent acquisition principles.
+- [VORAVA CSS tokens](../design/vorava-theme.css) — implementation tokens for brand surfaces, faction accents, tactical states, environmental art, themes, and reduced-effects settings.
+
 ## Original research preserved separately
 
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
