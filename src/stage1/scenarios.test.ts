@@ -124,18 +124,38 @@ describe("Stage 1 adversarial dry-run scenarios", () => {
     expect(objective.teams.west[0]).toBe("measure-south");
   });
 
-  it("S6 trailing player: the immutable start keeps a legal frontier or movement option", () => {
-    const region = createStage1Match("region");
-    const regionAction = applyStage1Action(region, { type: "place-region-influence", regionId: "west-center" });
-    expect(regionAction.applied).toBe(true);
+  it("S6 trailing player: a player behind on score can still make a legal counter-move", () => {
+    let region = createStage1Match("region");
+    region = play(region, { type: "place-region-influence", regionId: "west-center" });
+    region = play(region, { type: "place-region-influence", regionId: "east-center" });
+    region = play(region, { type: "place-region-influence", regionId: "open-measure" });
+    region = play(region, { type: "place-region-influence", regionId: "east-center" });
+    expect(region.scores.west).toBeGreaterThan(region.scores.east);
+    region = play(region, { type: "place-region-influence", regionId: "west-center" });
+    const regionCounter = applyStage1Action(region, { type: "place-region-influence", regionId: "open-measure" });
+    expect(regionCounter.applied).toBe(true);
 
-    const route = createStage1Match("route");
-    const routeAction = applyStage1Action(route, { type: "place-route-influence", edgeId: "west-start-center" });
-    expect(routeAction.applied).toBe(true);
+    let route = createStage1Match("route");
+    route = play(route, { type: "place-route-influence", edgeId: "west-start-center" });
+    route = play(route, { type: "place-route-influence", edgeId: "east-center-start" });
+    route = play(route, { type: "place-route-influence", edgeId: "west-to-open-measure" });
+    route = play(route, { type: "place-route-influence", edgeId: "east-center-start" });
+    expect(route.scores.west).toBeGreaterThan(route.scores.east);
+    route = play(route, { type: "place-route-influence", edgeId: "west-start-center" });
+    const routeCounter = applyStage1Action(route, { type: "place-route-influence", edgeId: "open-measure-to-east" });
+    expect(routeCounter.applied).toBe(true);
 
-    const objective = createStage1Match("objective");
-    const objectiveAction = applyStage1Action(objective, { type: "move-survey-team", teamIndex: 0, path: ["start-west", "west-center"] });
-    expect(objectiveAction.applied).toBe(true);
+    let objective = createStage1Match("objective");
+    objective = play(objective, { type: "move-survey-team", teamIndex: 0, path: ["start-west", "west-center", "open-measure"] });
+    objective = play(objective, { type: "move-survey-team", teamIndex: 0, path: ["start-east"] });
+    expect(objective.scores.west).toBeGreaterThan(objective.scores.east);
+    objective = play(objective, { type: "move-survey-team", teamIndex: 0, path: ["open-measure"] });
+    const objectiveCounter = applyStage1Action(objective, {
+      type: "move-survey-team",
+      teamIndex: 0,
+      path: ["start-east", "east-center", "open-measure"],
+    });
+    expect(objectiveCounter.applied).toBe(true);
   });
 
   it("S7 seat swap: mirrored starts have equal access to mirrored objectives", () => {
