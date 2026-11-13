@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "chore/**"
+      - "docs/**"
       - "feat/**"
       - "fix/**"
       - "docs/**"
@@ -38,6 +39,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Install the TypeScript toolchain
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Type-check the deterministic core
+        run: npm run typecheck
+
+      - name: Run deterministic core unit tests
+        run: npm test
+
+      - name: Build the static browser prototype
+        run: npm run build
 
       - name: Validate repository
         run: python scripts/validate_repo.py
