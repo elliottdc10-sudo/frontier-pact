@@ -36,35 +36,35 @@ export function advanceLegacyV1Step(state: MatchState): LegacyStepResult {
   // Resolve only marches that were already in flight at the start of this
   // tick. Orders launched below begin counting down on the next tick.
   const marchResolution = resolveLegacyMarchTickWithEvents(next);
-  const afterMarches = marchResolution.state;
+  const working = marchResolution.state;
   events.push(...marchResolution.events);
 
   for (const faction of LEGACY_TURN_ORDER) {
     if (faction !== "player" && next.mode === "duel" && faction !== "red") continue;
 
     if (faction === "player") {
-      const income = calculateLegacyIncome(next, faction);
+      const income = calculateLegacyIncome(working, faction);
       next.gold += income;
       next.manpower += Math.max(1, Math.floor(income / 3));
     } else {
-      events.push(...takeLegacyAiTurn(next, faction));
+      events.push(...takeLegacyAiTurn(working, faction));
     }
   }
 
-  if (afterMarches.tick % 5 === 0) {
-    for (const region of afterMarches.regions) {
+  if (working.tick % 5 === 0) {
+    for (const region of working.regions) {
       if (region.owner === "neutral" || region.capital) continue;
-      const supplied = getLegacySuppliedRegionIds(afterMarches, region.owner);
+      const supplied = getLegacySuppliedRegionIds(working, region.owner);
       if (supplied.has(region.id)) region.units += 1;
     }
   }
 
-  const terminal = evaluateLegacyTerminalState(afterMarches);
+  const terminal = evaluateLegacyTerminalState(working);
   if (terminal) {
-    afterMarches.ended = true;
-    afterMarches.paused = true;
+    working.ended = true;
+    working.paused = true;
     events.push({ type: "match-ended", result: terminal });
   }
 
-  return { state: afterMarches, events, terminal };
+  return { state: working, events, terminal };
 }
