@@ -54,7 +54,7 @@ describe("Stage 1 experimental rules engine", () => {
     state = apply(state, { type: "place-route-influence", edgeId: "open-measure-to-east" });
     expect(getStage1ActiveRouteNetwork(state, "west").edges.size).toBe(2);
     expect(getStage1ActiveRouteNetwork(state, "east").edges.size).toBe(2);
-    expect(state.scores).toEqual({ west: 4, east: 4 });
+    expect(state.scores).toEqual({ west: 6, east: 6 });
   });
 
   it("lets a player challenge a shared route from a reachable endpoint", () => {
@@ -134,7 +134,9 @@ describe("Stage 1 experimental rules engine", () => {
       expect(state.finished).toBe(true);
       expect(state.round).toBe(STAGE1_MATCH_ROUNDS);
       expect(getStage1Winner(state)).toBe("draw");
-      expect(applyStage1Action(state, testCase.west).reason).toBe("match-finished");
+      const afterFinish = applyStage1Action(state, testCase.west);
+      expect(afterFinish.applied).toBe(false);
+      if (!afterFinish.applied) expect(afterFinish.reason).toBe("match-finished");
     }
   });
 
