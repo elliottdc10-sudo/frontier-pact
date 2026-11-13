@@ -180,3 +180,21 @@ The industry norm is 2–5 external playtests per year for established studios; 
 - **Both fail:** the shared design thesis (secret commit → reveal → resolve → diagnose) is challenged, not just its two instantiations. Return to the concept stage with the failure data — that is the cheapest outcome to detect and the most valuable.
 
 Every gate in this document is falsifiable with the instruments named, every instrument maps to a numbered risk in the dossier or a research finding with a source, and nothing is scheduled that depends on the concepts already being fun.
+
+---
+
+# 8. First automated simulation pass (13 November 2026)
+
+The first software screening run is archived in [PROTOTYPE_LAB_RESULTS.md](PROTOTYPE_LAB_RESULTS.md) and summarized in master dossier sections 18.5–18.7.
+
+- **TOLL:** 2,000 total bot matches, 1,000 per model. Model A exhausted the seven-node board in every match (3.09 mean rounds). Model B avoided board exhaustion but the aggressive archetype won 79.25% of its appearances. Both models recorded zero 3+ round dead-player streaks under the provisional code definition. Model A's spend/prize ratio was 2.009:1; Model B's was 1.303:1. First-action time and rules comprehension remain untested because these require human participants. Current disposition: no-go on both rule configurations pending revision.
+- **ROOST:** 75 parameter cells, 13 physics-band candidates, five of five deterministic replay checks passing. No cell passed the added 24-token hotspot marker-overlap proxy. The one-reveal stack/spread trials banked no boids; one 12-round sample banked 10, below the 20-bank end condition. Current disposition: continue physics tuning, but fix visible banking and active counterplay before human PvP.
+- **Important evidence boundary:** the ROOST force law, token field falloff, stack exponent, nest handling, and attrition selection are simulation assumptions used to operationalize underspecified rules. They are not approved final mechanics. Bot results cannot pass the human prediction, comprehension, loss-sentence, or rematch gates.
+
+## 8.1 Immediate iteration order
+
+1. Repair TOLL Model A's depleted objective supply/end structure and Model B's aggressive-strategy advantage without merging the payout models.
+2. For ROOST, add adversarial counter-Lure/Scare bot policies and make a visible bank possible in a six-second reveal.
+3. Re-run deterministic and full-match ledger tests after any rule/physics change.
+4. Only then run 5–8 first-time participants with blind moderation. Measure action time, comprehension disputes, human movement predictions, loss-sentence quality, and voluntary rematches.
+
