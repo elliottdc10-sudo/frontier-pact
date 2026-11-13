@@ -4,8 +4,12 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 ## Current direction: map-native convergence
 
-- [Map-Native Convergence Research](VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — 13 November 2026 synthesis of the legacy hex game, the six authored maps, and the Frontier Pact, ROOST, TOLL, and FRACTURE candidate work. It records what should be retained, transformed, deferred, or rejected, and the research basis for a geography-driven strategy game.
+- [Map-Native Convergence Research](VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — synthesis of the legacy hex game, the six authored maps, and the Frontier Pact, ROOST, TOLL, and FRACTURE candidate work.
+- [Core-Loop Alternatives Research](VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — comparison of region control, route control, objective-access contest, and independent order-timing models, with testable hypotheses and map-fit analysis.
 - [Unified Gameplay Direction](../docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — provisional shared strategic model, map layers, candidate player loop, prototype comparison, fairness QA, and unresolved decisions.
+- [Map Data Model and Authoring Spec](../docs/VORAVA_MAP_DATA_MODEL_AND_AUTHORING_SPEC.md) — map content contract, schema design, graph validation, variants, and authoring workflow.
+- [Map-Native Engine Architecture](../docs/VORAVA_MAP_NATIVE_ENGINE_ARCHITECTURE.md) — simulation boundaries, deterministic rules, multiplayer authority, replay, test architecture, and the legacy migration boundary.
+- [Map-Native Paper Test Program](../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — controlled comparisons to decide what players compete to control before implementation.
 
 ## Start with the master dossier
 
@@ -27,12 +31,12 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 ## Round three: core gameplay research
 
 - [Core Gameplay Research](CORE_GAMEPLAY_RESEARCH.md) — research on all-pay auctions, multi-front allocation, high-level swarm control, decision-time interpretation, opponent adaptation, WEGO examples, and playtesting methodology.
-- [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the historical playtest plan for the earlier separate concepts. Use it as archived concept research, not as the current implementation roadmap.
+- [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — historical playtest plan for the earlier separate concepts. Use it as archived concept research, not as the current implementation roadmap.
 - [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — corrected 13 November 2026 deterministic bot and simulation screening summary for the tested TOLL versions and ROOST physics parameter sweep.
 
 ### Prototype lab artifact availability
 
-The current main-branch tree contains the Prototype Lab Results summary and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. It does not contain the runnable research/prototypes directory, the raw CSV/JSON trial ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. The single segment does not establish that a full bundle is present. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting suite is runnable until the missing scripts, ledgers, and complete bundle are restored and verified.
+The main branch contains the Prototype Lab Results summary and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. It does not contain the runnable research/prototypes directory, the raw CSV/JSON trial ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. The single segment does not establish that a full bundle is present. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting suite is runnable until the missing scripts, ledgers, and complete bundle are restored and verified.
 
 ## Original research preserved separately
 
@@ -50,11 +54,11 @@ These reports are evidence reviews and test plans, not claims that the palette o
 
 - Published studies and primary sources are evidence; design translations are hypotheses.
 - Market reports and platform statistics are time-sensitive and must be rechecked before business decisions.
-- ROOST, TOLL, FRACTURE, and Frontier Pact remain distinct historical concepts or prototypes; this convergence document records a new direction without treating their mechanics as already merged.
+- ROOST, TOLL, FRACTURE, and Frontier Pact remain distinct historical concepts or prototypes; this convergence work records a new direction without treating their mechanics as already merged.
 - A mechanic is not validated because it is described convincingly. It needs formal rules, adversarial testing, playtests, and telemetry.
 - VORAVA is the preferred working identity; the map-native core direction remains provisional until tested.
 - No claim in this archive should be read as legal clearance, proof of commercial success, or proof that a proposed mechanic is fun.
 
 ## Research integrity
 
-Keep source links and bibliographic details attached to claims. Distinguish direct experimental evidence, observational studies, industry cases, technical references, and our own interpretations. When a claim cannot be verified or its source is weak, label it accordingly rather than presenting it as settled science.
+Keep source links and bibliographic details attached to claims. Distinguish direct experimental evidence, observational studies, industry cases, official standards, technical references, and our own interpretations. When a claim cannot be verified or its source is weak, label it accordingly rather than presenting it as settled science.

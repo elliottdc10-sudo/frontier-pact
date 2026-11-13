@@ -15,6 +15,10 @@ This is a **provisional design direction**, not an approved final rules specific
 Start with:
 - [Unified Gameplay Direction](docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — how the prototypes and map library are consolidated into one research direction.
 - [Map-Native Convergence Research](research/VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — evidence, candidate mechanics, map topology, validation methods, and limitations.
+- [Map Data Model and Authoring Spec](docs/VORAVA_MAP_DATA_MODEL_AND_AUTHORING_SPEC.md) — proposed map schema, graph invariants, six-map implications, variant policy, and authoring pipeline.
+- [Map-Native Engine Architecture](docs/VORAVA_MAP_NATIVE_ENGINE_ARCHITECTURE.md) — technical boundaries between legacy extraction, new simulation, browser client, multiplayer authority, and replay.
+- [Core-Loop Alternatives Research](research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — region control, route control, objective-access contest, and independent order-timing alternatives.
+- [Map-Native Paper Test Program](playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — comparison protocol and metrics before digital greyboxing.
 - [Legacy Prototype v1 Audit](docs/LEGACY_PROTOTYPE_AUDIT.md) — what the existing 5×5 hex browser prototype actually implements, and what is absent or suspect.
 
 The current preferred creative identity is **VORAVA**:
@@ -40,6 +44,8 @@ The current hex prototype is a legacy reference. Its current passive-income, sup
 ROOST, TOLL, and FRACTURE are separate historical concept studies, not finished modes and not packages of mechanics to combine wholesale. The current lab summary records that the tested TOLL versions failed their P0 screen and the tested ROOST parameter sweep did not find a combined scoring-and-counterplay candidate. The transferable ideas, such as bounded strategic commitments, opponent reading, and explainable resolution, remain hypotheses for the map-native prototype.
 
 The six maps are authored design briefs. They are not yet implemented or ranked-approved.
+
+The Phase 1 Legacy v1 core extraction is a separate engineering workstream. It may preserve the old game as a reproducible reference, but its old state types and rules are not the new map-native game.
 
 ## Historical naming
 
