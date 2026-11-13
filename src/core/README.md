@@ -15,6 +15,7 @@ This folder is the first host-independent TypeScript extraction of the existing 
 - `terminal.ts`: legacy player victory and defeat conditions.
 - `step.ts`: fixed legacy tick order and typed simulation events.
 - `invariants.ts`: runtime state-shape and value checks.
+- `replay.ts`: versioned command/tick logs, deterministic replay, canonical JSON, and non-cryptographic state checksums.
 
 ## Determinism contract
 
@@ -39,7 +40,7 @@ The command layer checks ownership, resources, fortification/depot limits, targe
 
 - The existing `index.html` remains the frozen legacy browser prototype and has not yet been wired to this core.
 - `core-preview.html` is a separate development preview that exercises this core through real typed commands and a browser-owned timer. It is not yet a replacement for the main legacy page.
-- Replay serialization, canonical state hashing, persistence, and multiplayer authority are later roadmap phases.
+- Replay logs and deterministic regression checks are implemented in `replay.ts`; durable storage, cryptographic integrity, and multiplayer authority remain later roadmap phases.
 - Tests characterize observed legacy behavior, including suspected defects. They do not approve those behaviors as final product rules.
 
 Run the full repository checks from the project root:
