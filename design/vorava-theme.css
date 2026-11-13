@@ -94,6 +94,19 @@
   --v-shadow-panel: 0 12px 36px rgba(0, 0, 0, 0.22);
 }
 
+/* Default dark theme */
+:root,
+[data-v-theme="atlas-dark"] {
+  --v-bg: var(--v-abyss-ink);
+  --v-surface: #22343A;
+  --v-surface-raised: var(--v-basalt);
+  --v-surface-overlay: #1D3036;
+  --v-text: var(--v-chalkline);
+  --v-text-muted: #BBC5BF;
+  --v-border: rgba(234, 229, 216, 0.18);
+  --v-focus-color: var(--v-focus-dark);
+}
+
 /* Light atlas surfaces use dark text and dark accent fills. */
 [data-v-theme="atlas-light"] {
   color-scheme: light;
@@ -107,19 +120,6 @@
   --v-action-primary: #286A72;
   --v-action-attention: #A34636;
   --v-focus-color: #8A641B;
-}
-
-/* Default dark theme */
-:root,
-[data-v-theme="atlas-dark"] {
-  --v-bg: var(--v-abyss-ink);
-  --v-surface: #22343A;
-  --v-surface-raised: var(--v-basalt);
-  --v-surface-overlay: #1D3036;
-  --v-text: var(--v-chalkline);
-  --v-text-muted: #BBC5BF;
-  --v-border: rgba(234, 229, 216, 0.18);
-  --v-focus-color: var(--v-focus-dark);
 }
 
 /* Optional high-contrast mode. Keep text and markers strong rather than neon. */
