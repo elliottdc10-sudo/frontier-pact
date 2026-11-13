@@ -38,7 +38,7 @@ The command layer checks ownership, resources, fortification/depot limits, targe
 ## Current limits
 
 - The existing `index.html` remains the frozen legacy browser prototype and has not yet been wired to this core.
-- Browser presentation and input adapters are not extracted yet.
+- `core-preview.html` is a separate development preview that exercises this core through real typed commands and a browser-owned timer. It is not yet a replacement for the main legacy page.
 - Replay serialization, canonical state hashing, persistence, and multiplayer authority are later roadmap phases.
 - Tests characterize observed legacy behavior, including suspected defects. They do not approve those behaviors as final product rules.
 
@@ -52,4 +52,5 @@ npm run build
 python scripts/validate_repo.py
 node scripts/verify_legacy_prototype.js
 node scripts/verify_legacy_browser.js
+node scripts/verify_core_browser.js
 ```
