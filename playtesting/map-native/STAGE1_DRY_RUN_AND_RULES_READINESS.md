@@ -237,7 +237,7 @@ The active matched comparison set is **Stage 1 Rules Packet v0.2.0**, built agai
 
 The packets share 12 rounds, one action per player per round, full information, no economy, no randomness, and a 36-point maximum per round. The shared maximum normalizes the score scale, not balance or strategic value.
 
-**Current decision remains inconclusive.** The next gate is independent rules-completeness review of the v0.2.0 packets, followed by appropriately supervised, voluntary, privacy-minimizing human sessions. Do not change the map or timing protocol during a matched comparison.
+**Current decision remains inconclusive.** This first-pass audit finds the mechanics executable and the scenario suite model-complete, but a second independent reviewer is still required before human sessions. The scripted S6 case checks only that a trailing player has a legal response; S10 checks deterministic replay, not independent human outcome prediction. Any human sessions must remain appropriately supervised, voluntary, and privacy-minimizing. Do not change the map or timing protocol during a matched comparison.
 
 ## 11. Executable dry-run result
 
