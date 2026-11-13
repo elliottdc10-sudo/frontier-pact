@@ -45,6 +45,20 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [VORAVA CSS tokens](design/vorava-theme.css) — implementation-ready visual variables.
 - [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic taxonomy, visual-parity rules, collections and fair acquisition principles.
 
+## Project operating system
+
+- [Agent and Contributor Instructions](AGENTS.md) — shared context and workflow for coding agents and contributors.
+- [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md) — established directions, hypotheses, and open rules.
+- [Gameplay Specification](docs/GAMEPLAY_SPEC.md) — formal rules framework; unresolved mechanics remain TBD.
+- [Build Roadmap](docs/BUILD_ROADMAP.md) — phased architecture for the simulation core, replay, AI agents, balance lab, multiplayer, maps, and production.
+- [Mode Portfolio Candidates](docs/MODE_PORTFOLIO_CANDIDATES.md) — candidate formats, scenarios, seasonal modifiers, and mode approval criteria.
+- [Playtesting Protocol](playtesting/README.md) and [Session Template](playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of clarity, strategic depth, fairness, and rematch experience.
+- [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source claims, limitations, design implications, and validation status.
+
+## Quality checks
+
+Run `python scripts/validate_repo.py` to check required files, local Markdown links, and basic prototype integrity. GitHub Actions runs the check on pushes and pull requests.
+
 ## Research
 
 The earlier naming-system research report is available at:
@@ -54,4 +68,4 @@ The report's recommendations are design research, not legal advice or trademark 
 
 ## Research archive
 
-The complete research record is in [`research/`](research/README.md), including the master design dossier and the two original research documents. Treat research-backed design translations as hypotheses until tested.
+The complete research record is in [`research/`](research/README.md), including the original design reports, engineering research, and game-mode/theme research. Treat research-backed design translations as hypotheses until tested.
