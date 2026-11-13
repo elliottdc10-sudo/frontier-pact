@@ -3,8 +3,12 @@ import { calculateStrategicMapMetrics, shortestPathWeights, validateStrategicMap
 import type { StrategicMapNode } from "../map/types";
 
 const NS = "http://www.w3.org/2000/svg";
-const mapElement = document.getElementById("map") as SVGSVGElement;
-if (!mapElement) throw new Error("Missing map SVG.");
+function requireMapSvg(): SVGSVGElement {
+  const element = document.querySelector("#map");
+  if (!(element instanceof SVGSVGElement)) throw new Error("Missing map SVG.");
+  return element;
+}
+const mapElement = requireMapSvg();
 const $ = (id: string): HTMLElement => {
   const element = document.getElementById(id);
   if (!element) throw new Error(`Missing workbench element: ${id}`);
