@@ -192,6 +192,16 @@ test("AI march takes two full subsequent ticks like a player march", () => {
   assert.equal(game.regions[march.to].owner, "red");
 });
 
+test("New Match pauses the current simulation immediately", () => {
+  game.setup("duel"); game.paused = false;
+  const before = game.tick;
+  game.click("restartBtn");
+  assert.equal(game.paused, true);
+  assert.equal(game.element("intro").style.display, "grid");
+  game.step();
+  assert.equal(game.tick, before);
+});
+
 test("Supply follows connected same-owner regions from the capital", () => {
   game.setup("duel"); game.paused = true;
   game.regions[5].owner = "player";
