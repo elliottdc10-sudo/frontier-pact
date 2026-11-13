@@ -8,11 +8,11 @@ on:
       - "docs/**"
       - "feat/**"
       - "fix/**"
-      - "docs/**"
   pull_request:
     branches:
       - main
       - "chore/**"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:
@@ -60,3 +60,6 @@ jobs:
 
       - name: Run headless browser smoke test when Chromium is available
         run: node scripts/verify_legacy_browser.js
+
+      - name: Verify extracted core in Chromium when available
+        run: node scripts/verify_core_browser.js
