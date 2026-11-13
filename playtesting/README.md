@@ -7,6 +7,7 @@ This folder turns design hypotheses into repeatable tests. A playtest is evidenc
 - [Map-Native Paper Prototype Test Program](map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) defines the proposed controlled study.
 - [Stage 1 Rules Readiness and Structural Dry-Run](map-native/STAGE1_DRY_RUN_AND_RULES_READINESS.md) records the initial isomorphism audit and current packet-readiness gate.
 - [Stage 1 Rules Packets](map-native/rules/README.md) contains three mechanically distinct v0.1 hypotheses and their crosswalk.
+- [Stage 1 Deterministic Engine](../src/stage1/README.md) executes the packets and runs the ten adversarial scenario dry-runs.
 - [Strategic Control Models and Core-Loop Alternatives](../research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) compares region control, route control, and objective-access contest.
 - [Map-Native Core-Rules Comparative Research Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) defines the staged decision gates.
 
