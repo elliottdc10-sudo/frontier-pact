@@ -56,12 +56,13 @@ At cohesion 1.80 and Scare 8.0, nine stacking exponents were tested. At exponent
 
 ## Reproduction
 
-The repository contains the runnable scripts, regression tests, CSV trial records, JSON summaries, and full reports under `research/prototypes/`. The same materials are packaged in [the reproducible lab bundle](bundles/VORAVA_P0_LABS_BUNDLE.zip).
+This is a historical result summary, not a runnable experiment package. The current repository snapshot contains this report and one incomplete base64 segment at `research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00`. It does not contain the runnable `research/prototypes/` tree, raw CSV/JSON records, standalone lab reports, a complete ZIP archive, or the remaining bundle pieces and manifest required to reconstruct it. The reported results therefore cannot be independently reproduced from the checked-in materials.
 
 Run commands from the bundle root; see the bundle README for Python requirements and exact commands.
 
-- [TOLL P0 simulation report](prototypes/TOLL_P0_SIMULATION_REPORT.md)
-- [ROOST physics lab report](prototypes/ROOST_PHYSICS_LAB_REPORT.md)
-- [TOLL match ledger](prototypes/results/toll/toll_archetype_tournament.csv)
-- [ROOST candidate full-match ledger](prototypes/results/roost/roost_candidate_full_matches.csv)
-- [ROOST stacking trade-off table](prototypes/results/roost/roost_stack_bank_tradeoff.csv)
+Expected artifact paths cited by the original lab report, but not present in this repository snapshot:
+- `prototypes/TOLL_P0_SIMULATION_REPORT.md`
+- `prototypes/ROOST_PHYSICS_LAB_REPORT.md`
+- `prototypes/results/toll/toll_archetype_tournament.csv`
+- `prototypes/results/roost/roost_candidate_full_matches.csv`
+- `prototypes/results/roost/roost_stack_bank_tradeoff.csv`
