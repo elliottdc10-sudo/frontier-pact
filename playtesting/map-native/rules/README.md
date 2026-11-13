@@ -29,3 +29,5 @@ Playtests must be voluntary. Explain the activity and allow anyone to stop witho
 ## Interpretation rule
 
 The packets are designed to be testable, not to guarantee fun. Bot or facilitator dry-runs can identify ambiguity and obvious exploits; they cannot establish human enjoyment, fairness, comprehension, or rematch intent. No model advances without the packet gate, scenario coverage, and human evidence described in the paper-test program.
+
+Packet structure and shared controls are checked by `python scripts/verify_stage1_rules_packets.py` in CI.
