@@ -17,7 +17,8 @@ export interface Stage1TournamentModelReport {
   model: Stage1Model;
   matchCount: number;
   agents: Record<Stage1AgentId, Stage1AgentStats>;
-  firstPlayer: { westWins: number; eastWins: number; draws: number };
+  initiative: { firstMoverWins: number; secondMoverWins: number; draws: number };
+  seats: { westWins: number; eastWins: number; draws: number };
   selfPlay: Record<Stage1AgentId, { matches: number; westWins: number; eastWins: number; draws: number }>;
 }
 
@@ -70,7 +71,8 @@ function emptyStats(): Stage1AgentStats {
 function makeModelReport(model: Stage1Model, seeds: number): Stage1TournamentModelReport {
   const agents = Object.fromEntries(STAGE1_AGENT_IDS.map((id) => [id, emptyStats()])) as Record<Stage1AgentId, Stage1AgentStats>;
   const selfPlay = Object.fromEntries(STAGE1_AGENT_IDS.map((id) => [id, { matches: 0, westWins: 0, eastWins: 0, draws: 0 }])) as Stage1TournamentModelReport["selfPlay"];
-  const firstPlayer = { westWins: 0, eastWins: 0, draws: 0 };
+  const initiative = { firstMoverWins: 0, secondMoverWins: 0, draws: 0 };
+  const seats = { westWins: 0, eastWins: 0, draws: 0 };
   let matchCount = 0;
 
   const agentPairs: [Stage1AgentId, Stage1AgentId][] = [];
@@ -99,14 +101,14 @@ function makeModelReport(model: Stage1Model, seeds: number): Stage1TournamentMod
           throw new Error(`Stage 1 match contract violated: ${model}, seed ${seed}`);
         }
 
-        if (fixture.first === "west") {
-          if (result.winner === "west") firstPlayer.westWins += 1;
-          else if (result.winner === "east") firstPlayer.eastWins += 1;
-          else firstPlayer.draws += 1;
+        if (result.winner === "draw") {
+          initiative.draws += 1;
+          seats.draws += 1;
         } else {
-          if (result.winner === "east") firstPlayer.eastWins += 1;
-          else if (result.winner === "west") firstPlayer.westWins += 1;
-          else firstPlayer.draws += 1;
+          if (result.winner === fixture.first) initiative.firstMoverWins += 1;
+          else initiative.secondMoverWins += 1;
+          if (result.winner === "west") seats.westWins += 1;
+          else seats.eastWins += 1;
         }
 
         if (fixture.west === fixture.east) {
@@ -141,7 +143,7 @@ function makeModelReport(model: Stage1Model, seeds: number): Stage1TournamentMod
     }
   }
 
-  return { model, matchCount, agents, firstPlayer, selfPlay };
+  return { model, matchCount, agents, initiative, seats, selfPlay };
 }
 
 export function runStage1DiagnosticTournament(seedsPerPairing = 8): Stage1TournamentReport {
