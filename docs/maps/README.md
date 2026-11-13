@@ -50,3 +50,8 @@ This sequence adds strategic and visual complexity in stages. It is a proposed p
 - **Ranked-approved:** all map-specific competitive criteria have passed.
 
 No map advances status on the strength of a finished illustration alone.
+
+
+## First playable topology hypothesis
+
+- [The Long Wind Greybox v0.1](LONG_WIND_GREYBOX_V0_1.md) — an abstract, mirrored 1v1 strategic graph. This is not an approved ruleset or a balance claim.

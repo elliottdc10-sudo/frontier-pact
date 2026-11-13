@@ -52,12 +52,14 @@ The six maps are authored design briefs. They are not yet implemented or ranked-
 - [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, visual parity, collections and fair acquisition principles.
 - [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, regional identities, strategic roles, map fairness and production QA.
 - [VORAVA Six-Map Design Library](docs/maps/README.md) — six competitive map briefs and cross-map research.
+- [The Long Wind Greybox v0.1](docs/maps/LONG_WIND_GREYBOX_V0_1.md) — a testable, mirrored 1v1 topology hypothesis and its structural fairness checks.
 
 ## Core development (Phase 1 in progress)
 
 - [Deterministic Core Notes](src/core/README.md) — module boundaries, tick order, validation rules, and current migration limits.
 - Local checks: `npm install --no-package-lock --no-audit --no-fund`, `npm run typecheck`, `npm test`, and `npm run build`.
 - Headless deterministic match runner: `npm run simulate -- --mode duel --ticks 50` (supports `ffa`, `duel`, and `teams`; emits a JSON report and state checksum).
+- [Map topology workbench](map-workbench.html) — inspect the current Long Wind greybox hypothesis and structural route metrics without treating it as an approved ruleset.
 - The Vite dev server serves the frozen legacy `index.html` at `/` and the extracted-core developer preview at `/core-preview.html`. The main legacy page remains untouched while parity is established.
 
 ## Project operating system
@@ -68,10 +70,10 @@ The six maps are authored design briefs. They are not yet implemented or ranked-
 - [Build Roadmap](docs/BUILD_ROADMAP.md) — phased architecture for the simulation core, replay, AI agents, balance lab, multiplayer, maps, and production.
 - [Mode Portfolio Candidates](docs/MODE_PORTFOLIO_CANDIDATES.md) — candidate formats, scenarios, seasonal modifiers, and mode approval criteria.
 - [Playtesting Protocol](playtesting/README.md) and [Session Template](playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of clarity, strategic depth, fairness, and rematch experience.
+- [Strategic Control Models and Core-Loop Alternatives](research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — comparative research on region, route, and objective-access control, kept separate from order timing.
 - [Map-Native Paper Prototype Test Program](playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — staged tests that separate what players contest from how and when they submit orders.
 - [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source claims, limitations, design implications, and validation status.
 - [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) — case studies and recommendations for VORAVA's core-loop candidates, modes, factions, and Siltturn theme.
-- [Strategic Control Models and Core-Loop Alternatives](research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — comparative research on region, route, and objective-access control, kept separate from order timing.
 - [Pre-Build Research Handbook](docs/prebuild/README.md) — 24 planning chapters, readiness checklist, map-native comparison framework, and research evidence register.
 
 ## Research archive
