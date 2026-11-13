@@ -129,7 +129,7 @@ export function chooseStage1AgentAction(
       const right = actionKey(b);
       return left < right ? -1 : left > right ? 1 : 0;
     });
-    return ordered[seededIndex(ordered.length, seed)];
+    return ordered[seededIndex(ordered.length, seed)] ?? actions[0] ?? null;
   }
 
   if (agent === "score-greedy") {
