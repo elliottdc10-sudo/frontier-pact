@@ -159,6 +159,23 @@ This invokes the same mode-selection and setup path as the UI, then freezes the 
 
 **Classification:** defect/intent probe. The two-unit minimum is observed legacy behavior, not an approved balance rule.
 
+## Provisional fixture disposition
+
+The source does not contain comments or a decision record proving that any legacy mechanic was deliberately selected as final design. Therefore this audit separates **baseline parity fixtures** from **suspected-defect probes** instead of claiming unverified designer intent.
+
+| Fixture | Classification | Treatment |
+|---|---|---|
+| LP-01 — setup and mode roster | Baseline parity | Record the current deterministic setup; not approved as the final player count, spawn layout, or mode portfolio. |
+| LP-02 — recruitment | Baseline parity | Record current cost and unit changes; not approved as the final economy. |
+| LP-03 — fortification and depot | Baseline parity | Record current costs, cap, and tick income. UI feedback for isolated depots remains a separate defect probe. |
+| LP-04 — player march | Baseline parity | Record the player-side two-subsequent-tick trace. Compare it with the faster AI march behavior in L-01. |
+| LP-05 — connected supply | Baseline rule characterization | Record the current capital-rooted connectivity predicate using an injected test state; not final supply design. |
+| LP-06 — minimum survivors | Suspected-defect / intent probe | Preserve the two-unit minimum as an observed anomaly. Do not automatically carry it into the new core. |
+
+Cross-cutting likely defects or incomplete implementation probes: L-01 (AI/player march timing asymmetry), L-06 (isolated-depot feedback), L-07/L-08 (combat arithmetic and minimum survivors), L-10 (match continues under mode-selection modal), and L-17 (UI-only action validation). L-02/L-03, L-05, L-09, L-14, and L-15 remain design-intent questions or baseline behaviors until a separate decision is recorded. L-04, L-11, L-12, and L-13 are known prototype limitations or missing infrastructure rather than defects in a finished VORAVA ruleset.
+
+This is a classification of implementation evidence, not a claim about what the original author intended. It completes the audit-side categorization only; final rule approval remains outside Phase 0.
+
 ## Fixture status
 
 | Fixture | Source-derived expectation | Live browser replay | Design approval |
