@@ -52,6 +52,7 @@ The six maps are authored design briefs. They are not yet implemented or ranked-
 - [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, visual parity, collections and fair acquisition principles.
 - [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, regional identities, strategic roles, map fairness and production QA.
 - [VORAVA Six-Map Design Library](docs/maps/README.md) — six competitive map briefs and cross-map research.
+- [The Long Wind Greybox v0.1](docs/maps/LONG_WIND_GREYBOX_V0_1.md) — a testable, mirrored 1v1 topology hypothesis and its structural fairness checks.
 
 ## Core development (Phase 1 in progress)
 
