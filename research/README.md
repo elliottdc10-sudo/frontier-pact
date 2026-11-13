@@ -6,6 +6,11 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 
 - [Master Game Design Dossier](MASTER_GAME_DESIGN_DOSSIER.md) — consolidated project history, evidence synthesis, concept evolution, prototype audit, ROOST and TOLL proposals, council synthesis, formal rules audit, technical architecture, competitive fairness, retention, map atlas, implementation ledger, claims ledger, test plans, bibliography, and source crosswalk. It includes full appendices reproducing the original deep-research report and Frontier Pact research blueprint.
 
+## Game modes and thematic direction
+
+- [Game Modes and Theme Research](GAME_MODES_AND_THEME_RESEARCH.md) — case studies, research on first-time game reasoning and motivation, faction asymmetry, diplomacy, VORAVA world identity, and staged mode candidates.
+- [Mode Portfolio Candidates](../docs/MODE_PORTFOLIO_CANDIDATES.md) — practical candidate brief, including ranked 1v1, private play, FFA, teams, co-op scenarios, Siltturn challenges, and later diplomacy.
+
 ## Engineering research
 
 - [Engineering Research](ENGINEERING_RESEARCH.md) — source-backed findings and recommendations for deterministic simulation, reproducible testing, AI agents, tournament design, balance statistics, browser rendering, multiplayer networking, Vercel/Colyseus hosting, telemetry, and asset delivery.
