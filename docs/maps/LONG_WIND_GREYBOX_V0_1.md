@@ -20,7 +20,7 @@ Translate the authored Long Wind brief into a small, inspectable strategic graph
 
 ## Current measured structure
 
-The v0.1 graph contains 11 strategic nodes and 18 route edges. It has three candidate contest points. The shortest-path comparison is generated from the graph data and checked in automated tests.
+The v0.1 graph contains 11 strategic nodes and 18 route edges. It has three candidate contest points. The shortest-path comparison is generated from the graph data and checked in automated tests. In this version, the Open Measure is 1.90 abstract route units from either start, while each flank candidate is 2.15 units away, a 0.25-unit central distance advantage.
 
 The route weights are abstract topology units. They are not seconds, movement points, unit costs, or an approved balance target. The central-versus-flank distance difference is a hypothesis to inspect, not proof that the center is correctly valued.
 
