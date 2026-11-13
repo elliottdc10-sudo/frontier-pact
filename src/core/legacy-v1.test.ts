@@ -265,6 +265,7 @@ describe("Legacy Prototype v1 terminal checks", () => {
 describe("Legacy Prototype v1 deterministic simulation step", () => {
   it("does not advance a paused or ended match", () => {
     const paused = createLegacyV1State("duel");
+    paused.paused = true;
     const pausedResult = advanceLegacyV1Step(paused);
     expect(pausedResult.state).toBe(paused);
     expect(pausedResult.state.tick).toBe(0);
