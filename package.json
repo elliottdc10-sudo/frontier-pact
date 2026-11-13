@@ -6,7 +6,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core.json",
     "test": "vitest run",
-    "build": "vite build"
+    "build": "vite build",
+    "simulate": "node scripts/run_match.mjs"
   },
   "devDependencies": {
     "typescript": "6.0.3",
