@@ -20,6 +20,8 @@
 | Maximum score | 36 per round; 432 total |
 | Terminal | Higher score after round 12; tie is a draw |
 
+All Long Wind edge weights are topology-analysis metadata, not gameplay costs. Region Control uses graph adjacency only, Route Control treats each eligible edge equally, and Objective Access counts unweighted graph edges.
+
 ## What differs
 
 | Model | Controlled state | Action | Legal frontier | What scores |
