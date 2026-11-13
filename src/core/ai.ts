@@ -90,9 +90,9 @@ export function takeLegacyAiTurn(state: MatchState, faction: AiFactionId): Legac
       to: destination.id,
       owner: faction,
       units: send,
-      // AI orders are issued before this tick resolves marches, so compensate
-      // for the immediate ETA decrement and match a player's two full ticks.
-      eta: 3,
+      // New orders are created after the tick's existing marches resolve.
+      // They therefore receive the same two full subsequent ticks as player orders.
+      eta: 2,
     });
     events.push({
       type: "ai-march-launched",
