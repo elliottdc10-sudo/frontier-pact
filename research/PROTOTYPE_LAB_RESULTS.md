@@ -1,77 +1,67 @@
 # VORAVA Prototype Labs: TOLL P0 and ROOST Physics
 
 **Run date:** 13 November 2026  
-**Evidence status:** Automated simulation screening. Human playtest gates remain open.
+**Evidence status:** Corrected deterministic bot/simulation screening. Human playtest gates remain open.
 
 ## Decision summary
 
-Neither prototype is ready for human P0 sessions exactly as currently specified, but the runs narrowed the next work substantially.
+Neither concept passes its full automated P0 screen. The corrected code fixes a no-neighbor cohesion bug, measures isolated boids rather than fragment count, alternates bot seats in full-match comparisons, and reconciles recorded trial counts with their metadata.
 
-- **TOLL Model A (permanent, one-time acquisition):** 1,000 matches. The dead-player gate passed in the harness and spend/prize was 2.009:1, but every match claimed all seven nodes and ended after 3.09 rounds on average. The board cannot sustain the proposed 12-round game.
-- **TOLL Model B (recurring control):** 1,000 matches. No dead-player streaks and no early full-board exhaustion, but the aggressive archetype won 79.25% of its appearances. Spend/prize was 1.303:1, below the single-prize all-pay lab reference and not directly comparable because Model B creates recurring score.
-- **ROOST:** 75 physics/stacking parameter cells tested. Thirteen passed the provisional split, dissolve, stack/spread, and conservation screens. None passed the additional 24-token hotspot readability proxy. The best starting candidate from the coherent end is cohesion 1.80, Scare 8.0, stacking exponent 0.82.
-- **ROOST objective delivery:** no boids were banked in any of the 750 one-reveal stack-versus-spread tests. One 12-round match trace banked 10, below the 20-boid end condition.
+- **TOLL Model A:** 1,000 matches. No 3+ round dead-player streaks under the code proxy and 2.009:1 spend/prize, but all matches exhausted the seven-node map and ended after 3.09 rounds on average.
+- **TOLL Model B:** 1,000 matches. No early map exhaustion, but the aggressive archetype won 79.2% of its appearances. Spend/score was 1.303:1.
+- **ROOST:** 75 main physics cells, 13 dynamics-only candidates, **zero combined gameplay candidates**, and zero full matches reaching the 20-bank objective across 12 reference plus 78 candidate-match checks. All 78 candidate checks conserved the 48-boid ledger.
+- **Stacking trade-off:** the softer settings preserve closer stack/spread competition but score nothing; stronger settings allow banking but let the stack policy dominate. There is no tested scoring-and-counterplay band.
 
 ## TOLL P0 scorecard
 
-The bot tournament covered all 25 pairings of five fixed archetypes, with 40 seeds per pairing per model. Both players started at 12 chips, received +4 before rounds 2–12, could bid on at most three junctions, and paid every submitted bid whether it won or lost. The seven-node graph and unresolved payout/access details are documented in the full local report and reproducible bundle.
-
-| P0 gate | Model A | Model B | Status |
-|---|---:|---:|---|
-| No player dead for 3+ consecutive rounds | 0/1,000 matches | 0/1,000 matches | Pass in harness only |
-| Spend / prize | 2.009:1 | 1.303:1 | A within 2–5 lab reference; B below it |
-| Hoard behavior (spend ≤20% purse) | 33.8% of player-rounds | 23.7% | Present |
-| Overspend behavior (spend ≥50% purse) | 21.8% | 25.1% | Present |
-| First meaningful action <30 s | Not measured | Not measured | Human test pending |
-| 3 rounds without rules dispute | Not measured | Not measured | Human test pending |
-
-The hoard and overspend shares show both tails of behavior, not a formal statistical test of bimodality. The dead-player definition is a provisional code proxy: purse below two chips and no meaningful one-chip target under a previous-bid heuristic. It is not a self-report of perceived agency.
-
-### Additional TOLL results
-
-| Measure | Model A | Model B |
+| P0 instrument | Model A | Model B |
 |---|---:|---:|
-| Matches | 1,000 | 1,000 |
-| Mean rounds | **3.09** | **5.619** |
-| Matches ending from full board exhaustion | **100%** | **0%** |
-| Total chips spent | 22,207 | 42,910 |
-| Total score paid | 11,053 | 32,920 |
-| Aggressor strategy win share | 63.0% | **79.25%** |
+| 3+ consecutive dead-player rounds | 0% of matches | 0% of matches |
+| Chips spent / score paid | 2.009:1 | 1.303:1 |
+| Player-rounds spending ≤20% purse | 33.8% | 23.7% |
+| Player-rounds spending ≥50% purse | 21.8% | 25.1% |
+| Mean match length | 3.09 rounds | 5.62 rounds |
+| Early full-board exhaustion | 100.0% | 0.0% |
+| Aggressor strategy win share | 63.0% | 79.2% |
 
-**Model A diagnosis:** all seven junctions are acquired in every match. The 12-round loop has no remaining neutral acquisition targets. Increase/replenish objective supply or redesign the ownership/end structure before asking humans to play it.
+The dead-player measure is a heuristic based on purse below two chips and no meaningful one-chip target under a previous-opponent-bid proxy. It is not a human-agency measure. First-action time and the three-round rules-comprehension gate were not measured.
 
-**Model B diagnosis:** recurring control avoids permanent map depletion, but aggressive bidding dominates this bot population. The 79.25% win share is above the 70% warning threshold. Reduce recurring payouts and/or define a consistent holding cost, then rerun the same tournament.
+**TOLL decision:** no-go on both current configurations. Model A's objective supply/end structure fails. Model B's aggressive-policy advantage needs repair. Keep the models separate and rerun after formal rules edits.
 
-**TOLL decision: no-go on either current rule configuration.** Do not merge the two payout models. Repair the six open decisions in the playtest plan: ownership persistence, payout timing, three-front cap, tie/jackpot timing, income/attrition order, and final-round double.
-
-## ROOST physics scorecard
-
-The deterministic baseline uses 48 boids in a 400 × 240 field, a 10 Hz timestep, 6-second token effects, Reynolds-style separation/alignment/cohesion, Gaussian Lure/Scare fields, two nests, two-boid attrition per round, a 12-round cap, and a 20-bank win rule. Cohesion (1.80, 1.45, 1.10, 0.85, 0.60), Scare strength (5, 8, 11), and stacking exponent (0.78, 0.80, 0.82, 0.84, 0.86) produced 75 parameter cells.
+## ROOST P0 scorecard
 
 | Test | Result | Status |
 |---|---|---|
-| Meaningful split without dissolution | 13 candidate cells; examples show 50–87.5% split rates and 0% dissolution in candidates | Provisional physics-band pass |
-| Stack vs spread dominance | No candidate cell above 70% policy win share in 10 trials/cell | Provisional pass; only two policies and small sample |
-| Deterministic replay | 5/5 repeated hashes identical | Pass for tested local build |
-| 24-token marker clarity | 0–8.3% overlap when distributed; 75–95.8% at one hotspot | Hotspot proxy fail |
-| Actual banking in one reveal | 0 banked boids across 750 control trials | Fail / unresolved |
-| Full-match conservation | Sample: 10 banked + 24 attrited + 14 active = 48 | Pass for sample trace |
-| Human prediction accuracy | Not measured | Human test pending |
+| Split without dissolution | 13/75 dynamics cells | Intermediate pass only |
+| 24-token hotspot readability proxy | 0/75 cells | Fail |
+| Full-match checks | 12 reference + 78 candidate trials | Completed |
+| 20-bank wins in those checks | 0 | Fail / not demonstrated |
+| Combined gameplay candidates | 0/13 dynamics cells | Fail |
+| Candidate-match conservation | 78/78 | Pass |
+| Deterministic replay | 5/5 identical hashes | Pass for tested local build |
+| Human prediction accuracy | Not measured | Requires moderated sessions |
 
-Candidate starting cell: **cohesion 1.80 / Scare 8 / stack exponent 0.82** (62.5% good splits, 0% dissolution, stack 6 vs spread 4). The momentum diagnostic also found that an ahead-of-heading Lure beat a centered Lure in 90/90 tests, by 50.73 world units on average. This is a strong skill signal but needs an active counter-placement test before being called healthy or dominant.
+### Stacking response exposes the conflict
 
-**ROOST decision:** keep the physics workstream alive, but do not promote it to human PvP. Add active opposing Scare/counter-Lure policies, make a visible bank possible during a reveal, measure first-bank time and per-round bank rates, and test 24-token grouping at real UI zoom levels. The 20-bank condition was not observed in the sample full match.
+At cohesion 1.80 and Scare 8.0, nine stacking exponents were tested. At exponent 0.82, stack/spread won 12–8 and the six full matches banked zero. At 0.83, the result was 14–6 with zero banking. At 0.84, stack won 18–2 and banking began, but the spread policy was already dominated. At 0.95, five of six full matches reached 20 banked, but stack won all 20 one-reveal control trials. No setting passed the combined gate.
 
-## Exact scope and limitations
+## Scope and limitations
 
-- These are deterministic bot/simulation runs, not a moderated paper session, a production game build, or a rendered UI.
-- TOLL's six written rules contradictions remain unresolved. Model A and Model B were kept separate.
-- The ROOST force law, falloff, stacking response, nest banking, boundary handling, and attrition target selection are explicit baseline assumptions introduced to make simulation possible. They are not canonical game rules.
-- First-action time, rules comprehension, loss-sentence quality, rematch choice, spectator understanding, and human prediction accuracy remain pending.
-- Screening samples are too small to call parameter balance statistically robust. These results rank the next experiments; they do not prove either concept is fun.
+- TOLL is an automated deterministic bot tournament, not a human paper session. Model A and Model B remain separate assumptions because the original rules contain unresolved contradictions.
+- ROOST uses a provisional force model, falloff, stack response, nest geometry, banking rule, and attrition selection to make simulation possible. It is not canonical gameplay code.
+- The current ROOST control battery uses only stack and spread policies. Results do not establish how a diverse human population will play.
+- The 24-token overlap statistic is a geometric proxy, not screenshot- or user-tested UI evidence.
+- First-action time, rules comprehension, human prediction, loss attribution, spectator understanding, and voluntary rematch rates remain pending.
+- These are screening experiments, not proof of fun, balance, or commercial viability.
 
-## Reproducibility
+## Reproduction
 
-The complete reproducible bundle includes both Python harnesses, full detailed reports, aggregate JSON outputs, the 75-cell ROOST parameter sweep, replay checks, and the detailed generated trial data. The scripts are attached to the conversation as a ZIP bundle; they can be added to the repository under research/prototypes and research/results when the bundle is unpacked.
+The repository contains the runnable scripts, regression tests, CSV trial records, JSON summaries, and full reports under `research/prototypes/`. The same materials are packaged in [the reproducible lab bundle](bundles/VORAVA_P0_LABS_BUNDLE.zip).
 
-Source research and rationale remain in [CORE_GAMEPLAY_RESEARCH.md](CORE_GAMEPLAY_RESEARCH.md), and operational gates remain in [ROOST_TOLL_PLAYTEST_PLAN.md](ROOST_TOLL_PLAYTEST_PLAN.md).
+Run commands from the bundle root; see the bundle README for Python requirements and exact commands.
+
+- [TOLL P0 simulation report](prototypes/TOLL_P0_SIMULATION_REPORT.md)
+- [ROOST physics lab report](prototypes/ROOST_PHYSICS_LAB_REPORT.md)
+- [TOLL match ledger](prototypes/results/toll/toll_archetype_tournament.csv)
+- [ROOST candidate full-match ledger](prototypes/results/roost/roost_candidate_full_matches.csv)
+- [ROOST stacking trade-off table](prototypes/results/roost/roost_stack_bank_tradeoff.csv)
