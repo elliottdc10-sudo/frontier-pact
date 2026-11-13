@@ -63,7 +63,7 @@ The six map briefs are designed as distinct strategic experiences, not six versi
 
 All six remain proposed designs. The map index explicitly says they are not implemented, playable, balance-tested, or ranked-approved. Their strategic value is currently in the authored geography and the questions they are intended to create.
 
-Sources: [Six-map library index](../docs/maps/README.md) and the individual map briefs under [docs/maps](../docs/maps/).
+Sources: [Six-map library index](../docs/maps/README.md) and its six linked individual map briefs.
 
 ### 1.3 The other candidate concepts
 
@@ -118,7 +118,7 @@ This establishes that the local simulation could be made deterministic and that 
 
 These lab results are useful for rejecting fragile implementations early. They are not substitutes for human playtests. Human prediction, first-action time, loss attribution, spectator understanding, meaningful comeback chances, and voluntary rematches remain unmeasured.
 
-The current tracked main branch contains the summary report, but its recursive file tree does not contain the linked research/prototypes directory, raw CSV/JSON ledgers, scripts, or ZIP bundle described by the research index. The reported results are therefore **not independently reproducible from the current main checkout**. Preserve the summary as historical evidence, but restore and verify the referenced artifacts before treating the lab as reproducible research.
+The current main branch contains the summary report and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. However, its tracked tree does not contain the runnable research/prototypes directory, the raw CSV/JSON ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. The single segment is not enough to establish a complete reproducible artifact. The reported results are therefore **not independently reproducible from the current main checkout**. Preserve the summary as historical evidence, but restore and verify the missing scripts, ledgers, and complete bundle before treating the lab as reproducible research.
 
 Source: [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md).
 

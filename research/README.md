@@ -32,7 +32,7 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 ### Prototype lab artifact availability
 
-The current main-branch tree contains the Prototype Lab Results summary, but does not contain the linked research/prototypes directory, detailed scripts, raw CSV/JSON trial ledgers, or the ZIP/checksum bundle described in earlier versions of this index. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting bundle is present until those artifacts are restored and verified.
+The current main-branch tree contains the Prototype Lab Results summary and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. It does not contain the runnable research/prototypes directory, the raw CSV/JSON trial ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. The single segment does not establish that a full bundle is present. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting suite is runnable until the missing scripts, ledgers, and complete bundle are restored and verified.
 
 ## Original research preserved separately
 
