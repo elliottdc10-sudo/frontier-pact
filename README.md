@@ -39,6 +39,12 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 
 **Frontier Pact**, **LINEWARD**, and **GRADIAL** are earlier working directions, not the current preferred public identity. The repository slug **frontier-pact** is retained for continuity and does not override the VORAVA direction.
 
+## Design system
+
+- [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) — approved visual, environmental, narrative and production direction.
+- [VORAVA CSS tokens](design/vorava-theme.css) — implementation-ready visual variables.
+- [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic taxonomy, visual-parity rules, collections and fair acquisition principles.
+
 ## Research
 
 The earlier naming-system research report is available at:
