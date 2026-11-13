@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   applyLegacyPlayerCommand,
+  advanceLegacyV1Step,
+  assertLegacyStateInvariants,
   areLegacyFactionsHostile,
   areLegacyRegionsAdjacent,
   calculateLegacyDefense,
@@ -10,6 +12,7 @@ import {
   getLegacyNeighborIds,
   getLegacySuppliedRegionIds,
   getLegacyTeamId,
+  getLegacyStateInvariantViolations,
   LEGACY_MAP,
   resolveLegacyMarchTick,
   validateLegacyPlayerCommand,
@@ -255,5 +258,217 @@ describe("Legacy Prototype v1 terminal checks", () => {
       outcome: "defeat",
       reason: "capital-lost-and-no-territory",
     });
+  });
+});
+
+
+describe("Legacy Prototype v1 deterministic simulation step", () => {
+  it("does not advance a paused or ended match", () => {
+    const paused = createLegacyV1State("duel");
+    const pausedResult = advanceLegacyV1Step(paused);
+    expect(pausedResult.state).toBe(paused);
+    expect(pausedResult.state.tick).toBe(0);
+    expect(pausedResult.events).toHaveLength(0);
+
+    const ended = createLegacyV1State("duel");
+    ended.ended = true;
+    ended.paused = false;
+    const endedResult = advanceLegacyV1Step(ended);
+    expect(endedResult.state).toBe(ended);
+    expect(endedResult.state.tick).toBe(0);
+  });
+
+  it("advances the player economy by one tick without mutating the input state", () => {
+    const initial = createLegacyV1State("duel");
+    initial.paused = false;
+    const result = advanceLegacyV1Step(initial);
+
+    expect(result.state.tick).toBe(1);
+    expect(result.state.gold).toBe(122);
+    expect(result.state.manpower).toBe(81);
+    expect(initial.tick).toBe(0);
+    expect(initial.gold).toBe(120);
+    expect(initial.manpower).toBe(80);
+  });
+
+  it("keeps the legacy AI recruitment threshold and spend order", () => {
+    const initial = createLegacyV1State("duel");
+    initial.paused = false;
+    initial.regions[4]!.units = 33;
+
+    const result = advanceLegacyV1Step(initial);
+
+    expect(result.state.regions[4]!.units).toBe(40);
+    expect(result.state.aiFunds.red).toBe(42);
+    expect(result.events).toContainEqual({
+      type: "ai-recruited",
+      faction: "red",
+      regionId: 4,
+      units: 7,
+    });
+  });
+
+  it("preserves the AI march's same-tick ETA decrement", () => {
+    let state = createLegacyV1State("duel");
+    state.paused = false;
+    let thirdTick: ReturnType<typeof advanceLegacyV1Step> | undefined;
+
+    for (let index = 0; index < 3; index += 1) {
+      thirdTick = advanceLegacyV1Step(state);
+      state = thirdTick.state;
+    }
+
+    expect(state.tick).toBe(3);
+    expect(state.marches).toEqual([
+      { from: 4, to: 3, owner: "red", units: 17, eta: 1 },
+    ]);
+    expect(thirdTick?.events).toContainEqual({
+      type: "ai-march-launched",
+      faction: "red",
+      regionId: 4,
+      targetRegionId: 3,
+      units: 17,
+    });
+
+    const fourthTick = advanceLegacyV1Step(state);
+    expect(fourthTick.state.marches).toHaveLength(0);
+    expect(fourthTick.state.regions[3]!.owner).toBe("red");
+    expect(fourthTick.state.regions[3]!.units).toBe(12);
+    expect(fourthTick.events).toContainEqual({
+      type: "region-captured",
+      faction: "red",
+      previousOwner: "neutral",
+      regionId: 3,
+      survivingUnits: 12,
+    });
+  });
+
+  it("resolves a player march on the second subsequent tick", () => {
+    let state = createLegacyV1State("duel");
+    const command = applyLegacyPlayerCommand(state, {
+      type: "march",
+      fromRegionId: 0,
+      toRegionId: 1,
+    });
+    expect(command.applied).toBe(true);
+    if (!command.applied) return;
+    state = command.state;
+    state.paused = false;
+
+    const firstTick = advanceLegacyV1Step(state);
+    expect(firstTick.state.marches[0]?.eta).toBe(1);
+    const secondTick = advanceLegacyV1Step(firstTick.state);
+
+    expect(secondTick.state.regions[1]!.owner).toBe("player");
+    expect(secondTick.state.regions[1]!.units).toBe(18);
+    expect(secondTick.state.regions[0]!.units).toBe(17);
+    expect(secondTick.state.gold).toBe(124);
+    expect(secondTick.state.manpower).toBe(82);
+    expect(secondTick.state.marches).toHaveLength(0);
+  });
+
+  it("applies supplied non-capital passive growth every fifth tick", () => {
+    let state = createLegacyV1State("duel");
+    state.paused = false;
+    state.regions[5]!.owner = "player";
+    state.regions[5]!.units = 10;
+
+    for (let index = 0; index < 5; index += 1) {
+      state = advanceLegacyV1Step(state).state;
+    }
+
+    expect(state.tick).toBe(5);
+    expect(state.regions[5]!.units).toBe(11);
+    expect(state.regions[0]!.units).toBe(42);
+  });
+
+  it("ends the match after the player loses its capital and all personal territory", () => {
+    const initial = createLegacyV1State("duel");
+    initial.paused = false;
+    initial.regions[0]!.owner = "red";
+
+    const result = advanceLegacyV1Step(initial);
+
+    expect(result.terminal).toEqual({
+      outcome: "defeat",
+      reason: "capital-lost-and-no-territory",
+    });
+    expect(result.state.ended).toBe(true);
+    expect(result.state.paused).toBe(true);
+    expect(result.events).toContainEqual({ type: "match-ended", result: result.terminal });
+  });
+
+  it("keeps the legacy team-defeat asymmetry when an ally retains land", () => {
+    const initial = createLegacyV1State("teams");
+    initial.paused = false;
+    initial.regions[0]!.owner = "red";
+    initial.regions[1]!.owner = "gold";
+
+    const result = advanceLegacyV1Step(initial);
+
+    expect(result.terminal).toEqual({
+      outcome: "defeat",
+      reason: "capital-lost-and-no-territory",
+    });
+    expect(result.state.regions[1]!.owner).toBe("gold");
+    expect(result.state.ended).toBe(true);
+  });
+
+  it("returns a victory event after a player-side enemy-capital capture", () => {
+    const initial = createLegacyV1State("duel");
+    initial.paused = false;
+    initial.regions[4]!.owner = "player";
+
+    const result = advanceLegacyV1Step(initial);
+
+    expect(result.terminal).toEqual({
+      outcome: "victory",
+      reason: "enemy-capital",
+    });
+    expect(result.state.ended).toBe(true);
+    expect(result.state.paused).toBe(true);
+  });
+});
+
+describe("Legacy Prototype v1 state invariants", () => {
+  it("accepts fresh states for every supported mode", () => {
+    for (const mode of ["ffa", "duel", "teams"] as const) {
+      const state = createLegacyV1State(mode);
+      expect(getLegacyStateInvariantViolations(state)).toEqual([]);
+      expect(() => assertLegacyStateInvariants(state)).not.toThrow();
+    }
+  });
+
+  it("rejects invalid resource, garrison, fortification, and march state", () => {
+    const state = createLegacyV1State("duel");
+    state.gold = -1;
+    state.regions[0]!.units = -3;
+    state.regions[0]!.fort = 4;
+    state.marches.push({
+      from: 0,
+      to: 999,
+      owner: "player",
+      units: 0,
+      eta: 0,
+    });
+
+    const violations = getLegacyStateInvariantViolations(state);
+    expect(violations).toContain("gold must be a non-negative safe integer");
+    expect(violations).toContain("region 0 units must be a non-negative safe integer");
+    expect(violations).toContain("region 0 fortification must be an integer from 0 to 3");
+    expect(violations).toContain("march 0 references a missing region");
+    expect(violations).toContain("march 0 units must be a positive safe integer");
+    expect(violations).toContain("march 0 ETA must be a positive safe integer");
+    expect(() => assertLegacyStateInvariants(state)).toThrow(/Invalid Legacy Prototype v1 state/);
+  });
+
+  it("keeps valid state invariants after repeated deterministic steps", () => {
+    let state = createLegacyV1State("duel");
+    state.paused = false;
+    for (let index = 0; index < 20; index += 1) {
+      state = advanceLegacyV1Step(state).state;
+      if (state.ended) break;
+      expect(getLegacyStateInvariantViolations(state)).toEqual([]);
+    }
   });
 });
