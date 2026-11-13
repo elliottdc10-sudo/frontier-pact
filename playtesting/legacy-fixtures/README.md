@@ -5,7 +5,7 @@
 **Prototype:** [index.html](../../index.html)  
 **Audit:** [LEGACY_PROTOTYPE_AUDIT.md](../../docs/LEGACY_PROTOTYPE_AUDIT.md)
 
-These are characterization fixtures, not approved VORAVA rules. They have been checked by ten Node.js tests against the prototype's actual inline JavaScript. A headless Chromium test also loaded the real page and replayed the Duel player-march path in LP-04. The remaining fixtures were validated at logic level, not individually replayed through browser UI. The later diagnostic fixtures deliberately inject state to isolate supply/combat arithmetic.
+These are characterization fixtures, not approved VORAVA rules. LP-01 through LP-04 exercise normal setup and player actions; LP-05 through LP-07 include diagnostic state injection to isolate supply, combat, and terminal logic. The complete fixture set is executed by the dependency-free Node harness and a free headless Chromium run in CI. The browser checks exercise actual page JavaScript and DOM controls, but they are not a substitute for full manual playtesting or responsive visual QA.
 
 ## Reproduction setup
 
@@ -159,6 +159,23 @@ This invokes the same mode-selection and setup path as the UI, then freezes the 
 
 **Classification:** defect/intent probe. The two-unit minimum is observed legacy behavior, not an approved balance rule.
 
+## LP-07 — Victory, defeat, and terminal-condition edge cases
+
+**Purpose:** verify every player-side terminal path and preserve the less intuitive edge behavior for later design review.
+
+**Starting configuration:** use a fresh match for each subcase. Freeze at tick 0 before directly applying the diagnostic ownership changes below. Call checkWin() after each setup.
+
+**Subcases and expected outcomes:**
+
+1. **Enemy capital captured:** start Duel, change region 4 (Redmere's capital) to Player ownership, then call checkWin(). Expected: ended is true and paused is true.
+2. **Player reaches fifteen regions:** start FFA. Keep all four original capitals unchanged; assign fourteen neutral non-capital regions to Player. Player then owns fifteen total regions. Expected: victory.
+3. **Shared team reaches fifteen regions:** start Teams. Keep Player's capital and Sunreach's capital, then assign thirteen neutral non-capital regions to Sunreach. The allied team owns fifteen regions while Player personally owns only one. Expected: victory.
+4. **Player loses all territory:** start Duel, transfer Ashford (ID 0) away from Player, and leave Player with no other regions. Expected: defeat and pause.
+5. **Player loses the capital but retains another region:** start Duel, transfer Ashford to Redmere and assign Northwatch (ID 1) to Player. Expected: the match does not end.
+6. **Teams edge case — ally survives:** start Teams, transfer Ashford away from Player and leave a single region owned by Sunreach. Expected legacy behavior: the match still ends in Player defeat because the defeat check counts Player-owned regions rather than allied-team holdings. This is recorded as a behavior probe, not an endorsed team-mode rule.
+
+**Classification:** terminal-rule characterization plus a suspected team-defeat asymmetry. The thresholds and conditions describe the legacy implementation only.
+
 ## Provisional fixture disposition
 
 The source does not contain comments or a decision record proving that any legacy mechanic was deliberately selected as final design. Therefore this audit separates **baseline parity fixtures** from **suspected-defect probes** instead of claiming unverified designer intent.
@@ -171,6 +188,7 @@ The source does not contain comments or a decision record proving that any legac
 | LP-04 — player march | Baseline parity | Record the player-side two-subsequent-tick trace. Compare it with the faster AI march behavior in L-01. |
 | LP-05 — connected supply | Baseline rule characterization | Record the current capital-rooted connectivity predicate using an injected test state; not final supply design. |
 | LP-06 — minimum survivors | Suspected-defect / intent probe | Preserve the two-unit minimum as an observed anomaly. Do not automatically carry it into the new core. |
+| LP-07 — terminal checks | Baseline rule characterization plus defect probe | Record the current player/team victory and defeat conditions, including the ally-survives/player-defeated asymmetry. Do not treat the result as final mode design. |
 
 Cross-cutting likely defects or incomplete implementation probes: L-01 (AI/player march timing asymmetry), L-06 (isolated-depot feedback), L-07/L-08 (combat arithmetic and minimum survivors), L-10 (match continues under mode-selection modal), and L-17 (UI-only action validation). L-02/L-03, L-05, L-09, L-14, and L-15 remain design-intent questions or baseline behaviors until a separate decision is recorded. L-04, L-11, L-12, and L-13 are known prototype limitations or missing infrastructure rather than defects in a finished VORAVA ruleset.
 
@@ -178,13 +196,16 @@ This is a classification of implementation evidence, not a claim about what the 
 
 ## Fixture status
 
-| Fixture | Node logic harness | Headless Chromium | Design status |
+| Fixture | Node characterization | Live Chromium replay | Design approval |
 |---|---|---|---|
-| LP-01 | Passed: FFA/Duel/Teams setup and initial garrisons | Not individually replayed | Baseline parity only |
-| LP-02 | Passed: recruitment cost and state change | Not individually replayed | Baseline parity only |
-| LP-03 | Passed: fort cap and depot tick income | Not individually replayed | Baseline parity only |
-| LP-04 | Passed: march queue, ETA, capture, and resources | Passed: real Duel UI selection, March click, two-tick capture | Baseline parity only |
-| LP-05 | Passed: connected supply and isolated depot income | Diagnostic state injection, not browser UI | Baseline rule characterization |
-| LP-06 | Passed: capture arithmetic and minimum garrison | Diagnostic state injection, not browser UI | Suspected-defect probe |
+| LP-01 — setup / modes | Passed | Passed: FFA, Duel, Teams | Not approved as final mode design |
+| LP-02 — recruitment | Passed | Passed: purchase and insufficient-resource rejection | Not approved as final economy |
+| LP-03 — fortification / depot | Passed | Passed: level cap, cost, and income | Not approved as final economy |
+| LP-04 — player march | Passed | Passed: UI selection, queue, and exact two-tick result | Not approved as final movement/combat |
+| LP-05 — supply | Passed | Passed: connected and isolated depot diagnostic | Baseline only |
+| LP-06 — capture arithmetic | Passed | Passed: injected combat probe | Defect/intent probe |
+| LP-07 — terminal checks | Passed | Passed: victory, defeat, and edge cases | Baseline only; design remains open |
 
-The automated logic suite and browser smoke test ran in [GitHub Actions run 43436951003](https://github.com/elliottdc10-sudo/frontier-pact/actions/runs/43436951003). The browser test covers the actual page and one core interaction path; it is not a complete visual or usability audit. All fixture expectations remain legacy characterization, not final VORAVA rule approval.
+The CI evidence is recorded in [Repository quality run #61](https://github.com/elliottdc10-sudo/frontier-pact/actions/runs/43444983633). The run passed the Python repository validator, all 16 Node characterization tests, and all 18 live Chromium checks. The separate L-01, L-10, and L-18 probes also reproduce the suspected timing, modal-lifecycle, and team-defeat behaviors listed in the audit.
+
+This completes the Phase 0 implementation-characterization gate: the baseline behaviors are documented and reproducibly checked, likely defects are classified rather than silently accepted, and index.html remains unchanged. It does **not** approve any legacy mechanic as final VORAVA design. Any decision to preserve or change a legacy behavior must be recorded separately in the Gameplay Decision Log and validated against the intended competitive design. Full manual match playtesting and responsive visual QA remain later work.

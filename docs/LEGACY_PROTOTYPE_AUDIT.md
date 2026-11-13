@@ -4,7 +4,7 @@
 **Audit date:** 13 November 2026  
 **Audited baseline:** `index.html` at commit `894ea4e673e0c259e545f7e28ba787b65d654e12`  
 **Prototype blob:** `4559cdc05c9471df77cfe64c965fc071ec738e3a`  
-**Status:** static source audit complete; browser replay and behavior-intent review remain open
+**Status:** source audit and seven fixture groups verified; legacy design approval remains open
 
 > This document records what the current prototype implements. It does not approve those mechanics for VORAVA. A behavior can be deterministic and still be accidental, unfair, or unsuitable for the final game.
 
@@ -307,6 +307,7 @@ The following items must remain visible during extraction. They should not be si
 | L-15 | Recruitment and depot/fort construction do not require supply | Isolated holdings can still be developed using stored player treasury/manpower | Baseline behavior; intent unknown |
 | L-16 | `capitalFaction` is not cleared when all region fields are reset, although `capital` is cleared | Stale metadata remains on inactive former capital regions; current checks gate on the capital flag | Cleanup issue, currently masked by the flag |
 | L-17 | March's eight-unit availability rule and adjacency rule are enforced by UI state, not fully repeated in the click handler | Direct invocation of the handler can bypass UI-only validation | Validation-boundary weakness; future core must validate commands independently |
+| L-18 | In Teams mode, defeat is checked against Player-owned regions, not allied-team holdings | Player can be declared defeated after losing its own last region even while Sunreach still controls territory | Observed terminal asymmetry; likely design issue requiring an explicit team-mode decision |
 
 Other gaps: no fog of war, visibility rules, diplomacy, trade, player-to-player input, objective contesting, map variants, match persistence, surrender, reconnect, server authority, anti-cheat, or production telemetry. These are not secretly implemented by the current UI.
 
@@ -355,43 +356,44 @@ The baseline fixtures are not approvals. Defect probes should remain visible unt
 
 Do not begin with rendering migration, matchmaking, a new engine, or reinforcement learning. The next architecture milestone is reproducible simulation, not more infrastructure.
 
-## 14. Verification status and Phase 0 disposition
+## 14. Verification status and Phase 0 exit
 
-**Phase 0 characterization is complete for the current prototype baseline.** The prototype code was not modified.
+The Phase 0 implementation-characterization exit gate has been satisfied. The audit and its fixtures describe the behavior of the pinned legacy baseline, not an approved final VORAVA ruleset.
 
-Completed and verified:
+### Automated and browser evidence
 
-- State and mutable-variable inventory.
-- Player action preconditions, costs, side effects, and rejection behavior.
-- Tick order and time-driven behavior.
-- Region IDs, topology, terrain labels, starts, and fixed map-setup behavior.
-- Supply, income, recruitment, fortification, depots, marches, combat, and terminal checks.
-- Actual FFA, Duel, and Teams setup differences.
-- Baseline-versus-suspected-defect fixture classification and extraction map.
-- Ten Node.js characterization tests executed against the actual inline JavaScript, using a minimal DOM shim.
-- Headless Chromium loaded the real page, selected Duel, clicked the real March button, checked the queued order, advanced two ticks, and verified capture and resource results.
-- Python repository validation passed; required project files, local Markdown links, prototype metadata, and unique element IDs were checked.
-- Vercel preview deployment check passed.
+At commit 436aea50be70b9765b0e23c2d1d76b526099c739, [Repository quality run #61](https://github.com/elliottdc10-sudo/frontier-pact/actions/runs/43444983633) completed successfully:
 
-### Automated verification evidence
+- Python repository validator passed: required project/research files, relative Markdown links, prototype metadata, and unique element IDs.
+- Node characterization harness passed all 16 tests across mode setup, recruitment, fortification, depot income, march timing, supply, combat arithmetic, and terminal conditions.
+- Headless Chromium replay passed all 18 checks against the actual prototype page, including browser DOM actions and the diagnostic state-injection fixtures.
+- The real-browser LP-04 trace matched exactly: at tick 0, Ashford had 42 units, 120 gold, and 80 manpower; the March action queued 25 units and left 17; after two ticks, Northwatch was player-owned with 18 units, Ashford retained 17, gold was 124, manpower was 82, and no march remained.
+- The prototype file index.html was not changed.
 
-- [GitHub Actions run — repository push](https://github.com/elliottdc10-sudo/frontier-pact/actions/runs/43436951003)
-- [GitHub Actions run — pull request](https://github.com/elliottdc10-sudo/frontier-pact/actions/runs/43436945237)
+### Fixture replay status
 
-The recorded LP-04 browser trace used this setup and command sequence:
+| Fixture | Node harness | Live Chromium | Outcome |
+|---|---|---|---|
+| LP-01 — initial setup and modes | Passed | Passed: FFA, Duel, Teams | Starting capitals, faction rosters, and neutral garrisons match the audited baseline. |
+| LP-02 — recruitment | Passed | Passed | Cost, manpower use, unit gain, and insufficient-resource rejection match. |
+| LP-03 — fortification and depot | Passed | Passed | Fortification cap, purchase cost, and next-tick depot income match. |
+| LP-04 — player march | Passed | Passed | The exact two-tick player-march trace matches. |
+| LP-05 — supply | Passed | Passed | Connected regions generate income; an isolated depot does not. |
+| LP-06 — capture arithmetic | Passed | Passed | The legacy two-unit minimum survivor behavior is reproduced. |
+| LP-07 — terminal checks | Passed | Passed | Capital capture, territory threshold, team threshold, defeat, and capital-loss edge cases match. |
 
-- Starting state: Duel, tick 0; Ashford (ID 0) is player-owned with 42 units; Northwatch (ID 1) is neutral with zero units; player has 120 gold and 80 manpower.
-- Accepted commands: select Ashford; select Northwatch; click March; advance two ticks.
-- Result: Ashford has 17 units; Northwatch is player-owned with 18 units; treasury is 124; manpower is 82; no pending march remains.
+The browser suite also reproduced three defect probes: L-01 (AI march timing asymmetry), L-10 (the match continues behind the New Match modal), and L-18 (Teams can declare Player defeated while an ally still holds territory).
 
-The Node harness separately covers FFA/Duel/Teams setup, recruiting, fortifying, depot income, player march resolution, AI march timing, supply connectivity, and capture arithmetic. LP-05 and LP-06 are diagnostic state-injection tests, not claims that those states were reached through normal play.
+### Phase 0 disposition
 
-### Limits and interpretation
+- The current state model, actions, costs, timing, topology, supply, economy, AI, combat, mode differences, and terminal checks are documented.
+- Seven fixture groups now have automated expectations and live-browser evidence.
+- Observed baseline behavior is separated from suspected defects, implementation limitations, and unresolved design intent.
+- The legacy prototype remains untouched and playable.
+- No legacy behavior has been promoted to final VORAVA design merely because it exists in the old code.
 
-- The Chromium smoke test validates one real-browser interaction path. It is not a full responsive-layout, cross-browser, accessibility, or long-duration playtest.
-- Source code alone cannot prove the original designer's intent. Fixtures are classified as baseline-parity behavior or suspected-defect probes; that classification does not approve any legacy rule for VORAVA.
-- The current prototype remains a local/browser demo, not server-authoritative multiplayer.
+The Phase 0 engineering audit is complete. The remaining work is not more characterization: it is product/design review of the open decisions in the Gameplay Decision Log. In particular, the team-mode defeat behavior, player/AI march timing, modal lifecycle, combat remainder rules, and capital/territory victory conditions must either be explicitly retained or changed before being treated as target rules. That review belongs in a separate decision record and may change the legacy behavior during Phase 1 extraction.
 
-The characterization deliverables and acceptance checks for Phase 0 are complete. Broader visual/usability testing and final gameplay decisions belong to later phases and must not be treated as part of legacy rule approval.
+Full manual match playtesting, responsive visual QA, and balance validation are not claimed by this CI evidence; they remain later roadmap activities.
 
 See [Legacy Prototype Fixtures](../playtesting/legacy-fixtures/README.md), [Gameplay Specification](GAMEPLAY_SPEC.md), [Gameplay Decision Log](GAMEPLAY_DECISION_LOG.md), and [Build Roadmap](BUILD_ROADMAP.md).
