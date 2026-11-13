@@ -8,7 +8,8 @@ describe("Stage 1 diagnostic tournament", () => {
     expect(report.models).toHaveLength(3);
     for (const model of report.models) {
       expect(model.matchCount).toBe(18);
-      expect(model.firstPlayer.westWins + model.firstPlayer.eastWins + model.firstPlayer.draws).toBe(18);
+      expect(model.initiative.firstMoverWins + model.initiative.secondMoverWins + model.initiative.draws).toBe(18);
+      expect(model.seats.westWins + model.seats.eastWins + model.seats.draws).toBe(18);
       for (const stats of Object.values(model.agents)) {
         expect(stats.games).toBe(8);
         expect(stats.wins + stats.draws + stats.losses).toBe(stats.games);
