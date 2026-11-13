@@ -63,7 +63,7 @@ const expose = [
   "get manpower() { return manpower; }, set manpower(v) { manpower = v; },",
   "get paused() { return paused; }, set paused(v) { paused = v; },",
   "get mode() { return mode; }, get ended() { return ended; },",
-  "element: element,",
+  "element: document.getElementById,",
   "click: function(id) { var b = document.getElementById(id); if (!b.onclick) throw new Error('No click handler: ' + id); if (b.disabled) throw new Error('Disabled button: ' + id); b.onclick(); }",
   "};",
 ].join("\n");
