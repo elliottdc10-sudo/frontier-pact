@@ -47,6 +47,7 @@ const document = {
 let nextIntervalId = 1;
 const context = vm.createContext({
   document,
+  element,
   console,
   setInterval() { return nextIntervalId++; },
   clearInterval() {},
@@ -68,6 +69,14 @@ const expose = [
 ].join("\n");
 vm.runInContext(match[1] + "\n" + expose, context, { filename: "index.html:inline-script" });
 const game = context.__testAPI;
+
+function recordTrace(id, startingConfiguration, acceptedActions, result) {
+  process.stdout.write("TRACE " + id + " " + JSON.stringify({
+    startingConfiguration,
+    acceptedActions,
+    result,
+  }) + "\n");
+}
 
 let passed = 0;
 const failures = [];
@@ -161,6 +170,12 @@ test("Player march takes two subsequent ticks and captures an undefended adjacen
   assert.equal(game.regions[1].units, 18);
   assert.equal(game.regions[0].units, 17);
   assert.equal(game.gold, 124); assert.equal(game.manpower, 82);
+  recordTrace(
+    "LP-04",
+    {mode:"duel",tick:0,source:{id:0,owner:"player",units:42,capital:true},target:{id:1,owner:"neutral",units:0}},
+    ["selectRegion(0)","selectRegion(1)","click March","step()","step()"],
+    {tick:game.tick,source:{owner:game.regions[0].owner,units:game.regions[0].units},target:{owner:game.regions[1].owner,units:game.regions[1].units},gold:game.gold,manpower:game.manpower,pendingMarches:game.marches.length}
+  );
 });
 
 test("AI march loses one ETA tick in the tick it is created", () => {
