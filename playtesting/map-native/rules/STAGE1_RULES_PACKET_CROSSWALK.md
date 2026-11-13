@@ -25,13 +25,13 @@
 |---|---|---|---|---|
 | Region control | Influence counts on 9 non-start nodes | Add one marker to a region | Adjacent to a currently controlled region, or reinforce a region where you already have influence | 4 per exclusively controlled region |
 | Route control | Influence counts on 18 graph edges | Add one marker to a route | Edge incident to the player's connected active route network | 2 per exclusively controlled, start-connected route |
-| Objective access | Position of 2 mobile teams per player | Move one team along a path costing at most 2.00 | Any traversable path within the common movement budget | 12 per exclusively occupied public objective |
+| Objective access | Position of 2 mobile teams per player | Move one team along a path of at most 2 graph edges | Any traversable path with at most 2 edges | 12 per exclusively occupied public objective |
 
 ## Why these are mechanically distinct
 
 - **Region control** changes persistent node influence and allows a player to expand a territorial frontier. Control is determined by local influence majority; regional score does not require a continuous owned network.
 - **Route control** changes persistent edge influence, but a route only contributes to score when it is connected to the player's start through a continuous chain of controlled edges. A contested bridge can disconnect multiple downstream routes at once.
-- **Objective access** changes only the positions of mobile teams. No node or edge becomes owned; access can be gained, contested, abandoned, and regained through movement. The central objective is reachable in one movement action while flank objectives require at least two, exposing the central-rush hypothesis.
+- **Objective access** changes only the positions of mobile teams. No node or edge becomes owned; access can be gained, contested, abandoned, and regained through movement. All three objectives are two graph edges from either start, so starting access is symmetric. The map's abstract weighted-distance difference is not used as a movement rule in this experiment.
 
 The three models therefore differ in state representation, legal action, counterplay, persistence, and scoring interpretation. They are not just different labels on the same marker-placement game.
 
