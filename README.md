@@ -1,39 +1,45 @@
 # VORAVA
 
-**Working identity for an original browser-based competitive real-time strategy game.**
+**Working identity for an original browser-based competitive strategy game.**
 
 > A world worth discovering. A world worth controlling. A world nobody can completely own.
 
 ## Current project direction
 
-The project is a **competitive, browser-based real-time strategy game**. It is not an action arena. Its strategic design space includes territorial control, route and supply networks, contested objectives, resource decisions, player-versus-player rivalry, and potentially temporary alliances. The final mechanic mix remains subject to prototype testing.
+VORAVA is moving toward a **map-native competitive strategy game**. The authored geography is intended to shape the actual strategic decisions: which regions, routes, crossings, and objectives to control or threaten, and how to preserve alternatives when an opponent applies pressure.
+
+The six-map library is the central spatial foundation. The old 5×5 hex browser game is a legacy prototype and implementation reference, not the final board or ruleset. The finished game is expected to change its gameplay substantially and use the authored maps as functional play spaces.
+
+This is a **provisional design direction**, not an approved final rules specification. The timing model, movement model, actions, economy, objectives, combat, scoring, and victory conditions remain unresolved.
+
+Start with:
+- [Unified Gameplay Direction](docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — how the prototypes and map library are consolidated into one research direction.
+- [Map-Native Convergence Research](research/VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — evidence, candidate mechanics, map topology, validation methods, and limitations.
+- [Legacy Prototype v1 Audit](docs/LEGACY_PROTOTYPE_AUDIT.md) — what the existing 5×5 hex browser prototype actually implements, and what is absent or suspect.
 
 The current preferred creative identity is **VORAVA**:
-
 - **VORAVA is the game title.**
 - **Vorava is also the name of the planet where the original game takes place.**
 - Suggested pronunciation: **vor-AH-vuh**. Treat this as a working pronunciation until formally settled.
-- The world is presented through a vivid, richly detailed alien planetary-atlas aesthetic.
+- The world is presented through a vivid, richly detailed planetary-atlas aesthetic.
 
 VORAVA is a preferred working candidate, not a legally cleared public brand. Complete trademark, domain, store-name, and platform-name screening before public launch.
 
-## Start here
-
-- [VORAVA CSS Theme Tokens](design/vorava-theme.css) — reusable color, typography, surface, state, and map-marker tokens.
-- [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) — complete visual system: colors, typography, logo direction, planetary science-fiction premise, biomes, geography, faction aesthetics, story history, UI, audio, and production rules.
-- [VORAVA World Identity & Naming Architecture](docs/VORAVA_WORLD_IDENTITY.md) — naming decision, planetary premise, naming architecture, sample geography, terminology, visual identity, continuity rules, and collision-screening notes.
-
 ## Design principles
 
-1. **Strategy first.** The game must reward planning, adaptation, territorial choices, economic decisions, and reading opponents.
-2. **A world with geography.** Maps should feel like specific places with watersheds, coastlines, ridges, basins, passages, and distinct ecosystems.
-3. **Competitive clarity.** Players must understand ownership, routes, objectives, resources, and threats at a glance.
-4. **Expandable identity.** Factions, maps, modes, resources, technologies, seasons, and future worlds must fit the same universe without depending on one prototype mechanic.
-5. **Names that work aloud.** Core names should be memorable, pronounceable, searchable, and easy to type.
+1. **Geography drives strategy.** Regions, routes, crossings, terrain, and objectives should create real decisions.
+2. **One coherent core.** The same fundamental rules should work across maps with different spatial structures.
+3. **Competitive clarity.** Players must understand access, objectives, control, threats, and resolution.
+4. **Counterplay over runaway advantage.** A positional gain should not automatically compound into an unrecoverable economy or remove the ability to act.
+5. **Test before locking.** A mechanic or map is not validated because it sounds deep or has a successful simulation result.
 
 ## Prototype status
 
-ROOST-style mobile-agent control and TOLL-style contested-network control are separate prototype concepts. Neither is assumed to be final or merged into a single ruleset. Naming should remain flexible until playtesting identifies the strongest mechanics.
+The current hex prototype is a legacy reference. Its current passive-income, supply, recruitment, fortification, depot, march, and combat rules are not approved for the final game.
+
+ROOST, TOLL, and FRACTURE are separate historical concept studies, not finished modes and not packages of mechanics to combine wholesale. The current lab summary records that the tested TOLL versions failed their P0 screen and the tested ROOST parameter sweep did not find a combined scoring-and-counterplay candidate. The transferable ideas, such as bounded strategic commitments, opponent reading, and explainable resolution, remain hypotheses for the map-native prototype.
+
+The six maps are authored design briefs. They are not yet implemented or ranked-approved.
 
 ## Historical naming
 
@@ -41,16 +47,11 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 
 ## Design system
 
-- [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) — approved visual, environmental, narrative and production direction.
-- [VORAVA CSS tokens](design/vorava-theme.css) — implementation-ready visual variables.
-- [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic taxonomy, visual-parity rules, collections and fair acquisition principles.
-- [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, two macro-regions, fourteen regional map identities, strategic roles, map fairness and production QA.
-- [VORAVA Six-Map Design Library](docs/maps/README.md) — six full competitive map briefs and cross-map research.
-
-## Prototype characterization
-
-- [Legacy Prototype v1 Audit](docs/LEGACY_PROTOTYPE_AUDIT.md) — source-level inventory of state, actions, tick order, map topology, modes, combat, terminal checks, defects, and extraction boundaries.
-- [Legacy Prototype Fixtures](playtesting/legacy-fixtures/README.md) — reproducible scenario definitions and expected legacy outcomes; not final game rules.
+- [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) — visual, environmental, narrative and production direction.
+- [VORAVA CSS tokens](design/vorava-theme.css) — implementation tokens.
+- [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, visual parity, collections and fair acquisition principles.
+- [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, regional identities, strategic roles, map fairness and production QA.
+- [VORAVA Six-Map Design Library](docs/maps/README.md) — six competitive map briefs and cross-map research.
 
 ## Core development (Phase 1 in progress)
 
@@ -69,14 +70,8 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [Playtesting Protocol](playtesting/README.md) and [Session Template](playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of clarity, strategic depth, fairness, and rematch experience.
 - [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source claims, limitations, design implications, and validation status.
 - [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) — case studies and recommendations for VORAVA's core-loop candidates, modes, factions, and Siltturn theme.
-
-## Research
-
-The earlier naming-system research report is available at:
-https://agent.tinyfish.ai/research/01a1d302-0301-7d75-8d22-bbeba4f0df57
-
-The report's recommendations are design research, not legal advice or trademark clearance.
+- [Pre-Build Research Handbook](docs/prebuild/README.md) — 24 planning chapters, readiness checklist, map-native comparison framework, and research evidence register.
 
 ## Research archive
 
-The complete research record is in [`research/`](research/README.md), including the master design dossier, original research documents, and dedicated VORAVA visual-readability and cosmetic-economy studies. Treat research-backed design translations as hypotheses until tested.
+The complete research record is in research/ (research/README.md). Research findings, design hypotheses, prototype observations, and approved rules must remain clearly distinguished.
