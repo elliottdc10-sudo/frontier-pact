@@ -224,7 +224,7 @@ A small pilot is for discovering rule defects and decision patterns, not for cla
 
 The automated evidence consists of deterministic scripted tests against the Stage 1 engine. It is not an AI tournament, a human experiment, or a statistical balance study. Passing tests shows that the tested actions and state transitions execute consistently in the current engine. It does not establish strategic quality, player comprehension, fairness, or enjoyable competition.
 
-## 11. Updated packet readiness status
+## 10. Updated packet readiness status
 
 The active matched comparison set is **Stage 1 Rules Packet v0.2.0**, built against the exact Long Wind Greybox v0.1:
 
@@ -238,7 +238,7 @@ The packets share 12 rounds, one action per player per round, full information, 
 
 **Current decision remains inconclusive.** The next gate is independent rules-completeness review of the v0.2.0 packets, followed by appropriately supervised, voluntary, privacy-minimizing human sessions. Do not change the map or timing protocol during a matched comparison.
 
-## 12. Executable dry-run result
+## 11. Executable dry-run result
 
 The active v0.2.0 packets have a separate deterministic engine in [src/stage1](../../src/stage1/README.md). It is isolated from the legacy core and the production browser page. The ten-scenario suite in `src/stage1/scenarios.test.ts` covers central pressure, split flanks, over-concentration, route denial, late rotation, trailing-player counterplay, seat access, mirror response, stalling, and deterministic state reproduction.
 
