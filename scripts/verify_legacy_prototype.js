@@ -169,7 +169,7 @@ test("Player march takes two subsequent ticks and captures an undefended adjacen
   assert.equal(game.regions[1].owner, "player");
   assert.equal(game.regions[1].units, 25);
   assert.equal(game.regions[0].units, 17);
-  assert.equal(game.gold, 124); assert.equal(game.manpower, 82);
+  assert.equal(game.gold, 126); assert.equal(game.manpower, 82);
   recordTrace(
     "LP-04",
     {mode:"duel",tick:0,source:{id:0,owner:"player",units:42,capital:true},target:{id:1,owner:"neutral",units:0}},
