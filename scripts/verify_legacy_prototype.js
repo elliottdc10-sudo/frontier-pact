@@ -167,9 +167,9 @@ test("Player march takes two subsequent ticks and captures an undefended adjacen
   game.step(); game.paused = true;
   assert.equal(game.marches.length, 0);
   assert.equal(game.regions[1].owner, "player");
-  assert.equal(game.regions[1].units, 18);
+  assert.equal(game.regions[1].units, 25);
   assert.equal(game.regions[0].units, 17);
-  assert.equal(game.gold, 124); assert.equal(game.manpower, 82);
+  assert.equal(game.gold, 126); assert.equal(game.manpower, 82);
   recordTrace(
     "LP-04",
     {mode:"duel",tick:0,source:{id:0,owner:"player",units:42,capital:true},target:{id:1,owner:"neutral",units:0}},
@@ -178,15 +178,28 @@ test("Player march takes two subsequent ticks and captures an undefended adjacen
   );
 });
 
-test("AI march loses one ETA tick in the tick it is created", () => {
+test("AI march takes two full subsequent ticks like a player march", () => {
   game.setup("duel"); game.paused = false;
   game.step(); game.step(); game.step(); game.paused = true;
   const march = game.marches.find((m) => m.owner === "red");
   assert.ok(march, "Redmere should issue a march on tick three");
-  assert.equal(march.eta, 1);
+  assert.equal(march.eta, 2);
+  game.paused = false; game.step(); game.paused = true;
+  assert.equal(game.marches.find((m) => m.owner === "red").eta, 1);
+  assert.equal(game.regions[march.to].owner, "neutral");
   game.paused = false; game.step(); game.paused = true;
   assert.equal(game.marches.some((m) => m.owner === "red"), false);
   assert.equal(game.regions[march.to].owner, "red");
+});
+
+test("New Match pauses the current simulation immediately", () => {
+  game.setup("duel"); game.paused = false;
+  const before = game.tick;
+  game.click("restartBtn");
+  assert.equal(game.paused, true);
+  assert.equal(game.element("intro").style.display, "grid");
+  game.step();
+  assert.equal(game.tick, before);
 });
 
 test("Supply follows connected same-owner regions from the capital", () => {
@@ -201,13 +214,13 @@ test("Supply follows connected same-owner regions from the capital", () => {
   assert.equal(game.income("player"), 2);
 });
 
-test("Capture arithmetic floors survivor count at two and removes fort/depot", () => {
+test("Capture arithmetic uses exact surviving troop count and removes fort/depot", () => {
   game.setup("duel"); game.paused = true; game.marches.length = 0;
   Object.assign(game.regions[1], {owner:"neutral",units:10,fort:1,depot:true,capital:false});
   game.marches.push({from:0,to:1,owner:"player",units:20,eta:1});
   game.resolveMarches();
   assert.equal(game.regions[1].owner, "player");
-  assert.equal(game.regions[1].units, 2);
+  assert.equal(game.regions[1].units, 1);
   assert.equal(game.regions[1].fort, 0);
   assert.equal(game.regions[1].depot, false);
   assert.equal(game.marches.length, 0);
@@ -259,13 +272,13 @@ test("Losing the capital does not end the match while another player region rema
   assert.equal(game.paused, true);
 });
 
-test("Teams mode can mark the player defeated while an ally still owns territory", () => {
+test("Teams mode remains active while an ally still owns territory", () => {
   game.setup("teams"); game.paused = true;
   game.regions[0].owner = "red";
   game.regions[1].owner = "gold";
   game.checkWin();
   assert.equal(game.regions[1].owner, "gold");
-  assert.equal(game.ended, true);
+  assert.equal(game.ended, false);
 });
 
 if (failures.length) {

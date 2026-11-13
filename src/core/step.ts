@@ -33,36 +33,38 @@ export function advanceLegacyV1Step(state: MatchState): LegacyStepResult {
   const events: LegacyStepEvent[] = [];
   next.tick += 1;
 
+  // Resolve only marches that were already in flight at the start of this
+  // tick. Orders launched below begin counting down on the next tick.
+  const marchResolution = resolveLegacyMarchTickWithEvents(next);
+  const working = marchResolution.state;
+  events.push(...marchResolution.events);
+
   for (const faction of LEGACY_TURN_ORDER) {
-    if (faction !== "player" && next.mode === "duel" && faction !== "red") continue;
+    if (faction !== "player" && working.mode === "duel" && faction !== "red") continue;
 
     if (faction === "player") {
-      const income = calculateLegacyIncome(next, faction);
-      next.gold += income;
-      next.manpower += Math.max(1, Math.floor(income / 3));
+      const income = calculateLegacyIncome(working, faction);
+      working.gold += income;
+      working.manpower += Math.max(1, Math.floor(income / 3));
     } else {
-      events.push(...takeLegacyAiTurn(next, faction));
+      events.push(...takeLegacyAiTurn(working, faction));
     }
   }
 
-  if (next.tick % 5 === 0) {
-    for (const region of next.regions) {
+  if (working.tick % 5 === 0) {
+    for (const region of working.regions) {
       if (region.owner === "neutral" || region.capital) continue;
-      const supplied = getLegacySuppliedRegionIds(next, region.owner);
+      const supplied = getLegacySuppliedRegionIds(working, region.owner);
       if (supplied.has(region.id)) region.units += 1;
     }
   }
 
-  const marchResolution = resolveLegacyMarchTickWithEvents(next);
-  const resolved = marchResolution.state;
-  events.push(...marchResolution.events);
-
-  const terminal = evaluateLegacyTerminalState(resolved);
+  const terminal = evaluateLegacyTerminalState(working);
   if (terminal) {
-    resolved.ended = true;
-    resolved.paused = true;
+    working.ended = true;
+    working.paused = true;
     events.push({ type: "match-ended", result: terminal });
   }
 
-  return { state: resolved, events, terminal };
+  return { state: working, events, terminal };
 }
