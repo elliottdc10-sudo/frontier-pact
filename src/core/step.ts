@@ -3,7 +3,7 @@ import { resolveLegacyMarchTickWithEvents, type LegacyCombatEvent } from "./comb
 import { cloneLegacyV1State } from "./legacy-state";
 import { getLegacySuppliedRegionIds, calculateLegacyIncome } from "./supply";
 import { evaluateLegacyTerminalState, type LegacyTerminalResult } from "./terminal";
-import type { ActiveFactionId, AiFactionId, MatchState } from "./types";
+import type { ActiveFactionId, MatchState } from "./types";
 
 export type LegacyStepEvent =
   | LegacyAiEvent
@@ -23,7 +23,6 @@ const LEGACY_TURN_ORDER: readonly ActiveFactionId[] = [
   "violet",
 ];
 
-const AI_FACTIONS: readonly AiFactionId[] = ["red", "gold", "violet"];
 
 export function advanceLegacyV1Step(state: MatchState): LegacyStepResult {
   if (state.paused || state.ended) {
