@@ -27,6 +27,11 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 - [Core Gameplay Research](CORE_GAMEPLAY_RESEARCH.md) — November 2026 round covering what the master dossier left untested inside the match: laboratory evidence on all-pay auctions (TOLL's victory tax), Colonel Blotto allocation, human-swarm control performance (ROOST's token abstraction), decision-time versus decision-quality, GTO versus exploitative play, WEGO design case studies (Frozen Synapse, Into the Breach), and playtesting-methodology evidence. Each finding is labeled and translated into hypotheses for the concept specs.
 - [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the operational plan that turns all three research rounds into a prioritized, instrumented playtest schedule: P0 economy-survival metrics for the TOLL paper prototype, the ROOST physics-lab sweep direction and readability instruments, session-fit and onboarding gates, FFA/mode scaling order, a week-by-week cadence, recruiting pipeline, and explicit decision rules for the concept choice.
 
+
+## Round four: first automated prototype labs
+
+- [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — 13 November 2026 first P0 simulation pass: 2,000 TOLL bot matches across both unresolved ownership models, a 75-cell ROOST physics sweep, gate-by-gate outcomes, candidate parameters, objective-banking failure, and limits of the automated evidence. Executable harnesses and detailed generated trial data are attached in the accompanying reproducible lab bundle.
+
 ## Original research preserved separately
 
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
