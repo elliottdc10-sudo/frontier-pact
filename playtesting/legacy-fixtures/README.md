@@ -91,7 +91,7 @@ This invokes the same mode-selection and setup path as the UI, then freezes the 
 2. Select Ashford.
 3. Click Build depot.
 
-**Expected outcome:** gold 65; Ashford depot becomes true; its supplied income changes from 2 to 5 per tick. Unpause and call `step()` once, then pause and render. Expected tick 1, gold 125, manpower 81, assuming no other player action.
+**Expected outcome:** gold 65; Ashford depot becomes true; its supplied income changes from 2 to 5 per tick. Unpause and call `step()` once, then pause and render. Expected tick 1, gold 70 (65 after purchase + 5 income), manpower 81, assuming no other player action.
 
 **Classification:** baseline characterization only. The 2-to-5 income change describes the prototype, not a selected final economy.
 
