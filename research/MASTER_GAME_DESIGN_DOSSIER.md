@@ -1244,7 +1244,7 @@ Sweep parameter sets systematically. For every set, run hundreds or thousands of
 
 ## 18.5 TOLL paper-prototype simulation: corrected automated P0 pass (13 November 2026)
 
-**Evidence status:** deterministic bot tournament, not a human paper session. Full summary: [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md); detailed scripts and data are archived in [prototypes/](prototypes/README.md) and the [reproducible ZIP bundle](bundles/VORAVA_P0_LABS_BUNDLE.zip).
+**Evidence status:** deterministic bot tournament, not a human paper session. Full summary: [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md). The original report refers to runnable scripts and raw data under `research/prototypes/` and a ZIP bundle; those supporting artifacts are not present in the current repository snapshot. See the artifact-availability note in the [research archive index](README.md) for the limits on reproduction.
 
 The corrected harness ran **2,000 matches**, 1,000 under each of the two distinct rules interpretations in section 11.3. Five archetypes (hoarder, aggressor, spreader, pattern-reader, randomized) were paired across all 25 combinations, with 40 seeds per pairing per model. Each player began with 12 chips, received +4 income before rounds 2–12, could bid positively on at most three junctions, and paid every bid regardless of outcome. The symmetric board had seven junctions valued 1, 1, 3, 2, 2, 1, 1.
 
@@ -1270,7 +1270,7 @@ The "dead player" proxy is purse below two chips plus no meaningful one-chip tar
 
 ## 18.6 ROOST physics lab: dynamics-only band, no viable gameplay band (13 November 2026)
 
-**Evidence status:** deterministic software prototype and bot diagnostics, not human prediction testing or a production renderer. Full assumptions and data are in [ROOST Physics Lab Report](prototypes/ROOST_PHYSICS_LAB_REPORT.md).
+**Evidence status:** deterministic software prototype and bot diagnostics, not human prediction testing or a production renderer. The report describes the results, but the detailed code, trial data, and standalone lab report are not present in the current repository snapshot; see the artifact-availability note in the [research archive index](README.md).
 
 The provisional baseline used 48 boids in a 400 × 240 arena, fixed 0.1-second timestep, six-second reveal, neighbor radius 34, Gaussian token influence radius 105, separation weight 1.25, alignment weight 0.45, Lure acceleration 7, two nests, two-boid attrition per round, a 12-round cap, and a 20-bank win condition. The sweep crossed five cohesion values (1.80, 1.45, 1.10, 0.85, 0.60), three Scare strengths (5, 8, 11), and five stack exponents (0.78, 0.80, 0.82, 0.84, 0.86): **75 parameter cells**.
 

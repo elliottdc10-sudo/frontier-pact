@@ -11,6 +11,14 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 - [Master Game Design Dossier](MASTER_GAME_DESIGN_DOSSIER.md) — consolidated project history, evidence synthesis, concept evolution, prototype audit, ROOST and TOLL proposals, council synthesis, formal rules audit, technical architecture, competitive fairness, retention, map atlas, implementation ledger, claims ledger, test plans, bibliography, and source crosswalk.
 
+## Engineering and game-design research
+
+- [Engineering Research](ENGINEERING_RESEARCH.md) — deterministic simulation, automated testing, agents, balance experiments, browser rendering, networking, hosting, telemetry, and asset pipelines.
+- [Game Modes and Theme Research](GAME_MODES_AND_THEME_RESEARCH.md) — strategy-game case studies, research on first-time reasoning and motivation, faction asymmetry, diplomacy, VORAVA world identity, and mode candidates.
+- [Mode Portfolio Candidates](../docs/MODE_PORTFOLIO_CANDIDATES.md) — practical candidate brief for ranked 1v1, private play, FFA, teams, co-op scenarios, and Siltturn challenges.
+- [Research Evidence Ledger](EVIDENCE_LEDGER.md) — source claims, confidence, limitations, and the distinction between external evidence and VORAVA design hypotheses.
+- [Playtesting Protocol](../playtesting/README.md) and [Session Template](../playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of player comprehension, strategic depth, fairness, and rematch motivation.
+
 ## World, map, visual and cosmetic system
 
 - [VORAVA Theme Bible](../docs/VORAVA_THEME_BIBLE.md) — visual foundation, semantic UI states, faction candidates, and biome-art guidance.
