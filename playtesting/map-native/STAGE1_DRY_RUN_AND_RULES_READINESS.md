@@ -1,7 +1,7 @@
 # VORAVA Stage 1 — Rules Readiness and Structural Dry-Run
 
 **Prepared:** 13 November 2026  
-**Status:** Initial analytical dry-run completed; three mechanically distinct paper packets are now drafted; human playtest not yet conducted  
+**Status:** Three paper packets and ten deterministic scenario dry-runs completed; human playtest not yet conducted  
 **Experiment:** Stage 1 — region control vs route control vs objective-access contest  
 **Map:** The Long Wind Greybox v0.1  
 **Order protocol:** Alternating sequential turns; one action per player per round; first player rotated across matched sessions  
@@ -240,3 +240,12 @@ Three complete v0.1 experimental packets have been drafted against the exact Lon
 The packets share 12 rounds, one action per player per round, full information, no economy, no randomness, and a 36-point maximum per round. The shared maximum normalizes the score scale, not balance or strategic value.
 
 **Current decision remains inconclusive.** The next gate is an independent rules-completeness review and deterministic dry-run of S1–S10 for each packet. Do not recruit participants until two reviewers can execute every packet without facilitator invention. Human testing must then be voluntary, privacy-minimizing, and appropriately supervised; no personal identifiers are needed.
+
+
+## 12. Executable dry-run result
+
+The three packets now have a separate deterministic engine in [src/stage1](../../src/stage1/README.md). It is isolated from the legacy core and the production browser page. The full ten-scenario suite is executable in CI and covers the central rush, split flank, over-concentration, route denial, late rotation, trailing-player counterplay, seat swap, mirror response, stall attempt, and deterministic rules prediction.
+
+The latest full workflow passed **70 unit tests**, including all ten scenario tests, plus the Stage 1 packet-consistency validator, the existing legacy characterization suite, and browser smoke checks. This verifies that the packets can be executed consistently by the current engine. It is not evidence of fun, fairness, balance, human comprehension, or rematch intent.
+
+**Decision remains inconclusive: no model advances.** The next gate is independent review of the three packets, followed by appropriately supervised, voluntary, privacy-minimizing human sessions. Do not change the map or timing protocol during a matched comparison.
