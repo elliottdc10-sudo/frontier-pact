@@ -44,6 +44,10 @@ export function recordLegacyReplayCommand(
   command: LegacyPlayerCommand,
 ): LegacyReplayLog {
   assertReplayHeader(log);
+  const replayedState = replayLegacyMatch(log).state;
+  if (calculateLegacyStateChecksum(replayedState) !== calculateLegacyStateChecksum(currentState)) {
+    throw new Error("Current state does not match the state produced by this replay log.");
+  }
   const validation = validateLegacyPlayerCommand(currentState, command);
   if (!validation.valid) {
     throw new Error("Cannot record rejected command: " + validation.reason);
@@ -69,13 +73,15 @@ export function replayLegacyMatch(log: LegacyReplayLog): LegacyReplayResult {
   const events: LegacyReplayResult["events"] = [];
 
   for (const [index, entry] of log.entries.entries()) {
-    if (entry.type === "command") {
-      const result = applyLegacyPlayerCommand(state, entry.command);
+    const entryType = (entry as { type?: unknown }).type;
+    if (entryType === "command") {
+      const command = (entry as Extract<ReplayEntry, { type: "command" }>).command;
+      const result = applyLegacyPlayerCommand(state, command);
       if (!result.applied) {
         throw new Error("Replay command " + index + " was rejected: " + result.reason);
       }
       state = result.state;
-    } else if (entry.type === "step") {
+    } else if (entryType === "step") {
       const result = advanceLegacyV1Step(state);
       state = result.state;
       events.push(...result.events);
