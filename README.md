@@ -19,6 +19,7 @@ VORAVA is a preferred working candidate, not a legally cleared public brand. Com
 
 ## Start here
 
+- [VORAVA CSS Theme Tokens](design/vorava-theme.css) — reusable color, typography, surface, state, and map-marker tokens.
 - [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) — complete visual system: colors, typography, logo direction, planetary science-fiction premise, biomes, geography, faction aesthetics, story history, UI, audio, and production rules.
 - [VORAVA World Identity & Naming Architecture](docs/VORAVA_WORLD_IDENTITY.md) — naming decision, planetary premise, naming architecture, sample geography, terminology, visual identity, continuity rules, and collision-screening notes.
 
