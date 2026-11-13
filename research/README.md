@@ -26,7 +26,6 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 
 - [Core Gameplay Research](CORE_GAMEPLAY_RESEARCH.md) — November 2026 round covering what the master dossier left untested inside the match: laboratory evidence on all-pay auctions (TOLL's victory tax), Colonel Blotto allocation, human-swarm control performance (ROOST's token abstraction), decision-time versus decision-quality, GTO versus exploitative play, WEGO design case studies (Frozen Synapse, Into the Breach), and playtesting-methodology evidence. Each finding is labeled and translated into hypotheses for the concept specs.
 - [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the operational plan that turns all three research rounds into a prioritized, instrumented playtest schedule: P0 economy-survival metrics for the TOLL paper prototype, the ROOST physics-lab sweep direction and readability instruments, session-fit and onboarding gates, FFA/mode scaling order, a week-by-week cadence, recruiting pipeline, and explicit decision rules for the concept choice.
->>>>>>> 643aeb7 (Add core gameplay research and prioritized playtest plan)
 
 ## Original research preserved separately
 
