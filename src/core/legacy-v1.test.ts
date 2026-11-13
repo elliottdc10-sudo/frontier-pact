@@ -177,7 +177,7 @@ describe("Legacy Prototype v1 player commands", () => {
     expect(tickTwo.marches).toHaveLength(0);
     expect(tickTwo.regions[1]?.owner).toBe("player");
     expect(tickTwo.regions[1]?.units).toBe(25);
-  });;
+  });
 
   it("keeps only the force remaining after defense on a fortified capture", () => {
     const state = createLegacyV1State("duel");
@@ -460,7 +460,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
     expect(result.terminal).toBeNull();
     expect(result.state.regions[1]!.owner).toBe("gold");
     expect(result.state.ended).toBe(false);
-  });;
+  });
 
   it("returns a victory event after a player-side enemy-capital capture", () => {
     const initial = createLegacyV1State("duel");
