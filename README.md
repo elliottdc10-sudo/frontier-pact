@@ -56,6 +56,7 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 
 - [Deterministic Core Notes](src/core/README.md) — module boundaries, tick order, validation rules, and current migration limits.
 - Local checks: `npm install --no-package-lock --no-audit --no-fund`, `npm run typecheck`, `npm test`, and `npm run build`.
+- Headless deterministic match runner: `npm run simulate -- --mode duel --ticks 50` (supports `ffa`, `duel`, and `teams`; emits a JSON report and state checksum).
 - The Vite dev server serves the frozen legacy `index.html` at `/` and the extracted-core developer preview at `/core-preview.html`. The main legacy page remains untouched while parity is established.
 
 ## Project operating system
