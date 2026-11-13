@@ -1,0 +1,169 @@
+/*
+ * VORAVA design tokens
+ * Creative theme baseline. Fonts should be self-hosted in production where practical.
+ * This file defines visual tokens only; it does not assume a specific component framework.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --v-abyss-ink: #17282E;
+  --v-basalt: #344247;
+  --v-survey-paper: #EAE5D8;
+  --v-chalkline: #F7F4EA;
+  --v-contour-grey: #A7B0AA;
+
+  /* Brand and interaction accents */
+  --v-tideglass: #4F98A0;
+  --v-cinder-coral: #E77D5C;
+  --v-lichen-gold: #D5B45C;
+  --v-moss: #687F63;
+  --v-ridge-violet: #9186AF;
+
+  /* UI states */
+  --v-state-neutral: #78868A;
+  --v-state-friendly: #4F98A0;
+  --v-state-contested: #E77D5C;
+  --v-state-resource: #D5B45C;
+  --v-state-warning: #C68A43;
+  --v-state-disabled: #687276;
+  --v-state-information: #9186AF;
+
+  /* Faction candidates: keep visually distinct and pair with shape/icon patterns */
+  --v-faction-velthari: #3F7285;
+  --v-faction-dravul: #A85E43;
+  --v-faction-liminate: #527D76;
+  --v-faction-marven: #745F91;
+
+  /* Typography */
+  --v-font-display: "Space Grotesk", "Avenir Next", Avenir, sans-serif;
+  --v-font-ui: "Inter", "Segoe UI", Arial, sans-serif;
+  --v-font-data: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --v-font-lore: "Newsreader", Georgia, serif;
+
+  /* Type scale */
+  --v-text-xs: 0.75rem;
+  --v-text-sm: 0.875rem;
+  --v-text-md: 1rem;
+  --v-text-lg: 1.25rem;
+  --v-text-xl: 1.75rem;
+  --v-text-2xl: clamp(2rem, 4vw, 3.75rem);
+
+  /* Shape, spacing, and depth */
+  --v-radius-sm: 0.4rem;
+  --v-radius-md: 0.75rem;
+  --v-radius-lg: 1.1rem;
+  --v-border-subtle: rgba(234, 229, 216, 0.14);
+  --v-shadow-panel: 0 12px 36px rgba(0, 0, 0, 0.22);
+
+  /* Default application theme */
+  --v-bg: var(--v-abyss-ink);
+  --v-surface: #22343A;
+  --v-surface-raised: var(--v-basalt);
+  --v-text: var(--v-chalkline);
+  --v-text-muted: #BBC5BF;
+  --v-border: var(--v-border-subtle);
+  --v-accent: var(--v-tideglass);
+  --v-accent-strong: var(--v-cinder-coral);
+  --v-focus: #E8C66E;
+}
+
+[data-v-theme="atlas-light"] {
+  color-scheme: light;
+  --v-bg: var(--v-survey-paper);
+  --v-surface: #F7F4EA;
+  --v-surface-raised: #FFFFFF;
+  --v-text: #17282E;
+  --v-text-muted: #526166;
+  --v-border: rgba(23, 40, 46, 0.16);
+  --v-accent: #357C84;
+  --v-accent-strong: #BD5F47;
+  --v-focus: #8A641B;
+}
+
+.vorava-theme {
+  background: var(--v-bg);
+  color: var(--v-text);
+  font-family: var(--v-font-ui);
+  font-size: var(--v-text-md);
+  line-height: 1.5;
+}
+
+.vorava-theme :where(h1, h2, h3, .v-display) {
+  font-family: var(--v-font-display);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.vorava-theme :where(.v-data, time, .v-coordinate, .v-resource-value) {
+  font-family: var(--v-font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.vorava-theme :where(.v-lore, .v-atlas-quotation) {
+  font-family: var(--v-font-lore);
+}
+
+.vorava-theme :where(button, input, select, textarea) {
+  font: inherit;
+}
+
+.vorava-theme :where(:focus-visible) {
+  outline: 2px solid var(--v-focus);
+  outline-offset: 3px;
+}
+
+.vorava-panel {
+  background: var(--v-surface);
+  color: var(--v-text);
+  border: 1px solid var(--v-border);
+  border-radius: var(--v-radius-md);
+  box-shadow: var(--v-shadow-panel);
+}
+
+.vorava-label {
+  font-family: var(--v-font-data);
+  font-size: var(--v-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v-text-muted);
+}
+
+.vorava-contour-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--v-border),
+    transparent
+  );
+}
+
+/*
+ * Map overlays must use icon, line, or pattern differences in addition to color.
+ * Suggested semantic classes:
+ * .is-friendly, .is-contested, .is-neutral, .is-resource, .is-warning
+ */
+.vorava-map-marker {
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  min-width: 0.75rem;
+  min-height: 0.75rem;
+}
+
+.vorava-map-marker.is-friendly { color: var(--v-state-friendly); }
+.vorava-map-marker.is-contested {
+  color: var(--v-state-contested);
+  border-style: dashed;
+}
+.vorava-map-marker.is-neutral {
+  color: var(--v-state-neutral);
+  border-style: dotted;
+}
+.vorava-map-marker.is-resource { color: var(--v-state-resource); }
+.vorava-map-marker.is-warning {
+  color: var(--v-state-warning);
+  border-radius: var(--v-radius-sm);
+}
