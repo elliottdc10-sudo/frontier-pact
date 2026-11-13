@@ -72,7 +72,7 @@ The active candidate set is **Stage 1 Rules Packet v0.2.0**. See [the v0.2 packe
 
 In Objective Access v0.2, one survey-team action may traverse at most two graph edges. The Long Wind edge weights remain abstract topology-analysis metadata and do not act as movement points. Keep this rule version fixed during any matched comparison.
 
-Before human sessions, two independent reviewers must execute each active packet and S1–S10 without inventing rules, identify any unresolved ambiguity, and confirm the same map and experiment controls are used.
+Before human sessions, two independent reviewers must execute each active packet and S1–S10 without inventing rules, identify any unresolved ambiguity, and confirm the same map and experiment controls are used. The automated S10 check is deterministic replay only; actual player predictions must still be collected during supervised human sessions. S6 demonstrates that a legal response exists, not that it creates a successful comeback.
 
 ## 6. The three paper prototypes
 
