@@ -216,19 +216,19 @@ function renderRegionInfo(): void {
 function renderControls(): void {
   const region = selectedRegionId === null ? undefined : state.regions[selectedRegionId];
 
-  $("recruit").disabled = !region || !validationFor({ type: "recruit", regionId: region.id }).valid;
-  $("fortify").disabled = !region || !validationFor({ type: "fortify", regionId: region.id }).valid;
-  $("depot").disabled = !region || !validationFor({ type: "build-depot", regionId: region.id }).valid;
+  $<HTMLButtonElement>("recruit").disabled = !region || !validationFor({ type: "recruit", regionId: region.id }).valid;
+  $<HTMLButtonElement>("fortify").disabled = !region || !validationFor({ type: "fortify", regionId: region.id }).valid;
+  $<HTMLButtonElement>("depot").disabled = !region || !validationFor({ type: "build-depot", regionId: region.id }).valid;
 
   const marchCommand =
     region && targetRegionId !== null
       ? { type: "march" as const, fromRegionId: region.id, toRegionId: targetRegionId }
       : null;
-  $("march").disabled = !marchCommand || !validationFor(marchCommand).valid;
+  $<HTMLButtonElement>("march").disabled = !marchCommand || !validationFor(marchCommand).valid;
 
   $("pause-toggle").textContent = state.paused ? "Resume" : "Pause";
-  $("pause-toggle").disabled = state.ended;
-  $("step-once").disabled = state.ended;
+  $<HTMLButtonElement>("pause-toggle").disabled = state.ended;
+  $<HTMLButtonElement>("step-once").disabled = state.ended;
   $("match-status").textContent = state.ended ? "MATCH OVER" : state.paused ? "PAUSED" : "SIMULATION LIVE";
   $("command-state").textContent = state.ended ? "MATCH OVER" : state.paused ? "ORDERS READY" : "REAL-TIME";
   $("command-hint").textContent = state.ended
