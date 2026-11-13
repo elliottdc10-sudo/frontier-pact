@@ -9,6 +9,8 @@
 
 This document turns the VORAVA identity into a usable art and worldbuilding system. It is a production guide, not a claim that every listed faction, biome, story event, or gameplay effect has already been implemented. The exact ruleset remains under prototype testing.
 
+**Map and playability companion:** See [VORAVA World & Map Playability Bible](VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) for the full planetary history, atlas-region stories, individual map identities, strategic purposes, fair-map requirements, and production QA. The Theme Bible owns the brand and visual-system rules; the companion bible owns regional identity and playable map design.
+
 ---
 
 # 1. The creative thesis
