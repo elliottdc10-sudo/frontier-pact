@@ -15,7 +15,7 @@ Does contesting the connections between places create more interesting decisions
 
 ## 2. Board and initial state
 
-Use the exact 11-node, 18-edge graph in The Long Wind Greybox v0.1.
+Use the exact 11-node, 18-edge graph in The Long Wind Greybox v0.1. Abstract edge weights do not change route eligibility, influence, or scoring; all routes are treated as unweighted edges in this control model.
 
 - The two start nodes are immutable network roots and are not contestable or scored.
 - All 18 undirected edges are eligible routes.
