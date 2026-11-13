@@ -11,7 +11,7 @@ This folder is the first host-independent TypeScript extraction of the existing 
 - `supply.ts`: capital-rooted connected supply and regional income.
 - `commands.ts`: typed player commands, validation, and immutable application.
 - `ai.ts`: the legacy deterministic opponent policy.
-- `combat.ts`: delayed march resolution and legacy combat arithmetic.
+- `combat.ts`: delayed march resolution and explicit, deterministic survivor arithmetic.
 - `terminal.ts`: legacy player victory and defeat conditions.
 - `step.ts`: fixed legacy tick order and typed simulation events.
 - `invariants.ts`: runtime state-shape and value checks.
@@ -26,9 +26,9 @@ This folder is the first host-independent TypeScript extraction of the existing 
 - It does not read the browser clock, DOM, network, filesystem, or global random source.
 - It returns the next state, emitted events, and an optional terminal result.
 - Paused or ended states do not advance.
-- The legacy AI/player march timing difference is intentionally preserved as a characterization fact until a separate design decision changes it.
+- AI and player marches both resolve after two complete subsequent simulation ticks. AI orders are queued mid-tick, so their launch-tick ETA is offset before the common resolver runs.
 
-The order inside a running tick is: increment tick, process player economy and active AI turns, apply fifth-tick passive growth, resolve pending marches in reverse queue order, then evaluate the player's terminal state.
+The order inside a running tick is: increment tick, process player economy and active AI turns, apply fifth-tick passive growth, resolve pending marches in reverse queue order, then evaluate the terminal state. Marches launched by the AI during the active AI turn are not allowed to consume one of their two travel ticks in the launch step.
 
 ## Validation boundary
 
@@ -41,7 +41,7 @@ The command layer checks ownership, resources, fortification/depot limits, targe
 - The existing `index.html` remains the frozen legacy browser prototype and has not yet been wired to this core.
 - `core-preview.html` is a separate development preview that exercises this core through real typed commands and a browser-owned timer. It is not yet a replacement for the main legacy page.
 - Replay logs and deterministic regression checks are implemented in `replay.ts`; durable storage, cryptographic integrity, and multiplayer authority remain later roadmap phases.
-- Tests characterize observed legacy behavior, including suspected defects. They do not approve those behaviors as final product rules.
+- Tests preserve unchanged legacy behavior and add regression coverage for corrected defects. The current fixes align AI/player march timing, pause the old match when New match opens, make Teams defeat depend on all allied territory, and keep fort/capital defense bonuses out of surviving troop counts. These are prototype-maintenance decisions, not approval of the legacy ruleset as final VORAVA design.
 
 Run the full repository checks from the project root:
 
