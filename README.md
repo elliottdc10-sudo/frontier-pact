@@ -47,6 +47,11 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, two macro-regions, fourteen regional map identities, strategic roles, map fairness and production QA.
 - [VORAVA Six-Map Design Library](docs/maps/README.md) — six full competitive map briefs and cross-map research.
 
+## Prototype characterization
+
+- [Legacy Prototype v1 Audit](docs/LEGACY_PROTOTYPE_AUDIT.md) — source-level inventory of state, actions, tick order, map topology, modes, combat, terminal checks, defects, and extraction boundaries.
+- [Legacy Prototype Fixtures](playtesting/legacy-fixtures/README.md) — reproducible scenario definitions and expected legacy outcomes; not final game rules.
+
 ## Project operating system
 
 - [Agent and Contributor Instructions](AGENTS.md) — shared context and workflow for coding agents and contributors.
