@@ -102,7 +102,11 @@ function chooseByValue(
   const best = Math.max(...candidates.map((candidate) => candidate.value));
   const tied = candidates
     .filter((candidate) => Math.abs(candidate.value - best) < 0.000001)
-    .sort((a, b) => actionKey(a.action).localeCompare(actionKey(b.action)));
+    .sort((a, b) => {
+      const left = actionKey(a.action);
+      const right = actionKey(b.action);
+      return left < right ? -1 : left > right ? 1 : 0;
+    });
   return tied[seededIndex(tied.length, seed)]?.action ?? actions[0]!;
 }
 
@@ -120,7 +124,11 @@ export function chooseStage1AgentAction(
   const player = state.activePlayer;
 
   if (agent === "random-legal") {
-    const ordered = [...actions].sort((a, b) => actionKey(a).localeCompare(actionKey(b)));
+    const ordered = [...actions].sort((a, b) => {
+      const left = actionKey(a);
+      const right = actionKey(b);
+      return left < right ? -1 : left > right ? 1 : 0;
+    });
     return ordered[seededIndex(ordered.length, seed)];
   }
 
