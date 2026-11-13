@@ -62,7 +62,13 @@ Do not test all combinations at once. First compare all three control models on 
 
 Use the exact [The Long Wind Greybox v0.1](../../docs/maps/LONG_WIND_GREYBOX_V0_1.md) graph for all Stage 1 candidates. Its node/edge IDs and abstract weights are fixed for a matched comparison. The topology workbench at [map-workbench.html](../../map-workbench.html) is an inspection aid, not a rules engine. A map revision requires a new version and a documented decision about whether earlier sessions remain comparable.
 
-## 5. Rules-readiness prerequisite
+## 5. Active Stage 1 packet version
+
+The active candidate set is **Stage 1 Rules Packet v0.2.0**. See [the v0.2 packet index](rules/README.md) for the three active packets and [the v0.2 crosswalk](rules/STAGE1_RULES_PACKET_CROSSWALK_V0_2.md) for their shared contract. The v0.1 packets remain historical references and are not silently rewritten.
+
+In Objective Access v0.2, one survey-team action may traverse at most two graph edges. The Long Wind edge weights remain abstract topology-analysis metadata and do not act as movement points. Keep this rule version fixed during any matched comparison.
+
+## 6. Rules-readiness prerequisite
 
 The first structural dry-run is recorded in [Stage 1 Rules Readiness and Structural Dry-Run](STAGE1_DRY_RUN_AND_RULES_READINESS.md). It found that the current candidate descriptions are conceptual rather than executable. A naive shared-marker implementation makes region, route, and objective labels mechanically isomorphic. Do not recruit participants or claim a matched comparison until each candidate has complete legal actions, state transitions, control and tie rules, scoring, terminal conditions, and adversarial scenario coverage.
 
