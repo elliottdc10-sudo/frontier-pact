@@ -111,32 +111,70 @@ As a broad art-direction starting point:
 
 This is not a rigid pixel quota. The important rule is that accent colors remain meaningful.
 
-## 3.2 UI state colors
+## 3.2 Functional color policy
 
-| State | Color | Hex | Use |
+The brand palette and the gameplay-information palette are separate systems. Brand colors establish atmosphere; tactical colors identify state. Never ask one color to do both jobs by default.
+
+### Brand accents and their narrower jobs
+
+| Color | Hex | Approved primary role | Do not use as |
 |---|---|---|---|
-| Neutral / unknown | Slate | #78868A | Unclaimed, unselected, or unknown |
-| Friendly / owned | Tideglass | #4F98A0 | Friendly claims and allied state |
-| Contested | Cinder Coral | #E77D5C | Active conflict, disputed control, urgent action |
-| Resource / reward | Lichen Gold | #D5B45C | Resource availability and positive gains |
-| Warning | Warm Ochre | #C68A43 | Strategic warning, exposure, low supply |
-| Disabled | Ash | #687276 | Unavailable controls |
-| Information | Ridge Violet | #9186AF | Intel, analysis, special status |
+| Tideglass | #4F98A0 | Brand accent, water-related interface decoration, non-critical highlights | Universal friendly-team color |
+| Cinder Coral | #E77D5C | Signature action accent, contested-state decoration when paired with a symbol/pattern | Universal enemy color or every warning |
+| Lichen Gold | #D5B45C | Discovery, rewards, resource artwork | Generic warning, team color, or every premium item |
+| Moss | #687F63 | Environmental art, forest and wetland palettes | Small UI text or a required tactical-state signal |
+| Ridge Violet | #9186AF | Archive, unusual materials, optional special-content decoration | Generic information color without an icon |
 
-**Accessibility rule:** Never use color as the only indicator. Pair colors with shape, icon, border pattern, label, or line style. Test contrast for text and control states. Include player color-vision settings and map patterns.
+### Functional state tokens
 
-## 3.3 Faction color families
+| State | Visual treatment | Redundant cue |
+|---|---|---|
+| Selection / focus | High-contrast double outline; outer dark keyline and inner light line | Corner brackets or a selection reticle |
+| Friendly / allied | The player's chosen faction color | Solid border plus faction glyph |
+| Opposing | Opponent faction color | Distinct opposing glyph and border treatment |
+| Contested | Cinder Coral accent | Crosshatch fill, broken/dashed border, contested icon |
+| Neutral / unknown | Neutral slate-grey | Open-circle marker and dotted boundary |
+| Resource | Lichen Gold | Diamond/resource icon and optional label |
+| Warning | Dark amber, reserved for actionable warnings | Triangle plus clear text |
+| Information | Ridge Violet used sparingly | Information glyph and label |
+| Disabled | Muted neutral | Disabled control state and explanatory text where needed |
 
-These are initial candidate palettes, not final team colors. They must be tested in actual map conditions and against each other.
+These are semantic conventions, not a promise that every mode already has all these states. A state should only be added when the game rules require it.
 
-| Faction concept | Primary | Secondary | Highlight | Character |
-|---|---|---|---|---|
-| Velthari Gradiance | #3F7285 | #A8C7C5 | #E3D8B5 | Measured, precise, cool |
-| Dravul Ashward | #A85E43 | #D5A15E | #F0D8A0 | Earthy, resilient, volcanic |
-| Liminate Pact | #527D76 | #A8BCA4 | #D5C78B | Fluid, adaptive, connected |
-| Marven Reckoning | #745F91 | #B19BCB | #E2B56E | Revisionist, angular, assertive |
+### Contrast rules
 
-Do not force all factions into the same hue family. Their territories must remain distinguishable on every major biome. Give each faction a unique map symbol and border pattern.
+- Normal interface text: target at least 4.5:1 against its actual background.
+- Large text: target at least 3:1.
+- Meaningful controls, selected states, and graphical indicators: target at least 3:1 against adjacent colors.
+- Never rely on hue alone. Pair color with shape, icon, pattern, line style, label, or position.
+- Test both dark and light themes, grayscale, common color-vision simulations, and real map backgrounds.
+- Fine map lines and small symbols need stronger practical separation than large swatches. Avoid relying on delicate one-pixel strokes for critical state.
+
+The contrast thresholds are based on WCAG 2.2 SC 1.4.3 and 1.4.11. The use-of-color rule follows WCAG SC 1.4.1.
+
+## 3.3 Faction identity colors and symbols
+
+Faction colors are identity accents, not full-territory paint. Use them on insignia, small livery panels, banners, markers, and ownership outlines. Preserve the underlying biome palette so the planet remains visually coherent.
+
+The following are the preferred **test candidates** for the four provisional factions. They are based on the Color Universal Design / Okabe-Ito palette and must still be tested in actual VORAVA gameplay scenes.
+
+| Faction concept | Color candidate | Hex | Pattern / symbol language |
+|---|---|---|---|
+| Velthari Gradiance | Blue | #0072B2 | Concentric survey rings; circular marker |
+| Dravul Ashward | Vermillion | #D55E00 | Stepped strata; angular/chevron marker |
+| Liminate Pact | Bluish green | #009E73 | Branching confluence lines; branching marker |
+| Marven Reckoning | Reddish purple | #CC79A7 | Interrupted revision grid; square/offset marker |
+
+Rules:
+1. Keep the color candidate and symbol paired everywhere a faction is represented.
+2. Give every faction a distinct border pattern as well as a distinct icon.
+3. Add a light/dark keyline around small faction markers so they remain visible across biomes.
+4. Do not fill an entire map region with opaque faction color. Use thin borders, controlled translucent overlays, and recognizable ownership symbols.
+5. The player must be able to distinguish every faction in grayscale and in color-vision simulations.
+6. Do not alter unit silhouettes, hitboxes, movement animations, attack tells, or objective shapes to express faction identity.
+7. Faction names, lore, and gameplay identities remain provisional until separately approved and playtested.
+
+The candidate palette follows the design intent of Okabe and Ito's Color Universal Design guidance. A palette is a starting point, not a substitute for testing.
 
 ## 3.4 Material and biome colors
 
@@ -861,3 +899,24 @@ When there is a conflict between a clever fictional term and a clear interface l
 10. Keep all untested mechanics, terrain effects, factions, and historical claims clearly marked as provisional.
 
 **Canonical creative direction:** VORAVA is an adventurous, highly legible competitive strategy universe built around a beautiful and geographically coherent alien planet. Its world is rich; its interface is precise; its names are pronounceable; and its story grows through the maps and contests players experience.
+
+
+# 19. Approved implementation decisions — 12 November 2026
+
+This section records the currently approved design decisions and takes precedence over older draft guidance where the two conflict.
+
+1. **Keep the mineral-dark and survey-paper foundation.** Abyss Ink (#17282E), Basalt (#344247), Survey Paper (#EAE5D8), Chalkline (#F7F4EA), and Contour Grey (#A7B0AA) remain the foundation.
+2. **Keep Tideglass, Cinder Coral, and Lichen Gold, but narrow their jobs.** Tideglass is a brand/water accent; Cinder Coral is a signature attention and contested-state accent; Lichen Gold is for discovery and resources. None is an all-purpose team/status color.
+3. **Move Moss primarily into environmental art.** It belongs in forests, wetlands, vegetation, and natural materials, not tiny interface text.
+4. **Use a more deliberate color-universal faction system.** The provisional four-faction candidates are blue (#0072B2), vermillion (#D55E00), bluish green (#009E73), and reddish purple (#CC79A7), paired with distinct symbols, patterns, borders, and silhouettes. These are candidates requiring in-game validation.
+5. **Build cosmetics around survey history, faction identity, architecture, atlas presentation, and player achievements.** See [VORAVA Cosmetic System](VORAVA_COSMETIC_SYSTEM.md).
+6. **Keep competitive readability identical across all cosmetic variants.** Cosmetic variants may change surface treatment and ornamentation, never functional silhouette, footprint, hitbox, animation timing, ownership cues, tactical effects, visibility, sound cues, or gameplay information.
+7. **Use direct, transparent purchases and permanent earnable collections rather than random paid rewards.** No paid randomized loot boxes, deceptive scarcity, or paid gameplay advantage. Exact items should be previewable and directly selectable.
+
+## 19.1 Implementation authority
+
+- This section and the dedicated Cosmetic System specification override older draft suggestions wherever there is a conflict.
+- The original biome palette remains the environmental starting point. Biome colors must not be repurposed as faction colors or sole tactical indicators.
+- The four faction palettes remain provisional until tested on every competitive map, at actual gameplay zoom levels, in grayscale, and under common color-vision simulations.
+- Accessibility options such as high-contrast mode, reduced visual effects, and alternate map markers are gameplay usability features, not paid cosmetics.
+- The theme bible defines intended art direction; it does not mean all art, cosmetics, factions, or interface elements have already been implemented.
