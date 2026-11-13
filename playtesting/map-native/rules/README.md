@@ -15,6 +15,8 @@ See the [v0.2 packet crosswalk](STAGE1_RULES_PACKET_CROSSWALK_V0_2.md) for the m
 
 The [deterministic Stage 1 engine](../../../src/stage1/README.md) implements the active v0.2 movement rule and executes reproducible dry-runs.
 
+See the [Stage 1 v0.2 first-pass rules audit](../STAGE1_V0_2_RULES_AUDIT.md). A second independent review is still required before human sessions.
+
 ## Shared experimental controls
 
 - Two players, The Long Wind Greybox v0.1, and 12 rounds.
