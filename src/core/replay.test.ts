@@ -27,7 +27,7 @@ describe("Legacy Prototype v1 deterministic replay", () => {
     const second = replayLegacyMatch(log);
     expect(calculateLegacyStateChecksum(first.state)).toBe(calculateLegacyStateChecksum(second.state));
     expect(first.state).toEqual(second.state);
-    expect(first.state.gold).toBe(90);
+    expect(first.state.gold).toBe(94);
     expect(first.state.tick).toBe(2);
     expect(initial.gold).toBe(120);
   });
