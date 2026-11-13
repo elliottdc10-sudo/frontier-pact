@@ -15,11 +15,13 @@ This is a **provisional design direction**, not an approved final rules specific
 Start with:
 - [Unified Gameplay Direction](docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — how the prototypes and map library are consolidated into one research direction.
 - [Map-Native Convergence Research](research/VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — evidence, candidate mechanics, map topology, validation methods, and limitations.
+- [Comprehensive Pre-Build Research Dossier](research/VORAVA_COMPREHENSIVE_PREBUILD_RESEARCH.md) — completed research across core loops, maps, economy, information, competitive systems, architecture, accessibility, safety, analytics, and production gates.
 - [Map Data Model and Authoring Spec](docs/VORAVA_MAP_DATA_MODEL_AND_AUTHORING_SPEC.md) — proposed map schema, graph invariants, six-map implications, variant policy, and authoring pipeline.
 - [Map-Native Engine Architecture](docs/VORAVA_MAP_NATIVE_ENGINE_ARCHITECTURE.md) — technical boundaries between legacy extraction, new simulation, browser client, multiplayer authority, and replay.
 - [Core-Loop Alternatives Research](research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — region control, route control, objective-access contest, and independent order-timing alternatives.
 - [Map-Native Paper Test Program](playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — comparison protocol and metrics before digital greyboxing.
 - [Legacy Prototype v1 Audit](docs/LEGACY_PROTOTYPE_AUDIT.md) — what the existing 5×5 hex browser prototype actually implements, and what is absent or suspect.
+- [Legacy Prototype Fixtures](playtesting/legacy-fixtures/README.md) — reproducible scenario definitions and expected legacy outcomes; not final game rules.
 
 The current preferred creative identity is **VORAVA**:
 - **VORAVA is the game title.**
@@ -58,6 +60,17 @@ The Phase 1 Legacy v1 core extraction is a separate engineering workstream. It m
 - [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, visual parity, collections and fair acquisition principles.
 - [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, regional identities, strategic roles, map fairness and production QA.
 - [VORAVA Six-Map Design Library](docs/maps/README.md) — six competitive map briefs and cross-map research.
+
+## Project operating system
+
+- [Agent and Contributor Instructions](AGENTS.md) — shared context and workflow for coding agents and contributors.
+- [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md) — established directions, hypotheses, and open rules.
+- [Gameplay Specification](docs/GAMEPLAY_SPEC.md) — formal rules framework; unresolved mechanics remain TBD.
+- [Build Roadmap](docs/BUILD_ROADMAP.md) — phased architecture for the simulation core, replay, AI agents, balance lab, multiplayer, maps, and production.
+- [Mode Portfolio Candidates](docs/MODE_PORTFOLIO_CANDIDATES.md) — candidate formats, scenarios, seasonal modifiers, and mode approval criteria.
+- [Playtesting Protocol](playtesting/README.md) and [Session Template](playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of clarity, strategic depth, fairness, and rematch experience.
+- [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source claims, limitations, design implications, and validation status.
+- [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) — case studies and recommendations for VORAVA's core-loop candidates, modes, factions, and Siltturn theme.
 
 ## Research archive
 

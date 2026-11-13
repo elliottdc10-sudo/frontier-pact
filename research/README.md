@@ -1,10 +1,11 @@
 # Game Research Archive
 
-This folder is the canonical research archive for VORAVA. The repository slug remains frontier-pact for continuity; the current preferred creative identity is VORAVA, as described in the root README and docs/VORAVA_WORLD_IDENTITY.md.
+This folder is the canonical research archive for VORAVA. The repository slug remains frontier-pact for continuity; the current preferred creative identity is VORAVA, as described in docs/VORAVA_WORLD_IDENTITY.md.
 
 ## Current direction: map-native convergence
 
-- [Map-Native Convergence Research](VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — synthesis of the legacy hex game, the six authored maps, and the Frontier Pact, ROOST, TOLL, and FRACTURE candidate work.
+- [Comprehensive Pre-Build Research Dossier](VORAVA_COMPREHENSIVE_PREBUILD_RESEARCH.md) — completed November 13, 2026 research synthesis covering strategy loops, map topology, control and scoring, information, AI, competitive integrity, architecture, browser constraints, accessibility, privacy, monetization, analytics, QA, and production gates. It separates published evidence from project hypotheses.
+- [Map-Native Convergence Research](VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — synthesis of the legacy hex game, six authored maps, and Frontier Pact, ROOST, TOLL, and FRACTURE candidate work.
 - [Core-Loop Alternatives Research](VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — comparison of region control, route control, objective-access contest, and independent order-timing models, with testable hypotheses and map-fit analysis.
 - [Unified Gameplay Direction](../docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — provisional shared strategic model, map layers, candidate player loop, prototype comparison, fairness QA, and unresolved decisions.
 - [Map Data Model and Authoring Spec](../docs/VORAVA_MAP_DATA_MODEL_AND_AUTHORING_SPEC.md) — map content contract, schema design, graph validation, variants, and authoring workflow.
@@ -14,6 +15,14 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 ## Start with the master dossier
 
 - [Master Game Design Dossier](MASTER_GAME_DESIGN_DOSSIER.md) — consolidated project history, evidence synthesis, concept evolution, prototype audit, ROOST and TOLL proposals, council synthesis, formal rules audit, technical architecture, competitive fairness, retention, map atlas, implementation ledger, claims ledger, test plans, bibliography, and source crosswalk.
+
+## Engineering and game-design research
+
+- [Engineering Research](ENGINEERING_RESEARCH.md) — deterministic simulation, automated testing, agents, balance experiments, browser rendering, networking, hosting, telemetry, and asset pipelines.
+- [Game Modes and Theme Research](GAME_MODES_AND_THEME_RESEARCH.md) — strategy-game case studies, research on first-time reasoning and motivation, faction asymmetry, diplomacy, VORAVA world identity, and mode candidates.
+- [Mode Portfolio Candidates](../docs/MODE_PORTFOLIO_CANDIDATES.md) — candidate formats, scenarios, seasonal modifiers, and mode approval criteria.
+- [Research Evidence Ledger](EVIDENCE_LEDGER.md) — source claims, confidence, limitations, and the distinction between external evidence and VORAVA design hypotheses.
+- [Playtesting Protocol](../playtesting/README.md) and [Session Template](../playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of player comprehension, strategic depth, fairness, and rematch motivation.
 
 ## World, map, visual and cosmetic system
 
@@ -32,11 +41,11 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 - [Core Gameplay Research](CORE_GAMEPLAY_RESEARCH.md) — research on all-pay auctions, multi-front allocation, high-level swarm control, decision-time interpretation, opponent adaptation, WEGO examples, and playtesting methodology.
 - [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — historical playtest plan for the earlier separate concepts. Use it as archived concept research, not as the current implementation roadmap.
-- [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — corrected 13 November 2026 deterministic bot and simulation screening summary for the tested TOLL versions and ROOST physics parameter sweep.
+- [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — corrected November 13, 2026 deterministic bot and simulation screening summary for the tested TOLL versions and ROOST physics parameter sweep.
 
 ### Prototype lab artifact availability
 
-The main branch contains the Prototype Lab Results summary and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. It does not contain the runnable research/prototypes directory, the raw CSV/JSON trial ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. The single segment does not establish that a full bundle is present. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting suite is runnable until the missing scripts, ledgers, and complete bundle are restored and verified.
+The current main-branch tree contains the Prototype Lab Results summary and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. It does not contain the runnable research/prototypes directory, raw CSV/JSON trial ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting suite is runnable until the missing scripts, ledgers, and complete bundle are restored and verified.
 
 ## Original research preserved separately
 
@@ -48,17 +57,12 @@ The main branch contains the Prototype Lab Results summary and one 10,000-charac
 - [Palette and Cosmetics Research](VORAVA_PALETTE_AND_COSMETICS_RESEARCH.md) — contrast audit, candidate palette extensions, faction/biome separation, cosmetic motivations, catalogue architecture, progression, and competitive fairness.
 - [Competitive Readability and Cosmetic Economy Research](VORAVA_COMPETITIVE_READABILITY_AND_COSMETIC_ECONOMY_RESEARCH.md) — map/UI clarity, color-vision accessibility, cosmetic perceptual parity, Fieldbook research, ethical progression, and validation programme.
 
-These reports are evidence reviews and test plans, not claims that the palette or cosmetic system has passed production validation. Existing CSS tokens have not been changed by these reports.
-
-## How to interpret this archive
-
-- Published studies and primary sources are evidence; design translations are hypotheses.
-- Market reports and platform statistics are time-sensitive and must be rechecked before business decisions.
-- ROOST, TOLL, FRACTURE, and Frontier Pact remain distinct historical concepts or prototypes; this convergence work records a new direction without treating their mechanics as already merged.
-- A mechanic is not validated because it is described convincingly. It needs formal rules, adversarial testing, playtests, and telemetry.
-- VORAVA is the preferred working identity; the map-native core direction remains provisional until tested.
-- No claim in this archive should be read as legal clearance, proof of commercial success, or proof that a proposed mechanic is fun.
-
 ## Research integrity
 
-Keep source links and bibliographic details attached to claims. Distinguish direct experimental evidence, observational studies, industry cases, official standards, technical references, and our own interpretations. When a claim cannot be verified or its source is weak, label it accordingly rather than presenting it as settled science.
+- Published studies and primary sources are evidence; design translations are hypotheses.
+- Distinguish empirical research, academic models, official standards/docs, developer case studies, practitioner guidance, and VORAVA hypotheses.
+- A mechanic is not validated because it is described convincingly. It needs formal rules, adversarial testing, playtests, and telemetry.
+- Bots are useful for screening dominant lines, unreachable states, and regressions. They do not prove fun, fairness, or human appeal.
+- Market, platform, legal, and policy claims must be rechecked before business decisions.
+- VORAVA is the preferred working identity; the map-native core direction remains provisional until tested.
+- No claim in this archive should be read as legal clearance or proof of commercial success.
