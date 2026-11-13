@@ -36,6 +36,25 @@ describe("The Long Wind strategic topology hypothesis", () => {
     expect(result.errors.some((error) => /mirrored counterpart|disconnected/.test(error))).toBe(true);
   });
 
+  it("rejects duplicate undirected routes", () => {
+    const duplicate: StrategicMapDefinition = {
+      ...LONG_WIND_V01,
+      edges: [...LONG_WIND_V01.edges, { ...LONG_WIND_V01.edges[0]!, id: "duplicate-west-route" }],
+    };
+    expect(validateStrategicMap(duplicate).errors).toContain("Duplicate route between start-west and west-north.");
+  });
+
+  it("rejects start slots that do not mirror their referenced nodes", () => {
+    const broken: StrategicMapDefinition = {
+      ...LONG_WIND_V01,
+      startSlots: [
+        { id: "west-seat", label: "West Seat", nodeId: "start-west", mirrorId: "east-seat" },
+        { id: "east-seat", label: "East Seat", nodeId: "west-center", mirrorId: "west-seat" },
+      ],
+    };
+    expect(validateStrategicMap(broken).errors).toContain("Start slot west-seat does not point to its mirrored start node.");
+  });
+
   it("rejects invalid edge weights", () => {
     const broken: StrategicMapDefinition = {
       ...LONG_WIND_V01,
