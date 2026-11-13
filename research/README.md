@@ -28,16 +28,26 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 - [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the operational plan that turns all three research rounds into a prioritized, instrumented playtest schedule: P0 economy-survival metrics for the TOLL paper prototype, the ROOST physics-lab sweep direction and readability instruments, session-fit and onboarding gates, FFA/mode scaling order, a week-by-week cadence, recruiting pipeline, and explicit decision rules for the concept choice.
 
 
-## Round four: first automated prototype labs
+## Round four: corrected automated prototype labs
 
-- [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — 13 November 2026 first P0 simulation pass: 2,000 TOLL bot matches across both unresolved ownership models, a 75-cell ROOST physics sweep, gate-by-gate outcomes, candidate parameters, objective-banking failure, and limits of the automated evidence. Executable harnesses and detailed generated trial data are attached in the accompanying reproducible lab bundle.
+- [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — corrected 13 November 2026 P0 results: 2,000 TOLL bot matches, 75 ROOST physics cells, the stack/banking trade-off, full-match checks, and explicit limits of automated evidence.
+- [Runnable prototype suite](prototypes/README.md) — Python harnesses, 11 regression tests, results verifier, detailed method reports, CSV trial records, JSON summaries, and archived console output.
+- [Reproducible lab bundle](bundles/VORAVA_P0_LABS_BUNDLE.zip) — portable copy of all scripts, tests, reports, raw results, and checksum manifest.
+- [Bundle SHA-256](bundles/VORAVA_P0_LABS_BUNDLE.sha256) — integrity checksum for the committed archive.
 
 ## Original research preserved separately
 
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
 - [Frontier Pact Research Blueprint](FRONTIER_PACT_RESEARCH_BLUEPRINT.md) — full text of the original browser-strategy research blueprint, including its evidence-strength labels, proposed supply-network/temporary-alliance direction, counterplay, technical plan, and references.
 
-## VORAVA visual, accessibility and cosmetic research\n\n- [Palette and Cosmetics Research](VORAVA_PALETTE_AND_COSMETICS_RESEARCH.md) — contrast audit of the current palette, candidate extensions, faction/biome separation, cosmetic motivations, catalogue architecture, progression and competitive fairness.\n- [Competitive Readability and Cosmetic Economy Research](VORAVA_COMPETITIVE_READABILITY_AND_COSMETIC_ECONOMY_RESEARCH.md) — map/UI clarity, color-vision accessibility, cosmetic perceptual parity, Fieldbook research, ethical progression and the next validation programme.\n\nThese reports are evidence reviews and test plans, not claims that the palette or cosmetic system has passed production validation. The existing CSS tokens have not been changed by these reports.\n\n## How to interpret this archive
+## VORAVA visual, accessibility and cosmetic research
+
+- [Palette and Cosmetics Research](VORAVA_PALETTE_AND_COSMETICS_RESEARCH.md) — contrast audit of the current palette, candidate extensions, faction/biome separation, cosmetic motivations, catalogue architecture, progression and competitive fairness.
+- [Competitive Readability and Cosmetic Economy Research](VORAVA_COMPETITIVE_READABILITY_AND_COSMETIC_ECONOMY_RESEARCH.md) — map/UI clarity, color-vision accessibility, cosmetic perceptual parity, Fieldbook research, ethical progression and the next validation programme.
+
+These reports are evidence reviews and test plans, not claims that the palette or cosmetic system has passed production validation. The existing CSS tokens have not been changed by these reports.
+
+## How to interpret this archive
 
 - Published studies and primary sources are evidence; design translations are hypotheses.
 - Market reports and platform statistics are time-sensitive and must be rechecked before business decisions.
