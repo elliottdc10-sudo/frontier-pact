@@ -12,4 +12,6 @@ All models use The Long Wind Greybox v0.1, 12 rounds, one action per player per 
 
 `STAGE1_RULESET_VERSION` in `engine.ts` identifies the active packet set. The original v0.1 packet documents remain available in `playtesting/map-native/rules` for historical traceability.
 
+The S1–S10 suite now exercises all three models with candidate-specific interpretations. S6 establishes legal counter-move availability, and S10 establishes deterministic replay; neither substitutes for observing human comprehension, prediction accuracy, comeback agency, fairness, fun, or rematch intent.
+
 The engine is an experiment harness, not final gameplay. Deterministic tests can establish rule consistency and expose structural problems; they cannot establish fun, human fairness, or rematch intent.
