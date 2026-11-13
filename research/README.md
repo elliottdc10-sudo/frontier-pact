@@ -13,6 +13,10 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 - [VORAVA Cosmetic System](../docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, history-based collections, Fieldbook inventory, visual-parity requirements, accessibility controls, and transparent acquisition principles.
 - [VORAVA CSS tokens](../design/vorava-theme.css) — implementation tokens for brand surfaces, faction accents, tactical states, environmental art, themes, and reduced-effects settings.
 
+## Round two: habit formation and retention research
+
+- [Habit Formation and Retention Research](HABIT_AND_RETENTION_RESEARCH.md) — November 12, 2026 follow-up covering what the master dossier did not: behavioral science of habit formation (Hook Model, Zeigarnik effect), retention benchmarks, streaks and daily engagement mechanics (Duolingo case studies, engagement-reward research), web onboarding requirements (Poki, Roblox), session architecture against the 11–20 minute web session, horizontal-only meta-progression, social retention features and the multiplayer cold-start problem, leaderboards, game feel and juicy audio, an updated ethical guardrail set, and a first-build telemetry plan.
+
 ## Original research preserved separately
 
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
