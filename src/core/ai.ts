@@ -15,7 +15,7 @@ function isLegacyFactionActive(state: MatchState, faction: AiFactionId): boolean
   return state.mode !== "duel" || faction === "red";
 }
 
-function getLegacyTargetValue(state: MatchState, regionId: number, faction: AiFactionId): number {
+function getLegacyTargetValue(state: MatchState, regionId: number): number {
   const region = state.regions[regionId];
   if (!region) return Number.NEGATIVE_INFINITY;
 
@@ -74,8 +74,8 @@ export function takeLegacyAiTurn(state: MatchState, faction: AiFactionId): Legac
       )
       .sort(
         (first, second) =>
-          getLegacyTargetValue(state, second.id, faction) -
-          getLegacyTargetValue(state, first.id, faction),
+          getLegacyTargetValue(state, second.id) -
+          getLegacyTargetValue(state, first.id),
       );
 
     const destination = options[0];
