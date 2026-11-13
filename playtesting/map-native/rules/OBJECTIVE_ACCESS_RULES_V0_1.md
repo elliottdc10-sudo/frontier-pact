@@ -34,15 +34,11 @@ A player having two teams on one objective still controls only that one objectiv
 
 ## 4. Legal action
 
-On each turn, the acting player chooses one of their two survey teams and moves it along a simple connected path to a destination node. The total sum of the traversed edge weights must be **2.00 or less**. The team may traverse one or more edges in a single action. A path cannot repeat a node. The destination may be the team's current node, which is a hold action.
+On each turn, the acting player chooses one of their two survey teams and moves it along a simple connected path of **at most two graph edges** to a destination node. Every consecutive pair of nodes must share an edge in the frozen graph. A path cannot repeat a node. The destination may be the team's current node, which is a hold action.
 
-All map edges are traversable. The edge weights are the abstract route-cost units in The Long Wind Greybox v0.1; they are not seconds or a production movement speed.
+All map edges are traversable. For this packet, movement uses **unweighted topological steps only**: every traversed edge counts as one step, and the map's abstract edge weights are deliberately ignored. The weights remain map-analysis metadata; they are not movement costs, movement points, or seconds.
 
-This means:
-- Open Measure is reachable from either start in one action at route cost 1.90.
-- Each flank objective is 2.15 route units from either start and therefore requires at least two actions to reach.
-- The same movement budget applies to both players and both teams.
-- A player may move either team each turn but cannot move both teams in one action.
+Each of the three public objectives is two graph edges from either start, so all three are reachable in one action from either seat. This keeps starting access symmetric and avoids importing a separate weighted-movement rule into the control-model comparison. Cross-links still allow teams to change approach as the match develops. A player may move either team each turn but cannot move both teams in one action.
 
 ## 5. Turn and resolution order
 
@@ -53,7 +49,7 @@ This means:
 - The opponent then takes their action with the updated public state.
 - After both actions, award the round's objective-access score.
 
-A player may hold a team in place. A hold counts as the player's action. No action can move a team more than 2.00 total route-cost units.
+A player may hold a team in place. A hold counts as the player's action. No action can traverse more than two graph edges.
 
 ## 6. Scoring
 
@@ -71,24 +67,24 @@ The match always completes 12 rounds. The player with the higher cumulative scor
 
 ## 8. Worked example
 
-West moves one survey team from West Start to Open Measure along a path costing 1.90, which is legal in one action. East may respond by moving a team to Open Measure on its own turn; the objective then becomes contested and scores neither player at the round end. East could instead send a team toward a flank, accepting that its direct access cost is 2.15 and will require at least two actions. West may use its second team to threaten or secure a flank rather than stacking both teams on the center.
+West moves one survey team from West Start to Open Measure along the two-edge path through West Approach. East can answer on its own turn by moving a team from East Start to Open Measure through East Approach; the objective then becomes contested and scores neither player at round end. East could instead move a team to either flank objective in the same number of graph steps. West may use its second team to threaten a different objective rather than stacking both teams in the center.
 
-The center's one-action reach advantage is deliberate in this packet. It is a testable hypothesis and a likely source of central-rush pressure, not a claim that the map is balanced.
+This packet tests temporary team positioning and exclusive objective presence, not weighted travel time. The center has no one-action reach advantage under this rules model.
 
 ## 9. Adversarial scenarios
 
 Run all ten scenarios from the [Stage 1 dry-run](../STAGE1_DRY_RUN_AND_RULES_READINESS.md), with special attention to:
 
-- Central rush: does the one-action central reach make the center automatic?
+- Central rush: does the center attract over-concentration even though all three objectives have equal initial edge-count access?
 - Split flank: can the second team create credible pressure on an outer approach?
 - Over-concentration: does stacking both teams on one objective waste an action?
 - Late rotation: can a team leave a losing objective and reach another in time?
 - Trailing player: can the player change objectives rather than remain locked out?
-- Seat swap: do both starts have identical route costs?
+- Seat swap: do both starts have identical topological edge-count access?
 - Rules prediction: can both players predict contested objective scoring without facilitator interpretation?
 
 ## 10. Limits and falsification signals
 
 This packet does not include movement blocking, combat, capture, permanent control, economy, terrain effects, hidden information, AI, or multiplayer networking. It does not claim objective access is fun or balanced.
 
-Reject or revise this hypothesis if the center is automatically dominant, if players simply mirror each other's first move, if the two-team system creates confusing occupancy, or if the movement budget makes flank access too slow to matter.
+Reject or revise this hypothesis if the center is automatically dominant despite equal initial edge-count access, if players simply mirror each other's first move, if the two-team system creates confusing occupancy, or if the two-edge action range makes objective occupancy too static or too easy to rotate.
