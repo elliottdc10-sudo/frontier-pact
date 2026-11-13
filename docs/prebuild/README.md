@@ -7,6 +7,7 @@ This handbook extends existing research and remains separate from the formal gam
 ### Product and gameplay
 1. [Product Promise and Player Experience](01_PRODUCT_AND_PLAYER_EXPERIENCE.md)
 2. [Ruleset Readiness and Candidate Core Loops](02_RULESET_READINESS_AND_CANDIDATES.md)
+24. [Core-Loop Comparative Decision Dossier](24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md)
 3. [World, Map Topology and Generation](03_WORLD_MAP_AND_GENERATION.md)
 4. [Economy, Territory, Logistics and Conflict](04_ECONOMY_TERRITORY_AND_CONFLICT.md)
 17. [Action Model and Resolution Contract](17_ACTION_MODEL_AND_RESOLUTION_CONTRACT.md)
@@ -41,9 +42,9 @@ This handbook extends existing research and remains separate from the formal gam
 
 ## Authority
 
-- `docs/GAMEPLAY_SPEC.md` remains the formal rules specification.
-- `docs/GAMEPLAY_DECISION_LOG.md` remains the decision authority.
-- `docs/BUILD_ROADMAP.md` remains the engineering phase plan.
+- \`docs/GAMEPLAY_SPEC.md\` remains the formal rules specification.
+- \`docs/GAMEPLAY_DECISION_LOG.md\` remains the decision authority.
+- \`docs/BUILD_ROADMAP.md\` remains the engineering phase plan.
 - Existing world, map, theme and cosmetic bibles remain their respective creative authorities.
 - This handbook supplements those files; it does not supersede them.
 
@@ -55,5 +56,5 @@ This handbook extends existing research and remains separate from the formal gam
 - Factions remain provisional and initially mostly symmetric.
 - No monetization during core-loop research.
 - Do not build full social, ranked, live-ops or content systems before the selected loop justifies them.
-- `index.html` remains untouched during this planning pass.
+- \`index.html\` remains untouched during this planning pass.
 - PR #3 remains separate and unmerged.

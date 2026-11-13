@@ -16,8 +16,9 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 
 ## Pre-build readiness and further planning
 
-- [VORAVA Pre-Build Handbook](../docs/prebuild/README.md) — 23 planning chapters covering product, rules, map generation, economy mathematics, action resolution, simulation, AI, networking, replay/data schemas, ranked integrity, playtesting, accessibility, content production, browser performance, security, privacy, live operations, QA and governance.
+- [VORAVA Pre-Build Handbook](../docs/prebuild/README.md) — 24 planning chapters covering product, rules, map generation, economy mathematics, action resolution, simulation, AI, networking, replay/data schemas, ranked integrity, playtesting, accessibility, content production, browser performance, security, privacy, live operations, QA and governance.
 - [Pre-Build Readiness Checklist](../docs/PREBUILD_READINESS_CHECKLIST.md) — evidence-based gates from product clarity through public launch.
+- [Core-Loop Comparative Decision Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) — controlled comparison protocol for ROOST, TOLL, FRACTURE and Frontier Pact.
 - [Pre-Build Research Evidence Register](PREBUILD_RESEARCH_EVIDENCE.md) — peer-reviewed studies, primary technical references, standards, regulator guidance and explicit research gaps.
 
 ## Approved world, map, visual and cosmetic system

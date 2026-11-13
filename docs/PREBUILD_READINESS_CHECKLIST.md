@@ -10,6 +10,12 @@ Check an item only when evidence is linked.
 - [ ] Existing docs cross-linked and contradictions logged.
 - [ ] ROOST, TOLL, FRACTURE and Frontier Pact remain separate.
 
+- [ ] All candidates use a frozen, structurally equivalent concept packet.
+- [ ] Concept comprehension is evaluated separately from playable-loop quality.
+- [ ] Test order, facilitator attention and prototype polish are counterbalanced.
+- [ ] Independent repeat sessions and seat rotations are recorded where applicable.
+- [ ] Candidate hard gates, confidence labels and contradictory evidence are documented.
+
 ## Gate 1 — Paper prototype
 - [ ] Objective, terminal conditions, seats and initial state defined.
 - [ ] Legal actions, costs and timing documented.

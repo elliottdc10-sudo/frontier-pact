@@ -57,7 +57,7 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [Playtesting Protocol](playtesting/README.md) and [Session Template](playtesting/SESSION_TEMPLATE.md) — repeatable evaluation of clarity, strategic depth, fairness, and rematch experience.
 - [Research Evidence Ledger](research/EVIDENCE_LEDGER.md) — source claims, limitations, design implications, and validation status.
 - [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) — case studies and recommendations for VORAVA's core-loop candidates, modes, factions, and Siltturn theme.
-- [Pre-Build Research Handbook](docs/prebuild/README.md) — 16 planning chapters, readiness checklist and research evidence register.
+- [Pre-Build Research Handbook](docs/prebuild/README.md) — 24 planning chapters, readiness checklist, comparative core-loop evaluation dossier and research evidence register.
 
 ## Research
 
@@ -68,4 +68,4 @@ The report's recommendations are design research, not legal advice or trademark 
 
 ## Research archive
 
-The complete research record is in [`research/`](research/README.md), including the master design dossier, original research documents, and dedicated VORAVA visual-readability and cosmetic-economy studies. Treat research-backed design translations as hypotheses until tested.
+The complete research record is in [\`research/\`](research/README.md), including the master design dossier, original research documents, and dedicated VORAVA visual-readability and cosmetic-economy studies. Treat research-backed design translations as hypotheses until tested.
