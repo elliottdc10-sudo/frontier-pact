@@ -40,12 +40,12 @@ export function advanceLegacyV1Step(state: MatchState): LegacyStepResult {
   events.push(...marchResolution.events);
 
   for (const faction of LEGACY_TURN_ORDER) {
-    if (faction !== "player" && next.mode === "duel" && faction !== "red") continue;
+    if (faction !== "player" && working.mode === "duel" && faction !== "red") continue;
 
     if (faction === "player") {
       const income = calculateLegacyIncome(working, faction);
-      next.gold += income;
-      next.manpower += Math.max(1, Math.floor(income / 3));
+      working.gold += income;
+      working.manpower += Math.max(1, Math.floor(income / 3));
     } else {
       events.push(...takeLegacyAiTurn(working, faction));
     }
