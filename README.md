@@ -45,6 +45,7 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [VORAVA CSS tokens](design/vorava-theme.css) — implementation-ready visual variables.
 - [VORAVA Cosmetic System](docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic taxonomy, visual-parity rules, collections and fair acquisition principles.
 - [VORAVA World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary history, two macro-regions, fourteen regional map identities, strategic roles, map fairness and production QA.
+- [VORAVA Six-Map Design Library](docs/maps/README.md) — six full competitive map briefs and cross-map research.
 
 ## Research
 
