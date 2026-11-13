@@ -2,7 +2,7 @@
 
 This is the project record for decisions that affect the game's rules, architecture, identity, and player experience. It prevents proposals from quietly becoming requirements and makes reversals traceable.
 
-**Last reviewed:** 12 November 2026  
+**Last reviewed:** 13 November 2026  
 **Current status:** foundational direction established; core gameplay remains open.
 
 ## Decision status vocabulary
@@ -20,12 +20,13 @@ A status change must include a date, rationale, evidence, consequences, and the 
 | ID | Topic | Current status | Decision or constraint | Validation / next step |
 |---|---|---|---|---|
 | D-001 | Product identity | Working direction | VORAVA is the preferred game title; Vorava is the planet. | Complete name, domain, platform, and trademark screening before public launch. |
-| D-002 | Product format | Working direction | Build an original browser-based competitive real-time strategy game. | Test whether the chosen match length, input model, and strategic depth suit browser play. |
+| D-002 | Product format | Working direction | Build an original browser-based competitive strategy game. Whether matches are real-time, turn-based, or simultaneous is unresolved. | Compare order-timing models after the control model has been tested. |
 | D-003 | World design | Working direction | Geography should shape routes, access, strategic opportunities, and visual identity. | Test map readability and whether terrain creates meaningful, legible decisions. |
 | D-004 | Prototype status | Established constraint | `index.html` is a prototype and implementation reference, not proof that the final game loop is validated. | Audit each prototype mechanic against the formal spec and playtest evidence. |
-| D-005 | Concept lineage | Established constraint | ROOST, TOLL, FRACTURE, Frontier Pact, and NYX-04 are distinct stages or studies. They are not automatically one combined ruleset. | Compare them using shared evaluation criteria before selecting or combining mechanics. |
+| D-005 | Concept lineage | Established constraint | ROOST, TOLL, FRACTURE, Frontier Pact, and NYX-04 are historical concepts or studies, not automatically one combined ruleset. Transfer only isolated principles that survive a new map-native test. | Preserve historical results and require a separate hypothesis and test before reusing any mechanic. |
 | D-006 | Research interpretation | Established constraint | Published research informs design hypotheses; it does not prove a specific proposed mechanic will be fun or commercially successful. | Record source-level claims and validate design translations with players. |
 | D-007 | Competitive experience | Working direction | Players should feel meaningful rivalry and a strong reason to improve after a loss, without relying on humiliation, opaque outcomes, or artificial frustration. | Measure perceived agency, fairness, rematch intent, and whether players can explain what they would change. |
+| D-008 | Research sequence | Working method | Test control models (region, route, objective access) separately from order timing (sequential, simultaneous, conditional real-time). Add economic pressure and information restrictions only in later isolated stages. This is an experimental method, not an approved ruleset. | Compare all three control models on the same frozen Long Wind baseline and fixed simple order protocol; then test the provisional survivor on contrasting map topology. |
 
 ## Open decisions
 
@@ -34,6 +35,8 @@ The following are intentionally unresolved. Each needs a written proposal, alter
 | Topic | Questions that must be answered |
 |---|---|
 | Core loop | What does a player repeatedly observe, decide, commit, resolve, and learn? What makes the next decision interesting? |
+| Control model | Are players primarily contesting regions, routes, or access to objectives? Which model creates clear, varied, recoverable decisions? |
+| Order model | Should actions resolve sequentially, through simultaneous commitment/reveal, or in real time? Which model best supports the chosen control model? |
 | Match format | How many players? What is the target match duration? Is the game synchronous, asynchronous, or mixed? |
 | Map and topology | What is the map's underlying graph or spatial model? How do terrain, chokepoints, distance, and routes affect play? |
 | Player actions | What can a player do, how often, and at what opportunity cost? |
@@ -72,3 +75,4 @@ Copy this section for a new decision.
 | Date | Change |
 |---|---|
 | 12 Nov 2026 | Initial decision record created from the current README, identity brief, and master research dossier. |
+| 13 Nov 2026 | Updated the product-format label to leave timing open; clarified the historical status of legacy concepts; added D-008 to separate control-model research from order timing, economy, and information experiments. |

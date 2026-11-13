@@ -168,30 +168,43 @@ If the Siltturn or another environmental variant ever changes route access, its 
 
 ## 6. First prototype comparison
 
-Do not begin by implementing the full game. First compare two small paper/digital rule structures on the same map.
+Do not compare prototypes that change both the strategic object and the action-timing system. That would confound the result.
 
-### Prototype A — Route-control contest
+### Stage 1 — What players compete to control
 
-A player makes a limited number of positional commitments to regions, routes, or objectives. The test asks whether network access and route choice alone create deep decisions without an auction economy.
+Compare three separate control models on the same frozen version of **The Long Wind**:
 
-### Prototype B — Simultaneous route orders
+- **Region control:** players contest named places; routes provide access.
+- **Route control:** players contest connections, crossings, passes, and alternative paths; regions act as anchors.
+- **Objective-access contest:** players contest public objectives; regions and routes determine access and opportunity.
 
-Players choose a small set of hidden route or positional orders, reveal together, and resolve them deterministically. This tests whether simultaneous intent creates meaningful prediction and counterplay without the old ROOST physics or TOLL all-pay purse.
+Use the same player count, map geometry, objective layout, public information, start-slot rotations, neutral facilitator script, and simple fixed order protocol. The actions and state effects must be complete enough to play, but do not introduce a different timing system, resource economy, or hidden-information layer for one model only.
 
-Keep the map, objective, and strategic choice set as similar as possible between A and B. The point is to compare order timing, information, and counterplay, not completely different games.
+The Long Wind is a baseline for observing the control question, not a claim that the map is already fair or solved. If one model advances, test it on a structurally different map such as The Threaded Isles, The Black Divide, or The Divided Current.
 
-Record:
-- time to first meaningful choice;
-- invalid or misunderstood actions;
-- decisions made and alternatives considered;
-- strategic outcomes by starting seat;
-- whether players can predict a plausible result;
-- whether a dominant opening or action appears;
-- comeback opportunities when a player loses access to a key route;
-- ability to explain a loss in one or two sentences;
-- voluntary rematch behavior.
+### Stage 2 — When and how players submit actions
 
-Start with two players. Do not add FFA or teams before the core map contest is readable and balanced.
+Only after Stage 1 produces a provisional control model should the order model be compared. Keep the control model, map, action set, information visibility, and scoring assumptions as similar as possible.
+
+- **Sequential:** players act one at a time; test first-player advantage and response chains.
+- **Simultaneous commitment/reveal:** players commit privately, then reveal and resolve under explicit deterministic rules.
+- **Real-time:** test only if evidence suggests continuous timing is necessary; check whether input speed, latency, and browser lifecycle dominate strategic skill.
+
+Do not select simultaneous orders merely because ROOST or TOLL used them, and do not select real-time merely because VORAVA is browser-based.
+
+### Stage 3 — Economic pressure
+
+Start without a compounding passive-income loop. If all actions are effectively free and tests reveal no meaningful trade-offs, add one constraint at a time, such as an action limit or commitment budget. Measure whether it creates choices or merely removes agency.
+
+### Stage 4 — Information restrictions
+
+Start with a full-information baseline. If a later test justifies it, introduce one restriction at a time. Do not simultaneously add hidden agendas, fog of war, scouting, bluffing, and secret alliances.
+
+### Shared evaluation
+
+Record comprehension, meaningful choices, counterplay, map readability, expected versus actual outcomes, seat effects, loss attribution, recovery options, and voluntary rematch. Use the [Map-Native Paper Prototype Test Program](../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) and the [Strategic Control Models and Core-Loop Alternatives research](../research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md).
+
+Start with two players. Do not add FFA or teams before the core map contest is readable and viable on two contrasting maps.
 
 ## 7. Map validation plan
 
@@ -213,7 +226,7 @@ Metrics are diagnostic, not a single balancing score. A map can have mathematica
 
 ## 8. Phased build recommendation
 
-**Phase 1 — Research and paper rules.** Specify the shared regions/routes/objectives model and compare route-control versus simultaneous route orders. Use The Long Wind as baseline, then test Threaded Isles or Black Divide.
+**Phase 1 — Research and paper rules.** Compare region control, route control, and objective-access contest on the same Long Wind baseline under one fixed order protocol. Only then compare sequential and simultaneous order timing; test real-time conditionally. Add economic pressure and information restrictions in separate later experiments. Test the provisional core on a contrasting map before implementation.
 
 **Phase 2 — Map schema and greybox.** Define a versioned map format and build one playable geometry with graph overlays. Keep art simple until route structure and objective placement are stable.
 
