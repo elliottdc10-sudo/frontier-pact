@@ -715,15 +715,17 @@ The gates below define order and exit evidence, not calendar promises.
 - The characterization fixture suite identifies expected changes rather than hiding them.
 
 
-**Implementation checkpoint — 13 November 2026**
+**Implementation checkpoint — 13 November 2026 (updated after the Phase 1 core, Stage 1 research, and browser-lab merges)**
 
-The first host-independent Legacy Prototype v1 core slice is committed on `feat/phase-1-core-contract`. It now contains typed map/state definitions, FFA/Duel/Teams setup, faction relationships, supply and income, player command validation/application, deterministic AI policy, march and combat resolution, terminal evaluation, a fixed tick orchestrator, typed events, and state invariants.
+The host-independent Legacy Prototype v1 core now contains typed map/state definitions, FFA/Duel/Teams setup, faction relationships, supply and income, player command validation/application, deterministic AI policy, march and combat resolution, terminal evaluation, a fixed tick orchestrator, typed events, and state invariants. The separate replay layer records accepted commands and deterministic state checksums. The headless runner supports reproducible one-match simulation for FFA, Duel, and Teams.
 
-The repository workflow currently verifies strict TypeScript compilation, 31 Vitest cases, a Vite multi-page production build, the repository validator, the 16-case legacy Node characterization harness, the 18-check real-Chromium legacy suite, and a real-Chromium integration check of the extracted core preview. The legacy `index.html` remains unchanged.
+The repository also contains two intentionally separate design-research tools: a map topology workbench for The Long Wind Greybox v0.1, and a Stage 1 rules lab that executes three distinct experimental control models. These are research artifacts, not the final game. The Stage 1 engine is not imported by the legacy core or the production page.
 
-A separate `core-preview.html` and `src/client/core-preview.ts` now provide a browser adapter that issues typed commands, displays core state/events, and delegates each simulation step to `advanceLegacyV1Step`. The browser owns only the wall-clock timer; the extracted core owns simulation transitions.
+The current repository workflow verifies strict TypeScript compilation, **72 Vitest tests**, the deterministic headless runner, the Vite multi-page production build, repository validation, Stage 1 paper-packet consistency, the 16-case legacy Node characterization harness, the 18-check real-Chromium legacy suite, and Chromium smoke checks for the extracted core, map topology workbench, and Stage 1 rules lab. The legacy `index.html` remains unchanged.
 
-This is an **in-progress extraction milestone**, not the Phase 1 exit gate. The main browser experience still runs the legacy inline rules. Remaining Phase 1 work includes migrating the primary page to the new core, removing duplicate legacy browser-side simulation logic only after parity is verified, and expanding integrated browser checks across more actions, modes, and terminal outcomes.
+A separate `core-preview.html` and `src/client/core-preview.ts` provide a browser adapter that issues typed commands and delegates simulation steps to `advanceLegacyV1Step`. The `map-workbench.html` and `stage1-workbench.html` pages are isolated research interfaces.
+
+**Phase 1 remains in progress.** The main browser experience still runs the legacy inline rules. Remaining work includes migrating the primary page to the extracted core, removing duplicate legacy browser-side simulation only after parity is verified, and expanding integrated browser checks across actions, modes, and terminal outcomes. Replay snapshots/restore and a batch tournament runner also remain incomplete; the current replay and headless tools are foundation slices, not full exits for Phases 2 and 3.
 
 ### Phase 2 — Deterministic replay and snapshots
 
