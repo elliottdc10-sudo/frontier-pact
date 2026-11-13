@@ -1,11 +1,11 @@
 # VORAVA Stage 1 — Rules Readiness and Structural Dry-Run
 
 **Prepared:** 13 November 2026  
-**Status:** Three paper packets and ten deterministic scenario dry-runs completed; human playtest not yet conducted  
+**Status:** Stage 1 packet set v0.2.0 and ten deterministic scenario dry-runs; human playtest not yet conducted  
 **Experiment:** Stage 1 — region control vs route control vs objective-access contest  
 **Map:** The Long Wind Greybox v0.1  
 **Order protocol:** Alternating sequential turns; one action per player per round; first player rotated across matched sessions  
-**Decision:** The naive shared-marker interpretation was rejected as isomorphic. Three distinct v0.1 packets now exist, but no candidate advances until independent rules review and human testing.
+**Decision:** The naive shared-marker interpretation was rejected as isomorphic. A v0.2.0 matched packet set corrects the objective-movement interpretation; no candidate advances until independent rules review and human testing.
 
 ## 1. What was actually tested
 
@@ -209,43 +209,42 @@ A small pilot is for discovering rule defects and decision patterns, not for cla
 
 ### Findings
 
-1. The Long Wind brief provides a useful three-approach spatial premise, but not a numbered, frozen graph.
-2. The three control-model descriptions are currently conceptual, not executable rules.
-3. The simplest shared-marker interpretation makes all three models mechanically identical.
-4. The objective-access model needs an explicit definition of access and scoring cadence to distinguish it from static region influence.
-5. Route control needs explicit connectivity, bypass, and lockout rules to distinguish it from merely renaming regions.
-6. Region control needs explicit boundaries and adjacency/recapture rules to avoid becoming a generic token-allocation exercise.
-7. No human playtest has been conducted in this dry-run. No participant preference, fun, fairness, win-rate, or rematch claim is made.
+1. The original common-marker interpretation was structurally isomorphic: changing only the labels on three persistent markers did not create three distinct games.
+2. The initial v0.1 packets gave each model different state/action structures, but the objective-access packet treated abstract weighted route distances as movement costs even though the map schema defines those weights only as topology-analysis metadata.
+3. The active v0.2.0 packet set preserves v0.1 as a historical record and re-issues all three candidates under one matched version. Region and Route control mechanics are unchanged; Objective Access now uses an unweighted maximum of two graph edges per survey-team action.
+4. All three public objectives are two graph edges from either start in The Long Wind Greybox v0.1. The v0.2 movement rule therefore gives both seats identical initial topological access without interpreting map weights as movement points.
+5. The Stage 1 engine and S1–S10 deterministic scenario tests execute the active v0.2.0 rules. These tests check selected actions, states, counterplay examples, and seat access; they do not prove that every adversarial strategy or edge case has been exhausted.
+6. No human playtest has been conducted. No participant preference, fun, fairness, win-rate, balance, or rematch claim is made.
 
 ### Decision
 
-**INCONCLUSIVE — rules not ready for matched human playtesting.**
-
-Do not select a winner and do not build a digital prototype from this audit. The next design task is to write three complete, mechanically distinct candidate packets and a frozen Long Wind graph overlay. Then run the S1–S10 adversarial suite as facilitator-led dry runs before recruiting human pairs.
+**INCONCLUSIVE — no candidate advances.** The v0.2.0 packets are ready for independent rules-completeness review, not yet approved for human comparison. Before recruiting participants, two independent reviewers must execute each packet and S1–S10 without inventing rules, identify remaining ambiguity, and confirm that the same map and test controls are used. Human sessions must remain voluntary, privacy-minimizing, and appropriately supervised.
 
 ### Evidence boundary
 
-This document is an analytical audit of the current written candidate definitions. It is not a bot simulation, a human experiment, or an empirical result. The prior TOLL and ROOST automated screens are separate historical studies and are not used as evidence for or against these three map-native candidates.
-
+The automated evidence consists of deterministic scripted tests against the Stage 1 engine. It is not an AI tournament, a human experiment, or a statistical balance study. Passing tests shows that the tested actions and state transitions execute consistently in the current engine. It does not establish strategic quality, player comprehension, fairness, or enjoyable competition.
 
 ## 11. Updated packet readiness status
 
-Three complete v0.1 experimental packets have been drafted against the exact Long Wind Greybox v0.1:
+The active matched comparison set is **Stage 1 Rules Packet v0.2.0**, built against the exact Long Wind Greybox v0.1:
 
-- [Region Control](rules/REGION_CONTROL_RULES_V0_1.md) uses persistent influence on nodes and local frontier expansion.
-- [Route Control](rules/ROUTE_CONTROL_RULES_V0_1.md) uses persistent influence on edges and scores only start-connected routes.
-- [Objective Access](rules/OBJECTIVE_ACCESS_RULES_V0_1.md) uses two mobile survey teams per player and temporary exclusive presence at public objectives.
-- [Packet Crosswalk](rules/STAGE1_RULES_PACKET_CROSSWALK.md) shows the shared controls and the mechanical differences.
+- [Region Control v0.2](rules/REGION_CONTROL_RULES_V0_2.md) uses persistent influence on nodes. Its mechanics are unchanged from the v0.1 hypothesis.
+- [Route Control v0.2](rules/ROUTE_CONTROL_RULES_V0_2.md) uses persistent influence on edges and scores only start-connected routes. Its mechanics are unchanged from the v0.1 hypothesis.
+- [Objective Access v0.2](rules/OBJECTIVE_ACCESS_RULES_V0_2.md) uses two mobile survey teams per player and temporary exclusive presence at public objectives. Each action traverses at most two unweighted graph edges.
+- [v0.2 Packet Crosswalk](rules/STAGE1_RULES_PACKET_CROSSWALK_V0_2.md) records the common controls and mechanical differences.
+- [Rules packet index](rules/README.md) retains the original v0.1 documents for historical traceability and identifies v0.2.0 as active.
 
 The packets share 12 rounds, one action per player per round, full information, no economy, no randomness, and a 36-point maximum per round. The shared maximum normalizes the score scale, not balance or strategic value.
 
-**Current decision remains inconclusive.** The next gate is an independent rules-completeness review and deterministic dry-run of S1–S10 for each packet. Do not recruit participants until two reviewers can execute every packet without facilitator invention. Human testing must then be voluntary, privacy-minimizing, and appropriately supervised; no personal identifiers are needed.
-
+**Current decision remains inconclusive.** The next gate is independent rules-completeness review of the v0.2.0 packets, followed by appropriately supervised, voluntary, privacy-minimizing human sessions. Do not change the map or timing protocol during a matched comparison.
 
 ## 12. Executable dry-run result
 
-The three packets now have a separate deterministic engine in [src/stage1](../../src/stage1/README.md). It is isolated from the legacy core and the production browser page. The full ten-scenario suite is executable in CI and covers the central rush, split flank, over-concentration, route denial, late rotation, trailing-player counterplay, seat swap, mirror response, stall attempt, and deterministic rules prediction.
+The active v0.2.0 packets have a separate deterministic engine in [src/stage1](../../src/stage1/README.md). It is isolated from the legacy core and the production browser page. The ten-scenario suite in `src/stage1/scenarios.test.ts` covers central pressure, split flanks, over-concentration, route denial, late rotation, trailing-player counterplay, seat access, mirror response, stalling, and deterministic state reproduction.
 
-The latest full workflow passed **70 unit tests**, including all ten scenario tests, plus the Stage 1 packet-consistency validator, the existing legacy characterization suite, and browser smoke checks. This verifies that the packets can be executed consistently by the current engine. It is not evidence of fun, fairness, balance, human comprehension, or rematch intent.
+The engine unit tests additionally verify that all three objective nodes are reachable within two graph edges from the West start, that longer paths are rejected, that scoring and terminal behavior remain deterministic, and that an invalid action does not mutate the input state. CI runs these tests together with the repository's packet validator.
 
-**Decision remains inconclusive: no model advances.** The next gate is independent review of the three packets, followed by appropriately supervised, voluntary, privacy-minimizing human sessions. Do not change the map or timing protocol during a matched comparison.
+This is implementation-level evidence only. It is not evidence of fun, fairness, balance, human comprehension, or rematch intent.
+
+**Decision remains inconclusive: no model advances.** The next gate is independent review of the v0.2.0 packets, then appropriately supervised, voluntary, privacy-minimizing human sessions.
+
