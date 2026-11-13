@@ -10,6 +10,8 @@ These packets operationalize three mechanically distinct ways to make the Long W
 2. [Route Control v0.1](ROUTE_CONTROL_RULES_V0_1.md) — persistent influence on graph edges; only routes connected to a player's start through controlled edges score.
 3. [Objective Access v0.1](OBJECTIVE_ACCESS_RULES_V0_1.md) — two mobile survey teams contest temporary access to three public objectives; there is no persistent node or edge ownership.
 
+The [deterministic engine](../../../src/stage1/README.md) executes these packets for reproducible dry-runs.
+
 See the [Stage 1 Packet Crosswalk](STAGE1_RULES_PACKET_CROSSWALK.md) for a side-by-side contract and the [paper-test program](../MAP_NATIVE_PAPER_TEST_PROGRAM.md) for matched evaluation.
 
 ## Shared experimental controls
