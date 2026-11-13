@@ -7,9 +7,11 @@ on:
       - "chore/**"
       - "feat/**"
       - "fix/**"
+      - "docs/**"
   pull_request:
     branches:
       - main
+      - "chore/**"
   workflow_dispatch:
 
 permissions:
@@ -32,5 +34,13 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Validate repository
         run: python scripts/validate_repo.py
+
+      - name: Run legacy prototype characterization tests
+        run: node scripts/verify_legacy_prototype.js
