@@ -4,6 +4,7 @@ import {
   applyStage1Action,
   createStage1Match,
   getStage1ActiveRouteNetwork,
+  getStage1LegalActions,
   getStage1RegionController,
 } from "./engine";
 import type { Stage1Action, Stage1Model, Stage1MatchState } from "./types";
@@ -88,16 +89,42 @@ describe("Stage 1 adversarial dry-run scenarios", () => {
     expect(objective.scores).toEqual({ west: 0, east: 0 });
   });
 
-  it("S4 route denial: a contested bridge disconnects downstream route claims", () => {
-    let state = createStage1Match("route");
-    state = play(state, { type: "place-route-influence", edgeId: "west-start-center" });
-    state = play(state, { type: "place-route-influence", edgeId: "east-center-start" });
-    state = play(state, { type: "place-route-influence", edgeId: "west-to-open-measure" });
-    state = play(state, { type: "place-route-influence", edgeId: "open-measure-to-east" });
-    state = play(state, { type: "place-route-influence", edgeId: "open-measure-south" });
-    state = play(state, { type: "place-route-influence", edgeId: "west-to-open-measure" });
-    expect(getStage1ActiveRouteNetwork(state, "west").nodes.has("open-measure")).toBe(false);
-    expect(getStage1ActiveRouteNetwork(state, "west").edges.has("open-measure-south")).toBe(false);
+  it("S4 route denial: only Route Control turns a contested bridge into a network cut", () => {
+    let route = createStage1Match("route");
+    route = play(route, { type: "place-route-influence", edgeId: "west-start-center" });
+    route = play(route, { type: "place-route-influence", edgeId: "east-center-start" });
+    route = play(route, { type: "place-route-influence", edgeId: "west-to-open-measure" });
+    route = play(route, { type: "place-route-influence", edgeId: "open-measure-to-east" });
+    route = play(route, { type: "place-route-influence", edgeId: "open-measure-south" });
+    route = play(route, { type: "place-route-influence", edgeId: "west-to-open-measure" });
+    expect(getStage1ActiveRouteNetwork(route, "west").nodes.has("open-measure")).toBe(false);
+    expect(getStage1ActiveRouteNetwork(route, "west").edges.has("open-measure-south")).toBe(false);
+
+    let region = createStage1Match("region");
+    region = play(region, { type: "place-region-influence", regionId: "west-center" });
+    region = play(region, { type: "place-region-influence", regionId: "east-center" });
+    region = play(region, { type: "place-region-influence", regionId: "open-measure" });
+    region = play(region, { type: "place-region-influence", regionId: "open-measure" });
+    const westFrontier = getStage1LegalActions(region)
+      .filter((action) => action.type === "place-region-influence")
+      .map((action) => action.type === "place-region-influence" ? action.regionId : "");
+    expect(westFrontier).toContain("west-north");
+    expect(westFrontier).toContain("west-south");
+
+    let objective = createStage1Match("objective");
+    objective = play(objective, {
+      type: "move-survey-team",
+      teamIndex: 0,
+      path: ["start-west", "west-center", "open-measure"],
+    });
+    objective = play(objective, {
+      type: "move-survey-team",
+      teamIndex: 0,
+      path: ["start-east", "east-center", "open-measure"],
+    });
+    expect(objective.teams.west[0]).toBe("open-measure");
+    expect(objective.teams.east[0]).toBe("open-measure");
+    expect(objective.scores).toEqual({ west: 0, east: 0 });
   });
 
   it("S5 late rotation: a player can move from the center toward the south approach", () => {
@@ -158,7 +185,37 @@ describe("Stage 1 adversarial dry-run scenarios", () => {
     expect(objectiveCounter.applied).toBe(true);
   });
 
-  it("S7 seat swap: both starts reach each public objective in two graph edges", () => {
+  it("S7 seat swap: mirrored legal frontiers and objective access are equivalent", () => {
+    const mirrorNode = (nodeId: string): string | null =>
+      LONG_WIND_V01.nodes.find((node) => node.id === nodeId)?.mirrorId ?? null;
+    const mirrorEdge = (edgeId: string): string | null => {
+      const edge = LONG_WIND_V01.edges.find((candidate) => candidate.id === edgeId);
+      if (!edge) return null;
+      const from = mirrorNode(edge.from);
+      const to = mirrorNode(edge.to);
+      if (!from || !to) return null;
+      return LONG_WIND_V01.edges.find((candidate) =>
+        (candidate.from === from && candidate.to === to) ||
+        (candidate.from === to && candidate.to === from),
+      )?.id ?? null;
+    };
+
+    const westRegion = getStage1LegalActions(createStage1Match("region", "west"))
+      .flatMap((action) => action.type === "place-region-influence" ? [action.regionId] : [])
+      .map(mirrorNode).sort();
+    const eastRegion = getStage1LegalActions(createStage1Match("region", "east"))
+      .flatMap((action) => action.type === "place-region-influence" ? [action.regionId] : [])
+      .sort();
+    expect(westRegion).toEqual(eastRegion);
+
+    const westRoutes = getStage1LegalActions(createStage1Match("route", "west"))
+      .flatMap((action) => action.type === "place-route-influence" ? [action.edgeId] : [])
+      .map(mirrorEdge).sort();
+    const eastRoutes = getStage1LegalActions(createStage1Match("route", "east"))
+      .flatMap((action) => action.type === "place-route-influence" ? [action.edgeId] : [])
+      .sort();
+    expect(westRoutes).toEqual(eastRoutes);
+
     const hopDistance = (start: string, target: string): number => {
       const adjacency = new Map<string, string[]>();
       for (const node of LONG_WIND_V01.nodes) adjacency.set(node.id, []);
@@ -181,38 +238,101 @@ describe("Stage 1 adversarial dry-run scenarios", () => {
       return Number.POSITIVE_INFINITY;
     };
 
-    for (const objectiveId of ["measure-north", "open-measure", "measure-south"]) {
+    const objectives = ["measure-north", "open-measure", "measure-south"];
+    for (const objectiveId of objectives) {
       expect(hopDistance("start-west", objectiveId)).toBe(2);
       expect(hopDistance("start-east", objectiveId)).toBe(2);
     }
-  });
-
-  it("S8 mirror response: equivalent opening claims produce equal mirrored control", () => {
-    let state = createStage1Match("region");
-    state = play(state, { type: "place-region-influence", regionId: "west-north" });
-    state = play(state, { type: "place-region-influence", regionId: "east-north" });
-    expect(getStage1RegionController(state, "west-north")).toBe("west");
-    expect(getStage1RegionController(state, "east-north")).toBe("east");
-  });
-
-  it("S9 stall attempt: hold actions still advance the fixed match clock", () => {
-    let state = createStage1Match("objective");
-    for (let round = 0; round < 12; round += 1) {
-      state = play(state, { type: "move-survey-team", teamIndex: 0, path: [state.teams.west[0]] });
-      state = play(state, { type: "move-survey-team", teamIndex: 0, path: [state.teams.east[0]] });
+    // This exposes a v0.2 design property: any objective can rotate to any other in one action.
+    for (const from of objectives) {
+      for (const to of objectives) {
+        expect(hopDistance(from, to)).toBeLessThanOrEqual(2);
+      }
     }
-    expect(state.finished).toBe(true);
-    expect(state.round).toBe(12);
   });
 
-  it("S10 rules prediction: the same public action sequence produces identical states", () => {
-    const sequence: Stage1Action[] = [
-      { type: "place-region-influence", regionId: "west-center" },
-      { type: "place-region-influence", regionId: "east-center" },
-      { type: "place-region-influence", regionId: "open-measure" },
-      { type: "place-region-influence", regionId: "open-measure" },
+  it("S8 mirror response: all three models resolve mirrored openings symmetrically", () => {
+    let region = createStage1Match("region");
+    region = play(region, { type: "place-region-influence", regionId: "west-north" });
+    region = play(region, { type: "place-region-influence", regionId: "east-north" });
+    expect(getStage1RegionController(region, "west-north")).toBe("west");
+    expect(getStage1RegionController(region, "east-north")).toBe("east");
+
+    let route = createStage1Match("route");
+    route = play(route, { type: "place-route-influence", edgeId: "west-start-north" });
+    route = play(route, { type: "place-route-influence", edgeId: "east-north-start" });
+    expect(getStage1ActiveRouteNetwork(route, "west").nodes.has("west-north")).toBe(true);
+    expect(getStage1ActiveRouteNetwork(route, "east").nodes.has("east-north")).toBe(true);
+    expect(route.scores).toEqual({ west: 2, east: 2 });
+
+    let objective = createStage1Match("objective");
+    objective = play(objective, {
+      type: "move-survey-team",
+      teamIndex: 0,
+      path: ["start-west", "west-north", "measure-north"],
+    });
+    objective = play(objective, {
+      type: "move-survey-team",
+      teamIndex: 0,
+      path: ["start-east", "east-north", "measure-north"],
+    });
+    expect(objective.teams.west[0]).toBe("measure-north");
+    expect(objective.teams.east[0]).toBe("measure-north");
+    expect(objective.scores).toEqual({ west: 0, east: 0 });
+  });
+
+  it("S9 stall attempt: repeated safe actions still advance the fixed match clock in every model", () => {
+    let region = createStage1Match("region");
+    let route = createStage1Match("route");
+    let objective = createStage1Match("objective");
+    for (let round = 0; round < 12; round += 1) {
+      region = play(region, { type: "place-region-influence", regionId: "west-center" });
+      region = play(region, { type: "place-region-influence", regionId: "east-center" });
+      route = play(route, { type: "place-route-influence", edgeId: "west-start-center" });
+      route = play(route, { type: "place-route-influence", edgeId: "east-center-start" });
+      objective = play(objective, { type: "move-survey-team", teamIndex: 0, path: [objective.teams.west[0]] });
+      objective = play(objective, { type: "move-survey-team", teamIndex: 0, path: [objective.teams.east[0]] });
+    }
+    for (const state of [region, route, objective]) {
+      expect(state.finished).toBe(true);
+      expect(state.round).toBe(12);
+    }
+  });
+
+  it("S10 deterministic replay: every model reproduces the same public sequence identically", () => {
+    const cases: { model: Stage1Model; actions: Stage1Action[] }[] = [
+      {
+        model: "region",
+        actions: [
+          { type: "place-region-influence", regionId: "west-center" },
+          { type: "place-region-influence", regionId: "east-center" },
+          { type: "place-region-influence", regionId: "open-measure" },
+          { type: "place-region-influence", regionId: "open-measure" },
+        ],
+      },
+      {
+        model: "route",
+        actions: [
+          { type: "place-route-influence", edgeId: "west-start-center" },
+          { type: "place-route-influence", edgeId: "east-center-start" },
+          { type: "place-route-influence", edgeId: "west-to-open-measure" },
+          { type: "place-route-influence", edgeId: "open-measure-to-east" },
+        ],
+      },
+      {
+        model: "objective",
+        actions: [
+          { type: "move-survey-team", teamIndex: 0, path: ["start-west", "west-center", "open-measure"] },
+          { type: "move-survey-team", teamIndex: 0, path: ["start-east", "east-center", "open-measure"] },
+        ],
+      },
     ];
-    const run = () => sequence.reduce((state, action) => play(state, action), createStage1Match("region"));
-    expect(run()).toEqual(run());
+    for (const testCase of cases) {
+      const run = () => testCase.actions.reduce(
+        (state, action) => play(state, action),
+        createStage1Match(testCase.model),
+      );
+      expect(run()).toEqual(run());
+    }
   });
 });
