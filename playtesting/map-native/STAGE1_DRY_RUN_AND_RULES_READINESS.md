@@ -30,7 +30,7 @@ The frozen v0.1 graph contains:
 - No terrain, elevation, visibility, weather, resource, or movement modifiers.
 - Abstract positive route weights only: Open Measure is 1.90 route units from either start; each flank candidate is 2.15 units away.
 
-The central route is therefore shorter by 0.25 abstract units in this candidate. That number is not seconds, a movement cost, a scoring bonus, or proof that the center is correctly valued. The map data, exact coordinates, edges, weights, and mirror relationships are stored in `src/map/long-wind.ts` and structurally tested by `src/map/metrics.test.ts`.
+The central route is therefore shorter by 0.25 abstract units in this candidate. That number is not seconds, a movement cost, a scoring bonus, or proof that the center is correctly valued. Stage 1 objective access does not use this weighted-distance difference: its team movement rule counts unweighted graph edges. The map data, exact coordinates, edges, weights, and mirror relationships are stored in `src/map/long-wind.ts` and structurally tested by `src/map/metrics.test.ts`.
 
 The topology must remain frozen during a matched Stage 1 comparison. If it changes, increment the map version and restart or explicitly stratify the affected sessions. The rules packet should identify this exact graph version so a facilitator does not invent a different board.
 
@@ -209,24 +209,20 @@ A small pilot is for discovering rule defects and decision patterns, not for cla
 
 ### Findings
 
-1. The Long Wind brief provides a useful three-approach spatial premise, but not a numbered, frozen graph.
-2. The three control-model descriptions are currently conceptual, not executable rules.
-3. The simplest shared-marker interpretation makes all three models mechanically identical.
-4. The objective-access model needs an explicit definition of access and scoring cadence to distinguish it from static region influence.
-5. Route control needs explicit connectivity, bypass, and lockout rules to distinguish it from merely renaming regions.
-6. Region control needs explicit boundaries and adjacency/recapture rules to avoid becoming a generic token-allocation exercise.
-7. No human playtest has been conducted in this dry-run. No participant preference, fun, fairness, win-rate, or rematch claim is made.
+1. The initial common-marker interpretation was structurally isomorphic: changing only the labels on three persistent markers did not create three distinct games.
+2. Three v0.1 packets now define different controlled state and action grammars: persistent node influence, persistent start-connected edge influence, and temporary mobile-team presence at public objectives.
+3. The Long Wind Greybox v0.1 supplies the frozen 11-node, 18-edge graph and mirrored starts used by all three packets.
+4. Objective access uses a maximum of two unweighted graph edges per team move. The map's abstract edge weights are not movement points and are not used by this packet.
+5. A deterministic Stage 1 engine and scripted S1–S10 scenario tests now execute the packet rules. These tests check consistency of selected states and counterplay examples; they do not prove that every adversarial strategy or edge case has been exhausted.
+6. No human playtest has been conducted. No participant preference, fun, fairness, win-rate, balance, or rematch claim is made.
 
 ### Decision
 
-**INCONCLUSIVE — rules not ready for matched human playtesting.**
-
-Do not select a winner and do not build a digital prototype from this audit. The next design task is to write three complete, mechanically distinct candidate packets and a frozen Long Wind graph overlay. Then run the S1–S10 adversarial suite as facilitator-led dry runs before recruiting human pairs.
+**INCONCLUSIVE — no candidate advances.** The three packets are ready for independent rules-completeness review, not yet approved for human comparison. Before recruiting participants, two independent reviewers must execute each packet and S1–S10 without inventing rules, identify any remaining ambiguity, and confirm that the same versioned map and test controls are used. Human sessions must remain voluntary, privacy-minimizing, and appropriately supervised.
 
 ### Evidence boundary
 
-This document is an analytical audit of the current written candidate definitions. It is not a bot simulation, a human experiment, or an empirical result. The prior TOLL and ROOST automated screens are separate historical studies and are not used as evidence for or against these three map-native candidates.
-
+The automated evidence consists of deterministic scripted tests against the Stage 1 engine. It is not an AI tournament, a human experiment, or a statistical balance study. Passing tests shows that the tested actions and state transitions execute consistently in the current engine. It does not establish strategic quality, player comprehension, or enjoyable competition.
 
 ## 11. Updated packet readiness status
 
