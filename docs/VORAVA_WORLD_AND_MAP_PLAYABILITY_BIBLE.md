@@ -1294,3 +1294,34 @@ The Fieldbook records the player's history without pretending that cosmetic unlo
 **Canonical map thesis:** VORAVA is a living planetary atlas. Every region has its own geography, memory, and reason to be contested. Players should recognize where they are, understand why the place matters, and learn a distinct strategic language from playing there.
 
 ---
+
+# 37. Six full competitive map design documents
+
+The first six maps have individual production briefs in the [VORAVA Six-Map Design Library](maps/README.md). Each document expands the short atlas entry into its own history, geographic construction, strategic identity, layout concept, landmarks, use cases, game-engine adaptation, visual/audio direction, fairness checks, playtest plan, success criteria, and redesign conditions.
+
+| Map | Full design document | Primary use |
+|---|---|---|
+| The Long Wind | [01 — The Long Wind](maps/01_THE_LONG_WIND.md) | Open-field benchmark and first competitive map |
+| The Threaded Isles | [02 — The Threaded Isles](maps/02_THE_THREADED_ISLES.md) | Multiple island crossings and route-network decisions |
+| The Divided Current | [03 — The Divided Current](maps/03_THE_DIVIDED_CURRENT.md) | Branching and rejoining river routes |
+| The Black Divide | [04 — The Black Divide](maps/04_THE_BLACK_DIVIDE.md) | Pass management, chokepoints and rotations |
+| The Still Mirror | [05 — The Still Mirror](maps/05_THE_STILL_MIRROR.md) | Local route choices in a patterned fen |
+| The Copper Steps | [06 — The Copper Steps](maps/06_THE_COPPER_STEPS.md) | Terrace access and vertical route decisions |
+
+## 37.1 Why the six are different
+
+These are not six background swaps:
+- The Long Wind tests opponent-reading on open ground.
+- The Threaded Isles tests crossing choice between discrete landmasses.
+- The Divided Current tests branching and route redundancy within a connected lowland.
+- The Black Divide tests chokepoint management and route switching across a ridge.
+- The Still Mirror tests local navigation among pools, hummocks, and patterned wetland ground.
+- The Copper Steps tests access between multiple terrace levels and lateral rotations.
+
+## 37.2 Research record
+
+The cross-map evidence and synthesis are recorded in [Map Design Research Foundations](maps/MAP_DESIGN_RESEARCH_FOUNDATIONS.md). The six map documents link relevant developer, academic, accessibility, and physical-geography sources individually.
+
+## 37.3 Status
+
+All six are **proposed design specifications**. They are not yet implemented, greyboxed, playtested, balance-approved, or ranked-ready. Their exact route dimensions and gameplay effects must be determined against the selected game engine. ROOST, TOLL, and Frontier Pact remain distinct prototypes and are not silently merged by this map library.
