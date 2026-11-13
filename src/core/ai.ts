@@ -90,7 +90,9 @@ export function takeLegacyAiTurn(state: MatchState, faction: AiFactionId): Legac
       to: destination.id,
       owner: faction,
       units: send,
-      eta: 2,
+      // AI orders are queued mid-step, before this step’s march resolver.
+      // The extra entry tick makes their travel time match player orders.
+      eta: 3,
     });
     events.push({
       type: "ai-march-launched",
