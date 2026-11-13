@@ -12,6 +12,15 @@ This folder is the canonical research archive for the VORAVA project. The reposi
 - [VORAVA Cosmetic System](../docs/VORAVA_COSMETIC_SYSTEM.md) — cosmetic categories, history-based collections, Fieldbook inventory, visual-parity requirements, accessibility controls, and transparent acquisition principles.
 - [VORAVA CSS tokens](../design/vorava-theme.css) — implementation tokens for brand surfaces, faction accents, tactical states, environmental art, themes, and reduced-effects settings.
 
+## Engineering research
+
+- [Engineering Research](ENGINEERING_RESEARCH.md) — deterministic simulation, automated testing, agents, balance experiments, browser rendering, networking, hosting, telemetry, and asset pipelines.
+
+## Game modes and thematic direction
+
+- [Game Modes and Theme Research](GAME_MODES_AND_THEME_RESEARCH.md) — strategy-game case studies, research on first-time reasoning and motivation, faction asymmetry, diplomacy, VORAVA world identity, and mode candidates.
+- [Mode Portfolio Candidates](../docs/MODE_PORTFOLIO_CANDIDATES.md) — practical candidate brief for ranked 1v1, private play, FFA, teams, co-op scenarios, and Siltturn challenges.
+
 ## Original research preserved separately
 
 - [Original Game Design Deep Research Report](ORIGINAL_GAME_DESIGN_DEEP_RESEARCH.md) — extracted full text of the November 12, 2026 research report on game motivation, flow, web strategy games, viral case studies, market context, engineering quality, and the original FRACTURE proposal.
