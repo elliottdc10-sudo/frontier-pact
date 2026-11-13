@@ -46,43 +46,114 @@ The archived [ROOST/TOLL Prioritized Playtest Plan](../../research/ROOST_TOLL_PL
 
 Do not quietly combine mechanics from different historical concepts. A hybrid is a new prototype and needs its own rules packet and tests.
 
-## 2. The two active prototype hypotheses
+## 2. Separate the contested object from the order-timing model
 
-### Prototype A — Route-Control Contest
+The first draft described “Route-Control Contest” and “Simultaneous Route Orders” as two prototype alternatives. That framing mixes two independent design questions:
 
-Players receive a limited set of positional commitments and choose where to establish, reinforce, contest, or redirect access among strategic regions and routes. The test should isolate whether map topology and a small number of decisions are enough to create meaningful strategy without an auction economy.
+- **Control model:** what is the player competing to control or influence?
+- **Order model:** when and how are player actions submitted and resolved?
 
-The rules packet must define:
-- what a commitment changes in the map state;
-- whether regions, edges, crossings, or objectives are the actual contest targets;
-- how many commitments are available and when they refresh;
-- any cost, opportunity cost, range, or eligibility rule;
-- what happens when both players target the same place;
-- what control grants and, just as importantly, what it does not grant;
-- how a player can answer a positional advantage;
-- how the match ends and how ties are handled.
+A route-control game can use sequential turns, simultaneous orders, or fixed planning windows. A region-control game can use those same timing models. Do not interpret the following as mutually exclusive complete game pitches.
 
-Do not assume ownership, influence, occupancy, armies, or resource production are required. They are unresolved choices.
+### 2.1 Axis A — what players contest
 
-### Prototype B — Simultaneous Route Orders
+Test three control models as separate alternatives. Keep the timing protocol constant during this comparison.
 
-Players submit a bounded set of hidden strategic orders over the same map, reveal them together, and resolve them through a declared deterministic order. The test asks whether prediction and commitment create more interesting route contests than Prototype A without reintroducing ROOST's flock physics or TOLL's all-pay economy.
+#### A1 — Region-control contest
 
-The rules packet must define:
-- which orders may be submitted and whether they can be revised before lock-in;
-- what each player can observe before committing;
-- the commitment deadline or phase boundary;
-- how orders reveal and resolve;
-- what happens when orders conflict, targets change, or routes become unavailable;
-- whether all orders resolve from a common snapshot or a declared subphase order;
-- how a player can counter-position on the next decision;
-- what happens on timeout, disconnect, draw, and terminal state.
+Players contest named places or regions. Routes define access and positioning but are not themselves the primary controlled objects.
 
-Simultaneous orders are only a hypothesis. A simpler sequential model may be clearer or fairer. The test should compare the timing model rather than presuppose its outcome.
+Questions:
+- Do regions have distinct strategic value because of their position, neighbors, and objective access?
+- Does the center dominate the flanks on The Long Wind?
+- Can a player concede one region and preserve useful options elsewhere?
+- Does regional control create an interesting contest without passive income or compounding power?
+
+Failure signal: players simply take the same highest-value region in every match, or the authored route topology barely changes their plans.
+
+#### A2 — Route-control contest
+
+Players contest connections: crossings, passes, corridors, ramps, or links between strategic regions. Regions remain anchors for objectives and orientation, but the network is the main strategic object.
+
+Questions:
+- Do players choose among routes with meaningful cost, exposure, timing, or access trade-offs?
+- Are alternate routes genuinely viable?
+- Can a player rotate after losing a crossing?
+- Does control of a route create options without permanently locking the opponent out?
+
+Failure signal: one bridge or pass becomes mandatory, players ignore alternatives, or losing one edge removes nearly every meaningful action.
+
+#### A3 — Objective-access contest
+
+Players contest public objectives, while regions and routes determine who can reach, contest, or maintain access to them. This can create strategic urgency without requiring permanent ownership of every place.
+
+Questions:
+- Does objective access make the map network matter?
+- Can a player switch pressure between objectives?
+- Does an objective become the only rational focus?
+- Can a player recover after losing the first contest?
+
+Failure signal: objectives become decorative score markers and players simply rotate among them without meaningful opponent-reading or route decisions.
+
+### 2.2 Axis B — when orders resolve
+
+Only after choosing one or two plausible control models should the order-timing alternatives be compared.
+
+#### B1 — Sequential initiative
+
+Players alternate actions or action batches. Counterplay is visible and immediate.
+
+Potential advantages: easier causal attribution, simpler validation, lower hidden-information burden.
+
+Risks: first-player advantage, excessive reaction chains, downtime, or initiative becoming the dominant resource.
+
+#### B2 — Simultaneous sealed orders
+
+Players submit bounded orders privately, then reveal and resolve them through explicit deterministic rules.
+
+Potential advantages: prediction, commitment, and simultaneous planning without a high-actions-per-minute race.
+
+Risks: ambiguous resolution, hidden-order overload, deadline/disconnect complexity, and results that feel arbitrary if the causal sequence is not clear.
+
+#### B3 — Fixed planning windows with low-frequency orders
+
+Players queue orders within a disclosed window. The server closes input, validates the orders, resolves a batch, and opens the next window.
+
+Potential advantages: deliberate pacing and urgency without continuous twitch input.
+
+Risks: the deadline may dominate strategy, browser tabs/devices may behave differently, and reconnect policy becomes part of competitive fairness.
+
+#### B4 — Continuous real-time orders
+
+Players issue commands while the authoritative simulation continues to advance.
+
+This is a later candidate only if human tests show that continuous timing materially improves the desired experience. It adds input-speed, network-latency, background-tab, reconnect, and server-tick requirements. Do not assume it is required because the legacy prototype called itself real-time.
+
+### 2.3 The experiment matrix
+
+| Contested object | Sequential initiative | Simultaneous sealed orders | Fixed planning windows |
+|---|---|---|---|
+| Region control | Candidate | Candidate | Candidate |
+| Route control | Candidate | Candidate | Candidate |
+| Objective-access contest | Candidate | Candidate | Candidate |
+
+The matrix describes possible combinations, not nine prototypes that all need to be built. Use a staged experiment to avoid changing multiple dimensions at once.
+
+### 2.4 Leading test intersection, not selected rules
+
+The current strongest *test candidate* is:
+
+**Route control × simultaneous bounded commitments.**
+
+It maps directly to the Threaded Isles, Divided Current, and Black Divide; it can also be stress-tested on the open Long Wind. It may express route planning, opponent prediction, limited strategic attention, and deterministic resolution.
+
+It is not approved. The strongest counterargument is that sequential initiative may create clearer action/reaction and better causal understanding. Fixed planning windows may provide the desired tension with less hidden-order complexity. The comparative test must be allowed to reject the leading candidate.
+
+A later objective-access test can determine whether public objectives create better competitive pressure than persistent route/region control. Hidden objective forecasts and fog-of-war systems are not needed for this first comparison.
 
 ## 3. Hold the experiment constant
 
-Use the same underlying map, objective locations, starting seats, strategic vocabulary, and approximate decision budget for A and B wherever possible. Do not use a prettier map or more polished interface for the favored prototype.
+Within each comparison, use the same underlying map, objective locations, starting seats, strategic vocabulary, and approximate decision budget wherever possible. During the control-model comparison, hold order timing constant. During the timing comparison, hold the selected control model constant. Do not give a favored candidate a prettier map or more polished interface.
 
 The first baseline should be **The Long Wind**, because its open-field structure is intended to provide a comparatively clean spatial baseline. After the baseline test, challenge the surviving structure on one materially different map such as **The Threaded Isles** or **The Black Divide**. A ruleset that only works on one map is not yet a coherent VORAVA core.
 
@@ -126,42 +197,59 @@ The comparison must answer these questions in order:
 
 A concept pitch is not evidence of a playable loop. A bot win rate is not evidence of human comprehension. A beautiful map is not evidence of strategic fairness.
 
-## 5. Stage A — rules and comprehension screening
+## 5. Stage A — control-model comprehension and paper comparison
 
-Before a playable comparison, write one equivalent concept packet for A and B. Each packet must contain:
+Before playable tests, write matched concept packets for the three contested-object models: region control, route control, and objective-access contest.
+
+Use The Long Wind as the initial baseline. Keep the order protocol identical across the three packets. An alternating sequential protocol is a practical first control because it makes the action sequence easy to inspect; it is a test control, not an endorsement of sequential play. Counterbalance starting seats and record any first-action effects.
+
+Each packet must contain:
 - one-sentence premise and objective;
 - initial map and what each player knows;
 - the repeated decision cycle;
+- the exact object being contested;
 - the complete legal action/commitment list;
-- costs, limits, and timing;
+- costs, limits, eligibility, and what control grants;
+- the common order protocol used in this stage;
 - conflict and tie resolution;
-- scoring, victory, draw, and time limit;
-- two worked examples, including one contested route;
+- scoring, victory, draw, and test time limit;
+- two worked examples, including one contested route/objective;
 - one plausible opponent response;
 - one known exploit or unresolved risk;
 - a clear list of remaining unknowns.
 
-Assign test order randomly or with a counterbalanced schedule. Give the same reading and explanation time to each packet. Then ask participants to explain the objective, identify legal actions, and predict the outcome of a prewritten simple state. Record misunderstandings before correcting them.
+Ask participants to explain what they are competing to control, identify legal actions, and predict the outcome of a prewritten state. Record misunderstandings before correcting them.
 
-This stage evaluates comprehension of the packet. It does not establish that the game is fun, balanced, or replayable.
+The first pilot is for ambiguity and obvious failure detection. It is not a final winner-selection exercise and should not be used to claim statistical significance from a small sample.
 
-## 6. Stage B — paper/greybox decision tests
+## 6. Stage B — compare order timing with the control model held constant
 
-Paper prototypes are acceptable and often preferable. The purpose is to test the decision structure, not visual polish.
+After Stage A, choose one or at most two control models that pass the initial comprehension and counterplay gates. Do not choose solely from preference or a small pilot score.
 
-A candidate is not ready for this stage until:
-- a third party can complete a match without inventing rules;
-- actions, costs, timing, and targets are defined;
-- conflict and tie resolution are explicit;
-- victory, draw, timeout, and disconnect behavior are defined for the test format;
-- every high-impact action has at least one plausible counterplay path;
-- the map graph and start positions are fixed and versioned;
-- a facilitator can explain every state change from a written rule;
-- there is a reproducible way to record decisions and outcomes.
+Using the same map, objectives, action vocabulary, and scoring assumptions, compare:
 
-Run independent sessions, rotate starting positions, and record the exact rules/map version. A small pilot is for detecting ambiguity and obvious failure, not for making population-wide claims. Expand testing when results conflict or a candidate is close to a decision boundary.
+1. **Sequential initiative:** alternating actions or batches.
+2. **Simultaneous sealed orders:** bounded orders lock, reveal, then resolve under explicit rules.
+3. **Fixed planning windows:** bounded low-frequency orders are submitted in a window and resolved together.
 
-Separate bot simulation from human playtests. Use bots to search state space, detect repeated openings, expose disconnected positions, test deterministic resolution, and find exploit loops. Use human sessions to evaluate comprehension, perceived fairness, agency, strategic adaptation, and rematch choice.
+Keep the control object constant. If route control is carried forward, do not also change the action list, terrain system, economy, and victory condition while comparing timing.
+
+Each timing packet must define:
+- when an order may be submitted and revised;
+- whether an order is public, private, or telegraphed before resolution;
+- who can respond and when;
+- how deadlines and late submissions work;
+- the canonical state snapshot used for simultaneous resolution, if applicable;
+- deterministic conflict and tie handling;
+- what happens when a target changes or a route becomes unavailable;
+- timeout, disconnect, surrender, draw, and terminal-state handling;
+- what event history is shown to players and observers.
+
+**Continuous real-time submission is deferred.** Test it only if the first three models fail to express the desired play or if human tests specifically identify a benefit that cannot be achieved with fixed windows. If tested, the authoritative server clock, input-latency fairness, background-tab behavior, reconnect, pause policy, and tick model become required experiment variables.
+
+Compare comprehension, ability to anticipate an outcome, counterplay, decision burden, time pressure, invalid/late orders, action attribution, reconnect tolerance, and voluntary rematch. Do not treat the fastest model as the best model.
+
+After choosing a provisional timing structure, test it on a second map with materially different topology: The Threaded Isles for crossing networks or The Black Divide for separated passes.
 
 ## 7. Evaluation rubric and confidence
 
@@ -284,21 +372,22 @@ Any future revival of one of these concepts is a new, versioned hypothesis. It m
 
 ## 13. Immediate execution plan
 
-1. Freeze the strategic graph and baseline start slots for The Long Wind.
-2. Write complete matched rules packets for Prototype A and Prototype B without inventing mechanics merely to fill the document.
-3. Build a tiny paper/greybox scenario where both prototypes contest the same region, route, and objective.
-4. Review conflict, tie, timeout, and counterplay rules before inviting participants.
-5. Pilot both prototypes to identify ambiguity and missing rules; do not declare a winner from the pilot.
-6. Run repeated 1v1 human sessions with counterbalanced order and rotated starts.
-7. Use bot simulations for graph reachability, invariant checks, deterministic replay, and obvious exploit search.
-8. Test the stronger structure on Threaded Isles or Black Divide.
-9. Record a formal decision with supporting evidence, contradictory observations, strongest counterargument, and next falsification test.
+1. Freeze the strategic graph, objective candidates, and baseline start slots for The Long Wind.
+2. Write three matched control-model packets: region control, route control, and objective-access contest. Keep order timing identical and simple for this first comparison.
+3. Pilot comprehension and paper execution; revise ambiguous or incomplete rules before comparing strategic quality.
+4. Compare the control models using counterbalanced start seats and the same map, objectives, explanation, materials, and session protocol.
+5. Carry forward one or at most two control models that pass the comprehension, counterplay, and agency gates.
+6. With the control model held constant, compare sequential initiative, simultaneous sealed orders, and fixed planning windows. Treat continuous real-time as a later, separately justified experiment.
+7. Test the provisional intersection on The Threaded Isles or The Black Divide, then record the evidence, contradictions, strongest counterargument, and next falsification test.
+
+Do not collapse the two dimensions into a single A-versus-B score. A route-control result says what players should contest; a timing result says how they should submit and resolve orders. The final core is an intersection that must pass both sets of tests.
 
 ## 14. Decision record template
 
 ### Map-native rules decision — [date and version]
 
-- **Decision:** Advance A / Advance B / Iterate / Defer / Reject both / Inconclusive / New hypothesis
+- **Control-model decision:** Region control / Route control / Objective-access contest / Iterate / Defer / Reject all / Inconclusive / New hypothesis
+- **Order-timing decision:** Sequential / Simultaneous sealed orders / Fixed planning windows / Later real-time test / Iterate / Defer / Inconclusive
 - **Rules versions compared:**
 - **Map versions and start slots:**
 - **Sessions and anonymized participant codes:**
@@ -311,4 +400,4 @@ Any future revival of one of these concepts is a new, versioned hypothesis. It m
 - **Next falsification test:**
 - **Approval owner and date:**
 
-**Current project decision:** the map-native direction is provisional, Prototype A and Prototype B remain unselected test structures, and the final ruleset remains open.
+**Current project decision:** the map-native direction is provisional. The contested-object model and order-timing model are separate unresolved dimensions. Route control × simultaneous bounded commitments is the leading test intersection, not a selected ruleset. The final rules remain open.
