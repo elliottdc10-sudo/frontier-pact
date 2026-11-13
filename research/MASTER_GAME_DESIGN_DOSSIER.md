@@ -1012,6 +1012,41 @@ However, a real screenshot-based browser visual inspection was not completed. A 
 
 It needs a second design layer: resource distribution, chokepoints, spawn balance, travel distances, line-of-sight, objective placement, navigable rivers, passable mountain passes, terrain modifiers, and a fairness evaluation. Artistic complexity alone does not produce competitive fairness. The generator should output both a visual raster and a structured geography/terrain mask with named gameplay features.
 
+
+## 15.6 VORAVA world and map playability bible
+
+The new [VORAVA World, Atlas, and Map Playability Bible](../docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) formalizes the planet's geography, the four historical eras, and the reason each region merits a distinct atlas identity. It builds on the NYX-04 art study without implying that the art study is a playable ruleset.
+
+It preserves the two existing NYX-04 macro-region studies:
+
+- **The Shattered Crown:** the fractured volcanic archipelago, with satellite islands, lagoons, reefs, shelves, volcanic ridges, and the surrounding deep-ocean basin.
+- **The Vesper Continent:** the large continental landmass, with gulfs, inland waters, mountain systems, branching watersheds, forests, plains, basins, canyons, marsh fringes, and mineral uplands.
+
+It elevates the fourteen current biome concepts into individually named proposed map identities:
+
+| Biome region | Proposed map identity | Distinct strategic question |
+|---|---|---|
+| Glasswater Shelf | The Pale Census | How should players compare shallow-water routes and crossings? |
+| Vesper Shoals | The Threaded Isles | Which island chain and crossing should be prioritized? |
+| Siltwake Delta | The Divided Current | Which distributary or firm-ground approach offers the strongest route? |
+| Deepwater Rift | The Blue Cut | How can a natural map edge create pressure without producing a single lane? |
+| Mosswake Canopy | The Green Vault | How should players navigate forest corridors and stable landmarks? |
+| Mirrorfen | The Still Mirror | How should players value isolated firm ground among pools and channels? |
+| Reedglass Marsh | The Reedglass Reach | How can open wetlands remain navigable through vertical landmarks? |
+| Windcut Steppe | The Long Wind | What does a clean open map reveal about the core game's balance? |
+| Saltwind Basin | The Whitepan | How should players prioritize separated points of interest? |
+| Redglass Barrens | The Rusted Index | How can resource and landmark decisions be separated from visual spectacle? |
+| Emberfold Escarpment | The Copper Steps | How can terraces and corridors create choices without unclear height rules? |
+| Basalt Spine | The Black Divide | How many passes are needed for a fair chokepoint map? |
+| Bluefall Highlands | The Headwater Crown | How do highland basins and converging valleys shape routes? |
+| Shardstone Uplands | The Broken Table | How can exposed plateaus and distinctive landmarks create a readable contest? |
+
+The bible defines each map's story, reason for recognition, geographic composition, signature landmarks, proposed strategic role, art/audio language, playability risks, and competitive safeguards. It also separates macro-map identity from regional competitive-map scale; establishes fixed, documented Siltturn variants rather than hidden ranked randomness; and requires structured map data, mirrored/side-swapped fairness tests, route-diversity checks, zoom-scale reviews, grayscale/color-vision checks, and a design packet for every playable map.
+
+**Important status distinction:** only The Shattered Crown and The Vesper Continent are existing NYX-04 visual/geography studies. The fourteen regional identities are proposals, not fourteen verified playable maps. Their movement, passability, height, visibility, resource, and route effects must be specified and tested against whichever core game engine is selected. ROOST, TOLL, and Frontier Pact remain separate concepts unless a deliberate later decision unifies them.
+
+The companion references are now indexed in the repository's [research archive](README.md), alongside the [Theme Bible](../docs/VORAVA_THEME_BIBLE.md), [Cosmetic System](../docs/VORAVA_COSMETIC_SYSTEM.md), and [CSS tokens](../design/vorava-theme.css).
+
 ---
 
 # 16. Vercel deployment and implementation ledger
