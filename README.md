@@ -1,0 +1,45 @@
+# VORAVA
+
+**Working identity for an original browser-based competitive real-time strategy game.**
+
+> A world worth discovering. A world worth controlling. A world nobody can completely own.
+
+## Current project direction
+
+The project is a **competitive, browser-based real-time strategy game**. It is not an action arena. Its strategic design space includes territorial control, route and supply networks, contested objectives, resource decisions, player-versus-player rivalry, and potentially temporary alliances. The final mechanic mix remains subject to prototype testing.
+
+The current preferred creative identity is **VORAVA**:
+
+- **VORAVA is the game title.**
+- **Vorava is also the name of the planet where the original game takes place.**
+- Suggested pronunciation: **vor-AH-vuh**. Treat this as a working pronunciation until formally settled.
+- The world is presented through a vivid, richly detailed alien planetary-atlas aesthetic.
+
+VORAVA is a preferred working candidate, not a legally cleared public brand. Complete trademark, domain, store-name, and platform-name screening before public launch.
+
+## Start here
+
+- [VORAVA World Identity & Naming Architecture](docs/VORAVA_WORLD_IDENTITY.md) — naming decision, planetary premise, naming architecture, sample geography, terminology, visual identity, continuity rules, and collision-screening notes.
+
+## Design principles
+
+1. **Strategy first.** The game must reward planning, adaptation, territorial choices, economic decisions, and reading opponents.
+2. **A world with geography.** Maps should feel like specific places with watersheds, coastlines, ridges, basins, passages, and distinct ecosystems.
+3. **Competitive clarity.** Players must understand ownership, routes, objectives, resources, and threats at a glance.
+4. **Expandable identity.** Factions, maps, modes, resources, technologies, seasons, and future worlds must fit the same universe without depending on one prototype mechanic.
+5. **Names that work aloud.** Core names should be memorable, pronounceable, searchable, and easy to type.
+
+## Prototype status
+
+ROOST-style mobile-agent control and TOLL-style contested-network control are separate prototype concepts. Neither is assumed to be final or merged into a single ruleset. Naming should remain flexible until playtesting identifies the strongest mechanics.
+
+## Historical naming
+
+**Frontier Pact**, **LINEWARD**, and **GRADIAL** are earlier working directions, not the current preferred public identity. The repository slug **frontier-pact** is retained for continuity and does not override the VORAVA direction.
+
+## Research
+
+The earlier naming-system research report is available at:
+https://agent.tinyfish.ai/research/01a1d302-0301-7d75-8d22-bbeba4f0df57
+
+The report's recommendations are design research, not legal advice or trademark clearance.
