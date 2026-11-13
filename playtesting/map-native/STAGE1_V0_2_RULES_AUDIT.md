@@ -61,7 +61,7 @@ The engine validates path starts, node existence, edge adjacency, repeated nodes
 
 ### F-01 — Objective Access v0.2 largely removes route-access friction
 
-<badge>Design risk</badge>
+**Design risk**
 
 In The Long Wind v0.1, all three public objectives are exactly two graph edges from either start. In addition, every objective is at most two graph edges from every other objective:
 
@@ -77,7 +77,7 @@ This is consistent with v0.2's choice to equalize initial objective access, but 
 
 ### F-02 — Scripted counterplay is not proof of a comeback
 
-<badge>Evidence limit</badge>
+**Evidence limit**
 
 S6 verifies that a player who is behind has at least one legal response in the constructed state. It does not show that the response is strategically meaningful, changes the score trajectory, or creates a credible comeback.
 
@@ -85,7 +85,7 @@ S6 verifies that a player who is behind has at least one legal response in the c
 
 ### F-03 — Deterministic replay is not player prediction
 
-<badge>Evidence limit</badge>
+**Evidence limit**
 
 S10 compares repeated executions of the same public action sequence. It establishes deterministic replay, not whether two human players can independently predict the same contested outcome.
 
