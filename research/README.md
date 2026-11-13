@@ -11,6 +11,13 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 - [Master Game Design Dossier](MASTER_GAME_DESIGN_DOSSIER.md) — consolidated project history, evidence synthesis, concept evolution, prototype audit, ROOST and TOLL proposals, council synthesis, formal rules audit, technical architecture, competitive fairness, retention, map atlas, implementation ledger, claims ledger, test plans, bibliography, and source crosswalk.
 
+## Pre-build research and prototype decision framework
+
+- [VORAVA Pre-Build Handbook](../docs/prebuild/README.md) — 24 planning chapters covering product, rules readiness, map-native strategy, simulation, multiplayer, accessibility, engineering, operations, and launch gates.
+- [Pre-Build Readiness Checklist](../docs/PREBUILD_READINESS_CHECKLIST.md) — evidence gates from product clarity through public launch.
+- [Map-Native Core-Rules Comparison Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) — matched test protocol for route-control versus simultaneous route orders across structurally different maps.
+- [Pre-Build Research Evidence Register](PREBUILD_RESEARCH_EVIDENCE.md) — peer-reviewed studies, technical references, standards, regulator guidance, and explicit research gaps.
+
 ## Engineering and game-design research
 
 - [Engineering Research](ENGINEERING_RESEARCH.md) — deterministic simulation, automated testing, agents, balance experiments, browser rendering, networking, hosting, telemetry, and asset pipelines.
