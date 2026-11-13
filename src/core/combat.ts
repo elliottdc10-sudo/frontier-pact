@@ -40,16 +40,15 @@ function resolveArrival(state: MatchState, march: PendingMarch): LegacyCombatEve
     };
   }
 
-  const defense =
-    destination.units +
-    destination.fort * 9 +
-    (destination.capital ? 24 : 0);
+  const defenderUnits = destination.units;
+  const defense = calculateLegacyDefense(destination);
 
   if (march.units > defense) {
+    // Only the force left after overcoming all defense strength survives.
     const remaining = march.units - defense;
     const previousOwner = destination.owner;
     destination.owner = march.owner;
-    destination.units = Math.max(2, Math.floor(remaining * 0.72));
+    destination.units = remaining;
     destination.fort = Math.max(0, destination.fort - 1);
     destination.depot = false;
 
@@ -62,7 +61,9 @@ function resolveArrival(state: MatchState, march: PendingMarch): LegacyCombatEve
     };
   }
 
-  destination.units = Math.max(1, Math.floor(defense - march.units * 0.65));
+  // Fort and capital bonuses contribute defense strength, never garrison units.
+  // The remaining share of the original garrison is the only surviving troop count.
+  destination.units = Math.floor(defenderUnits * (defense - march.units) / defense);
   return {
     type: "attack-repelled",
     faction: march.owner,
