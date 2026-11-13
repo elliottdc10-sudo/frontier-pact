@@ -9,10 +9,9 @@ These instructions apply to every coding assistant and contributor working in th
 - **Current implementation:** `index.html` is a compact, self-contained prototype. Inspect it before proposing a framework migration or broad refactor.
 - **Visual source of truth:** [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) and [CSS tokens](design/vorava-theme.css).
 - **World and naming source of truth:** [VORAVA World Identity](docs/VORAVA_WORLD_IDENTITY.md).
-- **Research source of truth:** [Research Archive](research/README.md), [Master Game Design Dossier](research/MASTER_GAME_DESIGN_DOSSIER.md), and [Engineering Research](research/ENGINEERING_RESEARCH.md).
-- **Engineering sequence:** [Build Roadmap](docs/BUILD_ROADMAP.md). Follow its phase gates; do not jump straight to reinforcement learning, a production multiplayer stack, or a new rendering engine.
-- **Mode and theme candidates:** [Game Modes and Theme Research](research/GAME_MODES_AND_THEME_RESEARCH.md) and [Mode Portfolio Candidates](docs/MODE_PORTFOLIO_CANDIDATES.md). Treat these as research, not approved rules. Keep ROOST, TOLL, Frontier Pact, and FRACTURE as separate core-loop experiments until a design decision explicitly selects one.
-- **Decision status:** see [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md). Exact core gameplay is not locked.
+- **Research starting points:** [Research Archive](research/README.md), [Master Game Design Dossier](research/MASTER_GAME_DESIGN_DOSSIER.md), [Core Gameplay Research](research/CORE_GAMEPLAY_RESEARCH.md), and [ROOST/TOLL Playtest Plan](research/ROOST_TOLL_PLAYTEST_PLAN.md).
+- **Map design references:** [World & Map Playability Bible](docs/VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) and [Six-Map Design Library](docs/maps/README.md).
+- **Decision status:** the exact core gameplay is not locked. The repository currently does not contain a formal build roadmap, gameplay decision log, or single canonical gameplay specification. Do not invent or link to one.
 
 ## Non-negotiable design discipline
 
@@ -26,7 +25,7 @@ These instructions apply to every coding assistant and contributor working in th
 ## How to work
 
 Before changing code:
-- Read this file and the relevant README, design, research, and gameplay documents.
+- Read this file and the relevant README, design, research, and gameplay documents that actually exist in the repository.
 - Inspect the current implementation; do not assume that a written proposal is already implemented.
 - State the goal, relevant files, likely risks, and verification steps.
 - Prefer a narrow, reversible change over an unrequested rewrite.
@@ -40,12 +39,11 @@ While changing code:
 - Do not use production deployments as a substitute for local or preview verification.
 
 Before declaring work complete:
-- Run `python scripts/validate_repo.py` when available.
-- Run `node scripts/verify_legacy_prototype.js` when present; run `node scripts/verify_legacy_browser.js` when a Chrome/Chromium binary is available.
-- Run relevant tests and report exactly which checks passed or were not run.
-- Manually verify the changed interaction in the target viewport(s) when UI behavior changes.
+- Run the checks and tests that are actually present in the repository. At present, no package manifest, automated test scripts, or GitHub Actions workflow is checked in.
+- Report exactly which checks passed and which could not be run.
+- Manually verify changed interactions in target viewport(s) when UI behavior changes.
 - Check loading, empty, error, disabled, and edge states where applicable.
-- Update the relevant documentation and decision record when behavior, architecture, or a design commitment changes.
+- Update relevant existing documentation when behavior, architecture, or a design commitment changes.
 - Summarize changed files, evidence, risks, and remaining work.
 
 ## Gameplay specification standard
@@ -60,7 +58,7 @@ A gameplay rule is not implementation-ready until its specification defines:
 - visibility and information available to each player;
 - fairness implications and testable acceptance criteria.
 
-Use [Gameplay Specification](docs/GAMEPLAY_SPEC.md). Unresolved rules remain `TBD`; do not fill gaps with assumptions.
+Unresolved rules remain `TBD`; do not fill gaps with assumptions. Create or update a canonical gameplay specification only when the design has enough approved decisions to support one.
 
 ## Research standard
 
@@ -72,7 +70,7 @@ For each important research-backed design claim, record:
 - what the source does **not** establish;
 - the playtest or analysis needed to validate the translation.
 
-Use [Evidence Ledger](research/EVIDENCE_LEDGER.md). Project evidence labels are internal bookkeeping, not a substitute for expert review or formal scientific appraisal.
+Project evidence labels are internal bookkeeping, not a substitute for expert review or formal scientific appraisal.
 
 ## Repository workflow
 
@@ -88,3 +86,4 @@ Use [Evidence Ledger](research/EVIDENCE_LEDGER.md). Project evidence labels are 
 - A successful static deployment does not prove that multiplayer, matchmaking, persistence, or server-authoritative competition exists.
 - Brand identity is a working creative direction, not trademark or domain clearance.
 - Research and prototype ideas require current verification and player testing before product decisions.
+- The current repository is a static prototype/documentation archive. It has no checked-in application package manifest, build pipeline, test harness, or GitHub Actions workflow.
