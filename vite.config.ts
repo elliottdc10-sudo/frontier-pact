@@ -1,6 +1,15 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        legacy: resolve(process.cwd(), "index.html"),
+        corePreview: resolve(process.cwd(), "core-preview.html"),
+      },
+    },
+  },
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
