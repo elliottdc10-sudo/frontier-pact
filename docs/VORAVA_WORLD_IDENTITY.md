@@ -8,6 +8,10 @@
 
 > **Theme implementation reference:** See [VORAVA Theme Bible](VORAVA_THEME_BIBLE.md) for the complete color, typography, biome, visual, audio, and story system, and [CSS tokens](../design/vorava-theme.css) for implementation-ready variables.
 
+## Design-system decision
+
+The approved palette, faction color policy and cosmetic rules are maintained in the [VORAVA Theme Bible](VORAVA_THEME_BIBLE.md) and [VORAVA Cosmetic System](VORAVA_COSMETIC_SYSTEM.md). The CSS implementation tokens are in [vorava-theme.css](../design/vorava-theme.css). The approved system keeps Abyss Ink and Survey Paper as foundations, gives Tideglass/Cinder Coral/Lichen Gold narrow roles, reserves Moss primarily for environmental art, and separates faction identity from tactical state.
+
 ## 1. Naming decision
 
 The current preferred name for the game and its central planet is **VORAVA**.
