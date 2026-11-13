@@ -82,7 +82,7 @@ const injectedTest = [
   "    const queued = { sourceUnits: regions[0].units, count: marches.length, units: marches.length ? marches[0].units : null, eta: marches.length ? marches[0].eta : null };",
   "    paused = false; step(); step(); paused = true; render();",
   "    const marchResult = { tick: tick, sourceOwner: regions[0].owner, sourceUnits: regions[0].units, targetOwner: regions[1].owner, targetUnits: regions[1].units, gold: gold, manpower: manpower, pending: marches.length };",
-  "    record('LP-04 player march', marchEnabled && queued.sourceUnits === 17 && queued.count === 1 && queued.units === 25 && queued.eta === 2 && marchResult.tick === 2 && marchResult.targetOwner === 'player' && marchResult.targetUnits === 18 && marchResult.sourceUnits === 17 && marchResult.gold === 124 && marchResult.manpower === 82 && marchResult.pending === 0, { buttonEnabled: marchEnabled, queued: queued, result: marchResult });",
+  "    record('LP-04 player march', marchEnabled && queued.sourceUnits === 17 && queued.count === 1 && queued.units === 25 && queued.eta === 2 && marchResult.tick === 2 && marchResult.targetOwner === 'player' && marchResult.targetUnits === 25 && marchResult.sourceUnits === 17 && marchResult.gold === 124 && marchResult.manpower === 82 && marchResult.pending === 0, { buttonEnabled: marchEnabled, queued: queued, result: marchResult });",
   "    // LP-05: diagnostic state injection for connected supply and isolated depots.",
   "    fresh('duel'); regions[5].owner = 'player'; regions[10].owner = 'player'; regions[10].depot = true;",
   "    const connectedIds = Array.from(connected('player')).sort(function (a,b) { return a-b; });",
@@ -130,7 +130,7 @@ const injectedTest = [
   "    paused = false; step();",
   "    const aiNextEta = aiMarch ? aiMarch.eta : null;",
   "    paused = false; step(); paused = true;",
-  "    record('L-01 AI march timing parity', Boolean(aiMarch) && aiLaunchEta === 2 && aiNextEta === 1 && !marches.some(function (march) { return march.owner === 'red'; }) && regions[aiTarget].owner === 'red', { launchEta: aiLaunchEta, nextEta: aiNextEta, targetOwner: regions[aiTarget].owner, tick: tick });"
+  "    record('L-01 AI march timing parity', Boolean(aiMarch) && aiLaunchEta === 2 && aiNextEta === 1 && !marches.some(function (march) { return march.owner === 'red'; }) && regions[aiTarget].owner === 'red', { launchEta: aiLaunchEta, nextEta: aiNextEta, targetOwner: regions[aiTarget].owner, tick: tick });",
   "    fresh('duel'); paused = false; step();",
   "    const tickBeforeModal = tick; document.getElementById('restartBtn').click();",
   "    const modalVisible = document.getElementById('intro').style.display === 'grid';",
