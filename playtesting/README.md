@@ -4,11 +4,12 @@ This folder turns design hypotheses into repeatable tests. A playtest is evidenc
 
 ## Current map-native research program
 
-- [Map-Native Paper Prototype Test Program](map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) defines the current controlled study.
+- [Map-Native Paper Prototype Test Program](map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) defines the proposed controlled study.
+- [Stage 1 Rules Readiness and Structural Dry-Run](map-native/STAGE1_DRY_RUN_AND_RULES_READINESS.md) records the first rules-completeness audit and explains why the three candidate descriptions are not yet executable.
 - [Strategic Control Models and Core-Loop Alternatives](../research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) compares region control, route control, and objective-access contest.
 - [Map-Native Core-Rules Comparative Research Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) defines the staged decision gates.
 
-Keep two questions separate: **what** players contest (regions, routes, or objective access) and **when/how** they submit actions (sequential, simultaneous, or possibly real-time). Compare all three control models on the same Long Wind baseline before changing order timing. Do not confound map, control model, and timing in the same comparison.
+Keep two questions separate: **what** players contest (regions, routes, or objective access) and **when/how** they submit actions (sequential, simultaneous, or possibly real-time). Compare all three control models on the same Long Wind baseline before changing order timing. Do not confound map, control model, and timing in the same comparison. The first structural dry-run found that a naive shared-marker interpretation makes all three control candidates mechanically identical; complete candidate rules are required before human comparison.
 
 ## Before a session
 

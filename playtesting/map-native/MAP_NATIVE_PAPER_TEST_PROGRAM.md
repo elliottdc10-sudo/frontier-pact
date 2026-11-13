@@ -58,7 +58,11 @@ There are two independent research dimensions.
 
 Do not test all combinations at once. First compare all three control models on the same Long Wind baseline using alternating sequential turns with one control commitment per player turn. Rotate the first player across matched sessions. Then keep the strongest provisional control model and compare order timing. This sequential baseline is an experimental control, not an approved final timing model. Stage 2 and later map tests assess portability; they must not be confused with the initial control-model comparison.
 
-## 4. The three paper prototypes
+## 4. Rules-readiness prerequisite
+
+The first structural dry-run is recorded in [Stage 1 Rules Readiness and Structural Dry-Run](STAGE1_DRY_RUN_AND_RULES_READINESS.md). It found that the current candidate descriptions are conceptual rather than executable. A naive shared-marker implementation makes region, route, and objective labels mechanically isomorphic. Do not recruit participants or claim a matched comparison until each candidate has complete legal actions, state transitions, control and tie rules, scoring, terminal conditions, and adversarial scenario coverage.
+
+## 5. The three paper prototypes
 
 These are deliberately narrow research prototypes, not three final game pitches.
 
@@ -114,7 +118,7 @@ Record:
 
 Do not begin with hidden objectives. All test objectives should be public so that the experiment isolates map access and contest mechanics.
 
-## 5. Map order
+## 6. Map order
 
 The first control-model comparison must use the **same frozen version of The Long Wind for all three models**. Do not assign each control model a different first map: doing so would confound the control object with map topology.
 
@@ -197,7 +201,7 @@ Primary questions:
 
 Do not give high ground an automatic combat bonus. Test elevation as visible geography first. Add functional height only as a separate experiment with an explicit, symmetric rule.
 
-## 6. Minimal paper materials
+## 7. Minimal paper materials
 
 Prepare:
 - one printed map and a digital copy;
@@ -212,7 +216,7 @@ Prepare:
 
 The map and route overlay must use the same IDs. Never let the test facilitator rely on a private rule that the player cannot see or infer.
 
-## 7. Rules to keep identical across early comparisons
+## 8. Rules to keep identical across early comparisons
 
 To make a fair comparison:
 - use two players;
@@ -226,7 +230,7 @@ To make a fair comparison:
 
 The exact number of commitments, scoring values, and match rounds should be set in the prototype sheet before the session. They are adjustable test parameters, not final game balance values. Do not quietly change them between players.
 
-## 8. Session structure
+## 9. Session structure
 
 ### Before the match
 - Explain the goal and controls.
@@ -260,7 +264,7 @@ Ask:
 
 Ask the loser and winner separately where possible. A polite claim that the game was fun is weaker evidence than a player being able to name a new strategy they want to test.
 
-## 9. Metrics and definitions
+## 10. Metrics and definitions
 
 | Metric | How to record it | What it helps diagnose |
 |---|---|---|
@@ -277,7 +281,7 @@ Ask the loser and winner separately where possible. A polite claim that the game
 
 Do not collapse these into one score during early testing. A game can have high action diversity but poor clarity, or high win balance but weak rematch interest.
 
-## 10. Analysis method
+## 11. Analysis method
 
 ### 10.1 Qualitative coding
 
@@ -312,7 +316,7 @@ Use multiple starting-seat and map orientations. Separate first-time player beha
 
 Do not claim statistical significance from a tiny pilot. Use the paper phase to discover rule problems, improve the test, and decide which candidate deserves a larger controlled study.
 
-## 11. Kill or redesign criteria
+## 12. Kill or redesign criteria
 
 Stop or redesign a candidate when:
 - one opening action or route consistently dominates all reasonable responses;
@@ -336,7 +340,7 @@ A candidate can continue when:
 
 These are qualitative gates. Numeric thresholds should be pre-registered only after pilot data establishes a baseline and the team knows which measures are stable enough to compare.
 
-## 12. Adversarial test scripts
+## 13. Adversarial test scripts
 
 Run explicit scenarios with players or facilitator-controlled opponents:
 
@@ -351,7 +355,7 @@ Run explicit scenarios with players or facilitator-controlled opponents:
 9. **Visual art overlay:** add realistic art while keeping graph data unchanged. Do players infer the same routes?
 10. **Resolution explanation:** show a short replay of a key action. Can a spectator explain the outcome?
 
-## 13. Digital greybox exit requirements
+## 14. Digital greybox exit requirements
 
 Do not commission detailed art or implement online multiplayer until the paper phase produces:
 - one provisional control model;
@@ -366,7 +370,7 @@ Do not commission detailed art or implement online multiplayer until the paper p
 
 Then build a local deterministic simulator and greybox. Keep the same experiment measures from paper tests so results can be compared across formats.
 
-## 14. Required experiment record
+## 15. Required experiment record
 
 For each test, record:
 - experiment ID and date;
@@ -388,7 +392,7 @@ For each test, record:
 
 A test without a fixed rules sheet is not comparable to another test. A test without a record is a story, not evidence.
 
-## 15. What this program deliberately does not decide
+## 16. What this program deliberately does not decide
 
 This test program does not approve:
 - armies, troops, buildings, or combat;
