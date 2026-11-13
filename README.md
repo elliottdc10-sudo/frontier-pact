@@ -52,6 +52,12 @@ ROOST-style mobile-agent control and TOLL-style contested-network control are se
 - [Legacy Prototype v1 Audit](docs/LEGACY_PROTOTYPE_AUDIT.md) — source-level inventory of state, actions, tick order, map topology, modes, combat, terminal checks, defects, and extraction boundaries.
 - [Legacy Prototype Fixtures](playtesting/legacy-fixtures/README.md) — reproducible scenario definitions and expected legacy outcomes; not final game rules.
 
+## Core development (Phase 1 in progress)
+
+- [Deterministic Core Notes](src/core/README.md) — module boundaries, tick order, validation rules, and current migration limits.
+- Local checks: `npm install --no-package-lock --no-audit --no-fund`, `npm run typecheck`, `npm test`, and `npm run build`.
+- The Vite dev server still serves the frozen legacy `index.html`; the extracted core is not yet connected to that browser UI.
+
 ## Project operating system
 
 - [Agent and Contributor Instructions](AGENTS.md) — shared context and workflow for coding agents and contributors.
