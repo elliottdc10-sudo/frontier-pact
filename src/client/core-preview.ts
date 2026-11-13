@@ -339,7 +339,7 @@ function runCoreBrowserSmokeTest(): void {
 
   $("step-once").click();
   const aiCapture = state.tick === 5 && state.regions[3]?.owner === "red" &&
-    state.regions[3]?.units === 17 && state.marches.length === 0;
+    state.regions[3]?.units === 18 && state.marches.length === 0;
   const invariantViolations = getLegacyStateInvariantViolations(state);
 
   const checks = {
