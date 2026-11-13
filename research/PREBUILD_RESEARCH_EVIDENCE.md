@@ -106,3 +106,36 @@ The additional sources strengthen the need for constrained map generation, expli
 - the right ranked disconnect grace period.
 
 Those decisions require a selected ruleset, engineering spikes, simulation, target-device tests and human playtests. Treat every numerical threshold in future specifications as a hypothesis with an owner, test and version.
+
+
+## 14. Additional evidence: map topology, spectator needs, tutorials and competitive operations
+
+These sources add distinct perspectives to the existing evidence register. Evidence type and limitations are stated explicitly; none selects VORAVA's final rules.
+
+### Mapmaking and procedural geography
+- **Cwik (2020), “StarCraft II Ladder Map Post-Mortem: Golden Wall.”** Developer/practitioner postmortem of a 1v1 competitive map. The author describes an early layout with one path between map halves, feedback that this bottleneck could be abused, and subsequent symmetry/layout revisions. Useful as a concrete mapmaking case, not a controlled study or universal symmetry rule. https://www.gamedeveloper.com/design/starcraft-2-ladder-map-post-mortem-golden-wall
+- **Hendrikx et al. (2013), “Procedural Content Generation for Games: A Survey.”** Academic survey and taxonomy of procedural generation techniques and game-content categories. Useful for scoping which layers may be generated; it does not demonstrate fair competitive map generation. https://atlarge-research.com/pdfs/2013-hendrikx-procedural.pdf
+- **Red Blob Games, “Procedural River Growing.”** Practitioner/technical exploration of growing river networks from terrain representations. Useful as an algorithmic and visual reference for branching/rejoining watersheds; it is not peer-reviewed validation of geographic realism or competitive playability. https://www.redblobgames.com/x/1723-procedural-river-growing/
+
+### Spectators and learning
+- **Cheung & Huang (2011), “Starcraft from the Stands: Understanding the Game Spectator.”** Peer-reviewed CHI study analyzing more than one hundred online spectator accounts. The authors identify nine spectator personas and discuss how information asymmetry can contribute to suspense. Useful evidence that spectators have distinct information needs; the study analyzes collected online accounts rather than conducting a controlled comparison of VORAVA-style interfaces. https://jeffhuang.com/papers/StarcraftSpectator_CHI11.pdf
+- **Cao & Liu (2022), “Learning to Play: Understanding In-Game Tutorials with a Pilot Study on Implicit Tutorials.”** Peer-reviewed Heliyon article combining a literature review with a pilot study of implicit tutorials. It supports treating onboarding as a learning-design question; its pilot findings should not be generalized to every genre or player group. https://doi.org/10.1016/j.heliyon.2022.e11482
+
+### Automated balance, ratings and competitive operations
+- **Jaffe et al. (2012), “Evaluating Competitive Game Balance with Restricted Play.”** Peer-reviewed AIIDE paper proposing a restricted-agent framework to screen specific balance questions, such as whether a strategy restriction can be exploited. It supports using deliberately constrained agents as an early-warning instrument, not as a universal balance metric or a fun detector. https://doi.org/10.1609/aiide.v8i1.12513
+- **Herbrich, Minka & Graepel (2007), “TrueSkill: A Bayesian Skill Rating System.”** Peer-reviewed NeurIPS paper describing a Bayesian rating model that represents uncertainty, draws, multiplayer outcomes and team results. It is a candidate to compare with Glicko-style systems if VORAVA eventually needs team or multiplayer ratings; its assumptions and calibration must be tested against VORAVA's actual format and population. https://papers.neurips.cc/paper/3079-trueskilltm-a-bayesian-skill-rating-system.pdf
+- **Riot Games (2025), “Behavior Update: AFKs & Dodges.”** First-party competitive-operations account describing changes aimed at repeated disruptive inactivity and queue dodging. Useful as a case study in responding to repeated behavior; not evidence that VORAVA should copy another game's penalties or punish one ambiguous disconnect. https://playvalorant.com/en-us/news/game-updates/behavior-update-afks-dodges/
+
+### Browser and networking
+- **Valve Developer Community, “Source Multiplayer Networking.”** Developer technical documentation discussing client/server update timing, latency, interpolation, prediction and snapshots in Source-engine multiplayer. Use it to understand trade-offs between authoritative updates and responsive presentation; it is not a drop-in architecture recommendation for a planning-focused browser game. https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking
+- **MDN, “Using Web Workers.”** Official browser documentation for moving script work off the main UI thread. Relevant only if profiling shows map processing, replay inspection or local simulation presentation blocks interaction; workers cannot directly manipulate the DOM and do not replace server authority. https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers
+
+### VORAVA-specific translations and limitations
+- Review critical bridges, chokepoints and alternate paths with human mapmakers and playtesters; graph metrics alone cannot determine whether a bottleneck creates good counterplay.
+- Design a spectator projection as a distinct information view rather than simply showing a live omniscient player screen.
+- Test tutorial teach-back and first meaningful actions; do not assume a written rule page produces comprehension.
+- Use restricted agents to test explicitly defined questions, such as whether an opening or action restriction can be exploited.
+- Treat TrueSkill and Glicko-family models as calibrated statistical candidates, not plug-in formulas.
+- Profile the browser before adding workers or complex real-time networking; do not introduce architectural complexity without a measured need.
+
+These sources do not settle the game's control model, order cadence, exact scoring, terrain rules, map symmetry policy, or disconnect grace periods. Those remain open decisions requiring matched experiments and technical validation.
