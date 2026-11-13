@@ -70,7 +70,7 @@ This invokes the same mode-selection and setup path as the UI, then freezes the 
 - Fort and depot state remain unchanged.
 - Tick remains 0 while paused.
 
-**Rejection probes:** on a fresh match, change the selected region to neutral ID 1 and confirm Recruit is disabled. With Ashford selected, set gold to 29 or manpower to 11 and confirm Recruit is disabled and the handler makes no change.
+**Rejection probes:** on a fresh match, change the selected region to neutral ID 1 and confirm Recruit is disabled. With Ashford selected, set gold to 29 or manpower to 11 and confirm Recruit is disabled and the handler makes no change. The March button's eight-unit minimum is also a UI gate; its event handler does not independently check that exact threshold or recompute adjacency.
 
 **Classification:** baseline characterization only.
 
@@ -84,7 +84,7 @@ This invokes the same mode-selection and setup path as the UI, then freezes the 
 1. Select Ashford (ID 0).
 2. Click Fortify once.
 
-**Expected outcome:** gold 75, Ashford fort level 1, units remain 42. Ashford's calculated defense is now 42 garrison + 9 fort bonus + 24 capital bonus = 75. Repeating the action twice more raises fort to 3 and reduces gold to 30. A fourth fortification is disabled and rejected.
+**Expected outcome:** gold 75, Ashford fort level 1, units remain 42. Ashford's calculated defense is now 42 garrison + 9 fort bonus + 24 capital bonus = 75. A second action raises fort to 2 and leaves 30 gold. A third action is disabled because the player cannot afford the 45-gold cost. To isolate the level-3 cap, set gold to 150 before the first action; three actions then leave 15 gold and fort level 3, and a fourth is disabled.
 
 **Depot action sequence:**
 1. Start another fresh match.
