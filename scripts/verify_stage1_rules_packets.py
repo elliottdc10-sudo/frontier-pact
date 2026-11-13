@@ -25,8 +25,8 @@ REQUIRED = [
     "## 10. Limits and falsification signals",
     "The Long Wind Greybox v0.1",
     "12 rounds",
-    "one action per player per round",
-    "36 score units",
+    "Each round, West and East each take one action.",
+    "Maximum per player per round: 36.",
     "not approved final VORAVA rules",
 ]
 errors = []
