@@ -85,7 +85,7 @@ The board contains 25 regions in five rows and five columns. IDs are assigned ro
 - conversion used by the code: `axialQ = q - floor(r / 2)`, `axialR = r`;
 - two regions are adjacent when the maximum of `abs(dq)`, `abs(dr)`, and `abs(dq + dr)` equals one.
 
-Adjacency is computed from coordinates each time. The code does not store a separate edge list. Each region can have two, three, four, or six neighbors because the rectangular board truncates the hex topology at its boundaries.
+Adjacency is computed from coordinates each time. The code does not store a separate edge list. Each region can have two, three, four, five, or six neighbors because the rectangular board truncates the hex topology at its boundaries.
 
 ### 3.2 Complete region catalogue
 
@@ -162,14 +162,14 @@ The player selects a region, then can select an adjacent region as a march targe
 | Recruit | Selected region is player-owned; treasury ≥ 30; manpower ≥ 12 | 30 gold + 12 manpower | Adds 12 units to selected region | Button disabled for unmet preconditions; handler silently returns if invalid |
 | Fortify | Selected region is player-owned; treasury ≥ 45; fort level < 3 | 45 gold | Adds one fort level; maximum shown/allowed is 3 | Button disabled at max level or insufficient gold; handler silently returns |
 | Build depot | Selected region is player-owned; treasury ≥ 55; no existing depot | 55 gold | Sets depot true | Button disabled if already built or insufficient gold; handler silently returns |
-| March | Selected source is player-owned; adjacent target is hostile; source has at least 8 units | No gold or manpower cost | Sends `max(5, floor(source units × 0.6))`; subtracts those units from source; queues march with ETA 2 | Button disabled for invalid ownership/target or fewer than 8 units; a send that would empty the source produces a toast |
+| March | UI enables the action only when the selected source is player-owned, the selected adjacent target is hostile, and the source has at least 8 units. The click handler itself rechecks source ownership and hostility, then rejects only if the computed send would empty the source; it does not independently recheck adjacency or an 8-unit minimum. | No gold or manpower cost | Sends `max(5, floor(source units × 0.6))`; subtracts those units from source; queues march with ETA 2 | Button disabled for invalid ownership/target or fewer than 8 units; a send that would empty the source produces a toast |
 | Pause / resume | Match is not ended for meaningful effect | None | Toggles `paused` | No rejection |
 | New match | Button can be clicked at any time | None | Opens the mode-selection modal | It does not pause the running simulation while the modal is open |
 | Enter frontier | Mode selected in modal | None | Hides modal and calls setup, resetting match state | Not applicable |
 
 The UI permits building a depot or fortifying an isolated player region. Recruitment is also not conditioned on supply. An isolated depot does not generate current income until it is connected to the player's capital.
 
-The player cannot issue a friendly reinforcement march, retreat, cancel a pending march, transfer resources, negotiate, or directly control an ally.
+The player cannot issue a friendly reinforcement march, retreat, cancel a pending march, transfer resources, negotiate, or directly control an ally. The March handler relies on UI selection state for adjacency and the eight-unit minimum; those are not both independently enforced inside the handler.
 
 ## 6. Supply, economy, and reinforcement
 
