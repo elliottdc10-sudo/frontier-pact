@@ -79,3 +79,30 @@ Peer-reviewed evidence supports claims within its sample and method, not automat
 - More evidence on rematch intent after an explainable loss.
 - Human testing of faction/biome encodings.
 - Qualified legal assessment of intended launch regions, target audience and data flows.
+
+
+## 12. Action resolution, map generation, AI and networking (additional research)
+
+- **“A constructive approach to strategy game map generation” (Entertainment Computing, 2025).** Peer-reviewed constructive procedural-generation approach combining procedural noise, stratified sampling and scored base locations; evaluated with simulation and a small user study. Supports constraint-driven map generation, but its fairness objective and fitness function are specific to its test game. https://doi.org/10.1016/j.entcom.2024.100886
+- **Multi-objective map generation for MegaGlest (IEEE Transactions on Emerging Topics in Computational Intelligence, 2022; first published 2021).** Research applies multi-objective evolutionary optimization to fairness, playability, strategy and interestingness. Supports evaluating competing map qualities rather than assuming a single score captures quality. https://doi.org/10.1109/TETCI.2021.3067104
+- **“A concise review of intelligent game agent” (Entertainment Computing, 2025).** Review of game-agent methods; notes that general agents remain challenging and discusses MCTS and reinforcement learning as promising frameworks. It does not establish that either method is best for VORAVA. https://doi.org/10.1016/j.entcom.2024.100894
+- **Nashed & Zilberstein (2022), “A Survey of Opponent Modeling in Adversarial Domains,” JAIR.** Survey of feature extraction, learning methods and strategy abstractions in stochastic, concurrent and partially observable adversarial environments. Useful for defining the scope of opponent modeling; it does not justify inferring sensitive personal traits from players. https://doi.org/10.1613/JAIR.1.12889
+- **OWASP Game Security Framework.** Game-specific security guidance covering authoritative server design, identity, client trust, server/network security, anti-cheat, privacy and gameplay integrity. It is a framework for verification, not a substitute for a threat model tailored to the actual game. https://owasp.org/projects/gamesec-framework
+- **OWASP Game Security Framework, authoritative server design section.** Recommends server authority over competitive game state and validation of security-critical actions, while acknowledging the performance/latency trade-offs of synchronous validation. https://owasp.github.io/www-project-gamesec-framework/OGSF.html
+- **MDN Page Visibility API.** Documents visibility-change events and common browser behavior such as paused animation callbacks and throttled background timers. This supports keeping ranked clocks server-side. https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API
+- **MDN setTimeout() documentation.** Describes browser-dependent timeout throttling and late callbacks, reinforcing that browser timers are not reliable competitive clocks. https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
+- **MDN WebSocket API.** Describes two-way browser/server communication and notes that the WebSocket API has no built-in backpressure. Queue limits and snapshot recovery therefore need explicit design. https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API
+- **Glenn Fiedler (2014), “Deterministic Lockstep.”** Technical practitioner article on deterministic simulation, input synchronization, floating-point divergence and packet buffering. Valuable for understanding constraints; not an independent benchmark of architectures for this project. https://gafferongames.com/post/deterministic_lockstep/
+
+## 13. Research-to-design translation limits
+
+The additional sources strengthen the need for constrained map generation, explicit action contracts, server authority, reproducible simulation and role-specific AI evaluation. They do not determine:
+- the final action cadence;
+- whether the selected loop is sequential, WEGO, simultaneous sealed-order or continuous;
+- the correct economy resource count or numerical cost curves;
+- the best map generator or fairness metric;
+- the appropriate network transport;
+- the right AI method or bot difficulty;
+- the right ranked disconnect grace period.
+
+Those decisions require a selected ruleset, engineering spikes, simulation, target-device tests and human playtests. Treat every numerical threshold in future specifications as a hypothesis with an owner, test and version.

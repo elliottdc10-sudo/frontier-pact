@@ -9,17 +9,24 @@ This handbook extends existing research and remains separate from the formal gam
 2. [Ruleset Readiness and Candidate Core Loops](02_RULESET_READINESS_AND_CANDIDATES.md)
 3. [World, Map Topology and Generation](03_WORLD_MAP_AND_GENERATION.md)
 4. [Economy, Territory, Logistics and Conflict](04_ECONOMY_TERRITORY_AND_CONFLICT.md)
+17. [Action Model and Resolution Contract](17_ACTION_MODEL_AND_RESOLUTION_CONTRACT.md)
+18. [Economy Mathematics and Balance Model](18_ECONOMY_MATHEMATICS_AND_BALANCE_MODEL.md)
+19. [Map Generation and Fairness Validation](19_MAP_GENERATION_AND_FAIRNESS_VALIDATION.md)
 
 ### Simulation and multiplayer
 5. [Simulation, State, Determinism and Replay](05_SIMULATION_STATE_AND_REPLAY.md)
 6. [Multiplayer, Social Systems and Matchmaking](06_MULTIPLAYER_SOCIAL_SAFETY_AND_MATCHMAKING.md)
 7. [Ranked Play and Competitive Integrity](07_RANKED_COMPETITIVE_INTEGRITY.md)
+20. [AI Agents and Opponent Modeling](20_AI_AGENTS_AND_OPPONENT_MODELING.md)
+21. [Network Protocol and Disconnection Policy](21_NETWORK_PROTOCOL_AND_DISCONNECTION_POLICY.md)
+22. [Data Schema, Replay and Migration Strategy](22_DATA_SCHEMA_REPLAY_AND_MIGRATION.md)
 
 ### Research and player-facing systems
 8. [Playtesting, Balance and Telemetry](08_PLAYTESTING_BALANCE_AND_TELEMETRY.md)
 9. [UX, Accessibility and Interaction](09_UX_ACCESSIBILITY_AND_INTERACTION.md)
 10. [Visual, Audio, Narrative and Content Pipeline](10_VISUAL_AUDIO_AND_CONTENT_PIPELINE.md)
 11. [Browser Platform and Performance](11_BROWSER_PLATFORM_AND_PERFORMANCE.md)
+23. [Onboarding, Tutorial and Player Comprehension](23_ONBOARDING_TUTORIAL_AND_PLAYER_COMPREHENSION.md)
 
 ### Backend and operations
 12. [Backend, Security and Reliability](12_BACKEND_SECURITY_AND_RELIABILITY.md)
