@@ -54,4 +54,4 @@ The report's recommendations are design research, not legal advice or trademark 
 
 ## Research archive
 
-The complete research record is in [`research/`](research/README.md), including the master design dossier and the two original research documents. Treat research-backed design translations as hypotheses until tested.
+The complete research record is in [`research/`](research/README.md), including the master design dossier, original research documents, and dedicated VORAVA visual-readability and cosmetic-economy studies. Treat research-backed design translations as hypotheses until tested.
