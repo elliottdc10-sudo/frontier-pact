@@ -20,6 +20,9 @@ function run() {
   if (report.models?.length !== 3) throw new Error("Tournament did not cover all three control models.");
   for (const model of report.models) {
     if (model.matchCount !== 36) throw new Error("Unexpected fixture count for " + model.model);
+    const initiativeTotal = model.initiative.firstMoverWins + model.initiative.secondMoverWins + model.initiative.draws;
+    const seatTotal = model.seats.westWins + model.seats.eastWins + model.seats.draws;
+    if (initiativeTotal !== 36 || seatTotal !== 36) throw new Error("Invalid seat/initiative totals for " + model.model);
     for (const [agent, stats] of Object.entries(model.agents)) {
       if (stats.games !== 16 || stats.wins + stats.draws + stats.losses !== stats.games) {
         throw new Error("Invalid head-to-head totals for " + model.model + "/" + agent);
