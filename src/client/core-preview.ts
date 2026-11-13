@@ -324,17 +324,22 @@ function runCoreBrowserSmokeTest(): void {
   $("step-once").click();
   $("step-once").click();
   const playerCapture = state.tick === 2 && state.regions[1]?.owner === "player" &&
-    state.regions[1]?.units === 18 && state.regions[0]?.units === 17 &&
-    state.gold === 124 && state.manpower === 82 && state.marches.length === 0;
+    state.regions[1]?.units === 25 && state.regions[0]?.units === 17 &&
+    state.gold === 126 && state.manpower === 82 && state.marches.length === 0;
 
   $("step-once").click();
   const aiLaunch = state.tick === 3 && state.marches.some((march) =>
-    march.owner === "red" && march.from === 4 && march.to === 3 && march.units === 17 && march.eta === 1
+    march.owner === "red" && march.from === 4 && march.to === 3 && march.units === 17 && march.eta === 2
   );
 
   $("step-once").click();
-  const aiCapture = state.tick === 4 && state.regions[3]?.owner === "red" &&
-    state.regions[3]?.units === 12 && state.marches.length === 0;
+  const aiTravel = state.tick === 4 && state.marches.some((march) =>
+    march.owner === "red" && march.to === 3 && march.eta === 1
+  ) && state.regions[3]?.owner === "neutral";
+
+  $("step-once").click();
+  const aiCapture = state.tick === 5 && state.regions[3]?.owner === "red" &&
+    state.regions[3]?.units === 17 && state.marches.length === 0;
   const invariantViolations = getLegacyStateInvariantViolations(state);
 
   const checks = {
@@ -342,6 +347,7 @@ function runCoreBrowserSmokeTest(): void {
     queued,
     playerCapture,
     aiLaunch,
+    aiTravel,
     aiCapture,
     invariants: invariantViolations.length === 0,
   };
