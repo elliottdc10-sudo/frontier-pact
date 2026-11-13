@@ -234,7 +234,7 @@ test("Owning fifteen regions triggers player victory", () => {
 
 test("Teams victory counts allied holdings collectively", () => {
   game.setup("teams"); game.paused = true;
-  const neutralNonCapitals = game.regions.filter((r) => !r.capital && r.owner === "neutral").slice(0, 14);
+  const neutralNonCapitals = game.regions.filter((r) => !r.capital && r.owner === "neutral").slice(0, 13);
   neutralNonCapitals.forEach((r) => { r.owner = "gold"; });
   assert.equal(game.regions.filter((r) => r.owner === "player").length, 1);
   assert.equal(game.regions.filter((r) => game.teamOf(r.owner) === "allies" && r.owner !== "neutral").length, 15);
