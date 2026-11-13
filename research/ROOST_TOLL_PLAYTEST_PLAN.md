@@ -183,18 +183,17 @@ Every gate in this document is falsifiable with the instruments named, every ins
 
 ---
 
-# 8. First automated simulation pass (13 November 2026)
+# 8. Corrected automated P0 screening pass (13 November 2026)
 
-The first software screening run is archived in [PROTOTYPE_LAB_RESULTS.md](PROTOTYPE_LAB_RESULTS.md) and summarized in master dossier sections 18.5–18.7.
+The corrected simulation outputs are archived in [PROTOTYPE_LAB_RESULTS.md](PROTOTYPE_LAB_RESULTS.md) and master dossier sections 18.5–18.7. Runnable scripts, regression tests, raw trial CSVs, aggregate JSON, console logs, and detailed reports are packaged in [the reproducible lab bundle](bundles/VORAVA_P0_LABS_BUNDLE.zip) and indexed in [prototypes/README.md](prototypes/README.md).
 
-- **TOLL:** 2,000 total bot matches, 1,000 per model. Model A exhausted the seven-node board in every match (3.09 mean rounds). Model B avoided board exhaustion but the aggressive archetype won 79.25% of its appearances. Both models recorded zero 3+ round dead-player streaks under the provisional code definition. Model A's spend/prize ratio was 2.009:1; Model B's was 1.303:1. First-action time and rules comprehension remain untested because these require human participants. Current disposition: no-go on both rule configurations pending revision.
-- **ROOST:** 75 parameter cells, 13 physics-band candidates, five of five deterministic replay checks passing. No cell passed the added 24-token hotspot marker-overlap proxy. The one-reveal stack/spread trials banked no boids; one 12-round sample banked 10, below the 20-bank end condition. Current disposition: continue physics tuning, but fix visible banking and active counterplay before human PvP.
-- **Important evidence boundary:** the ROOST force law, token field falloff, stack exponent, nest handling, and attrition selection are simulation assumptions used to operationalize underspecified rules. They are not approved final mechanics. Bot results cannot pass the human prediction, comprehension, loss-sentence, or rematch gates.
+- **TOLL:** 2,000 bot matches, 1,000 per rules model. Model A exhausted the seven-node board in every match (3.09 mean rounds). Model B did not exhaust the map early but the aggressive archetype won 79.2% of appearances. No 3+ round dead-player streaks were recorded using the code proxy. Spend/score was 2.009:1 for Model A and 1.303:1 for Model B. First-action time and rules comprehension remain unmeasured because they require human participants. Current decision: no-go on both models pending rule/economy revision.
+- **ROOST:** 75 physics cells, 13 dynamics-only candidates, zero combined gameplay candidates. No cell passed the added 24-token hotspot readability proxy; zero of 78 candidate full-match runs reached 20 banked boids. All candidate runs conserved the 48-boid ledger; 5/5 replay checks were identical. Current decision: continue physics research, but fix banking and active counterplay before human PvP.
+- **Evidence boundary:** ROOST's force law, token field falloff, stack exponent, nest geometry, banking rule, and attrition selection remain explicit baseline assumptions used to operationalize underspecified rules. They are not approved final mechanics. Bot results cannot pass human prediction, comprehension, loss-sentence, spectator, or rematch gates.
 
 ## 8.1 Immediate iteration order
 
-1. Repair TOLL Model A's depleted objective supply/end structure and Model B's aggressive-strategy advantage without merging the payout models.
-2. For ROOST, add adversarial counter-Lure/Scare bot policies and make a visible bank possible in a six-second reveal.
-3. Re-run deterministic and full-match ledger tests after any rule/physics change.
-4. Only then run 5–8 first-time participants with blind moderation. Measure action time, comprehension disputes, human movement predictions, loss-sentence quality, and voluntary rematches.
-
+1. Repair TOLL Model A's exhausted objective supply/end structure and Model B's aggressive-strategy advantage without merging the payout models.
+2. For ROOST, add active counter-Lure/Scare bot policies and tune nest access so a visible bank occurs during a reveal without creating a dominant stack strategy.
+3. Re-run deterministic replay, conservation, and full-match tests after every rules or force-model change.
+4. Only then run 5–8 first-time participants with blind moderation. Measure first-action time, rules disputes, movement predictions, loss-sentence quality, spectator understanding, and voluntary rematches.
