@@ -54,7 +54,7 @@ The six maps are authored design briefs. They are not yet implemented or ranked-
 - [VORAVA Six-Map Design Library](docs/maps/README.md) — six competitive map briefs and cross-map research.
 - [The Long Wind Greybox v0.1](docs/maps/LONG_WIND_GREYBOX_V0_1.md) — a testable, mirrored 1v1 topology hypothesis and its structural fairness checks.
 
-## Core development (Phase 1 in progress)
+## Engineering status (legacy browser migration in progress)
 
 - [Deterministic Core Notes](src/core/README.md) — module boundaries, tick order, validation rules, and current migration limits.
 - Local checks: `npm install --no-package-lock --no-audit --no-fund`, `npm run typecheck`, `npm test`, and `npm run build`.
