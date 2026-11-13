@@ -6,6 +6,8 @@
 
 > **VORAVA is the game. Vorava is the planet.** The title and original setting share one memorable name.
 
+> **Theme implementation reference:** See [VORAVA Theme Bible](VORAVA_THEME_BIBLE.md) for the complete color, typography, biome, visual, audio, and story system, and [CSS tokens](../design/vorava-theme.css) for implementation-ready variables.
+
 ## 1. Naming decision
 
 The current preferred name for the game and its central planet is **VORAVA**.
