@@ -9,7 +9,8 @@ These instructions apply to every coding assistant and contributor working in th
 - **Current implementation:** `index.html` is a compact, self-contained prototype. Inspect it before proposing a framework migration or broad refactor.
 - **Visual source of truth:** [VORAVA Theme Bible](docs/VORAVA_THEME_BIBLE.md) and [CSS tokens](design/vorava-theme.css).
 - **World and naming source of truth:** [VORAVA World Identity](docs/VORAVA_WORLD_IDENTITY.md).
-- **Research source of truth:** [Research Archive](research/README.md) and [Master Game Design Dossier](research/MASTER_GAME_DESIGN_DOSSIER.md).
+- **Research source of truth:** [Research Archive](research/README.md), [Master Game Design Dossier](research/MASTER_GAME_DESIGN_DOSSIER.md), and [Engineering Research](research/ENGINEERING_RESEARCH.md).
+- **Engineering sequence:** [Build Roadmap](docs/BUILD_ROADMAP.md). Follow its phase gates; do not jump straight to reinforcement learning, a production multiplayer stack, or a new rendering engine.
 - **Decision status:** see [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md). Exact core gameplay is not locked.
 
 ## Non-negotiable design discipline
