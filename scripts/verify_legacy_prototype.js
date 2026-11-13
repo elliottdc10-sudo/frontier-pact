@@ -57,7 +57,8 @@ const expose = [
   "globalThis.__testAPI = {",
   "setup: setup, step: step, selectRegion: selectRegion,",
   "connected: connected, income: income, resolveMarches: resolveMarches,",
-  "areEnemies: areEnemies, teamOf: teamOf, activeFaction: activeFaction,",
+  "areEnemies: areEnemies, teamOf: teamOf, activeFaction: activeFaction,
+  checkWin: checkWin,",
   "get regions() { return regions; }, get marches() { return marches; },",
   "get tick() { return tick; }, get gold() { return gold; }, set gold(v) { gold = v; },",
   "get manpower() { return manpower; }, set manpower(v) { manpower = v; },",
@@ -211,6 +212,61 @@ test("Capture arithmetic floors survivor count at two and removes fort/depot", (
   assert.equal(game.regions[1].fort, 0);
   assert.equal(game.regions[1].depot, false);
   assert.equal(game.marches.length, 0);
+});
+
+
+test("Capturing an enemy capital triggers player victory", () => {
+  game.setup("duel"); game.paused = true;
+  game.regions[4].owner = "player";
+  game.checkWin();
+  assert.equal(game.ended, true);
+  assert.equal(game.paused, true);
+});
+
+test("Owning fifteen regions triggers player victory", () => {
+  game.setup("ffa"); game.paused = true;
+  const neutralNonCapitals = game.regions.filter((r) => !r.capital && r.owner === "neutral").slice(0, 14);
+  assert.equal(neutralNonCapitals.length, 14);
+  neutralNonCapitals.forEach((r) => { r.owner = "player"; });
+  game.checkWin();
+  assert.equal(game.regions.filter((r) => r.owner === "player").length, 15);
+  assert.equal(game.ended, true);
+});
+
+test("Teams victory counts allied holdings collectively", () => {
+  game.setup("teams"); game.paused = true;
+  const neutralNonCapitals = game.regions.filter((r) => !r.capital && r.owner === "neutral").slice(0, 14);
+  neutralNonCapitals.forEach((r) => { r.owner = "gold"; });
+  assert.equal(game.regions.filter((r) => r.owner === "player").length, 1);
+  assert.equal(game.regions.filter((r) => game.teamOf(r.owner) === "allies" && r.owner !== "neutral").length, 15);
+  game.checkWin();
+  assert.equal(game.ended, true);
+});
+
+test("Player defeat requires losing the capital and all player-owned regions", () => {
+  game.setup("duel"); game.paused = true;
+  game.regions[0].owner = "red";
+  game.checkWin();
+  assert.equal(game.ended, true);
+  assert.equal(game.paused, true);
+});
+
+test("Losing the capital does not end the match while another player region remains", () => {
+  game.setup("duel"); game.paused = true;
+  game.regions[0].owner = "red";
+  game.regions[1].owner = "player";
+  game.checkWin();
+  assert.equal(game.ended, false);
+  assert.equal(game.paused, true);
+});
+
+test("Teams mode can mark the player defeated while an ally still owns territory", () => {
+  game.setup("teams"); game.paused = true;
+  game.regions[0].owner = "red";
+  game.regions[1].owner = "gold";
+  game.checkWin();
+  assert.equal(game.regions[1].owner, "gold");
+  assert.equal(game.ended, true);
 });
 
 if (failures.length) {
