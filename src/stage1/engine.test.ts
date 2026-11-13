@@ -151,7 +151,7 @@ describe("Stage 1 experimental rules engine", () => {
     expect(route).toHaveLength(3);
     const objective = getStage1LegalActions(createStage1Match("objective"));
     expect(objective.some((action) => action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === "open-measure")).toBe(true);
-    expect(objective.some((action) => action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === "measure-north")).toBe(false);
+    expect(objective.some((action) => action.type === "move-survey-team" && action.teamIndex === 0 && action.path.at(-1) === "measure-north")).toBe(true);
   });
 
   it("finds deterministic shortest paths and returns null for unknown nodes", () => {
