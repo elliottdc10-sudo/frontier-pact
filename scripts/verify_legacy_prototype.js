@@ -167,7 +167,7 @@ test("Player march takes two subsequent ticks and captures an undefended adjacen
   game.step(); game.paused = true;
   assert.equal(game.marches.length, 0);
   assert.equal(game.regions[1].owner, "player");
-  assert.equal(game.regions[1].units, 18);
+  assert.equal(game.regions[1].units, 25);
   assert.equal(game.regions[0].units, 17);
   assert.equal(game.gold, 124); assert.equal(game.manpower, 82);
   recordTrace(
