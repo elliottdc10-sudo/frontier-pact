@@ -196,6 +196,15 @@ describe("Legacy Prototype v1 player commands", () => {
     expect(resolved.regions[1]?.depot).toBe(false);
     expect(calculateLegacyDefense(state.regions[1]!)).toBe(19);
   });
+
+  it("applies fortification damage before reducing actual defending troops", () => {
+    const state = createLegacyV1State("duel");
+    Object.assign(state.regions[1]!, { owner: "neutral", units: 10, fort: 1, capital: false });
+    state.marches.push({ from: 0, to: 1, owner: "player", units: 15, eta: 1 });
+    const resolved = resolveLegacyMarchTick(state);
+    expect(resolved.regions[1]?.owner).toBe("neutral");
+    expect(resolved.regions[1]?.units).toBe(4);
+  });
 });
 
 describe("Legacy Prototype v1 terminal checks", () => {
@@ -339,7 +348,7 @@ describe("Legacy Prototype v1 deterministic simulation step", () => {
       faction: "red",
       previousOwner: "neutral",
       regionId: 3,
-      survivingUnits: 17 - 5,
+      survivingUnits: 17,
     });
   });
 
