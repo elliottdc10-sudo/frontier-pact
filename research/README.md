@@ -15,8 +15,13 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 - [VORAVA Pre-Build Handbook](../docs/prebuild/README.md) — 24 planning chapters covering product, rules readiness, map-native strategy, simulation, multiplayer, accessibility, engineering, operations, and launch gates.
 - [Pre-Build Readiness Checklist](../docs/PREBUILD_READINESS_CHECKLIST.md) — evidence gates from product clarity through public launch.
-- [Map-Native Core-Rules Comparison Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) — matched test protocol for route-control versus simultaneous route orders across structurally different maps.
+- [Map-Native Core-Rules Comparative Research Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) — staged evaluation separating control models, order timing, economic pressure, and information restrictions.
 - [Pre-Build Research Evidence Register](PREBUILD_RESEARCH_EVIDENCE.md) — peer-reviewed studies, technical references, standards, regulator guidance, and explicit research gaps.
+
+## Map-native comparative testing
+
+- [Strategic Control Models and Core-Loop Alternatives](VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — the three control models (regions, routes, objective access) and separate order-timing models, with map fit, risks, hypotheses, and evidence limitations.
+- [Map-Native Paper Prototype Test Program](../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — operational paper-test procedure, map sequence, metrics, adversarial scripts, and decision records.
 
 ## Engineering and game-design research
 

@@ -2,6 +2,14 @@
 
 This folder turns design hypotheses into repeatable tests. A playtest is evidence about a specific build, ruleset, map, and player sample; it is not a universal verdict about the game.
 
+## Current map-native research program
+
+- [Map-Native Paper Prototype Test Program](map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) defines the current controlled study.
+- [Strategic Control Models and Core-Loop Alternatives](../research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) compares region control, route control, and objective-access contest.
+- [Map-Native Core-Rules Comparative Research Dossier](../docs/prebuild/24_CORE_LOOP_COMPARATIVE_DECISION_DOSSIER.md) defines the staged decision gates.
+
+Keep two questions separate: **what** players contest (regions, routes, or objective access) and **when/how** they submit actions (sequential, simultaneous, or possibly real-time). Compare all three control models on the same Long Wind baseline before changing order timing. Do not confound map, control model, and timing in the same comparison.
+
 ## Before a session
 
 1. Link the exact build, rules version, map, mode, and configuration.

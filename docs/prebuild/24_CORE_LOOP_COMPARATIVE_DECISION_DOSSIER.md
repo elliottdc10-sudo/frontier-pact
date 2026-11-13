@@ -1,314 +1,393 @@
-# 24. Map-Native Core-Rules Comparison Dossier
+# 24. Map-Native Core-Rules Comparative Research Dossier
 
-**Status:** Comparative research protocol. The map-native direction is provisional; no final action system, timing model, economy, scoring system, or victory condition is approved.
+**Status:** Experimental framework. The map-native direction is provisional. No final control model, order timing, economy, information system, scoring rule, or victory condition is approved.
 
 ## Purpose and decision boundary
 
-VORAVA's current direction is a geography-driven competitive strategy game. Its six authored maps should be functional play spaces, not decorative skins around the legacy 5×5 hex prototype. The central strategic question is:
+VORAVA is being developed as a geography-driven competitive strategy game. The six authored maps should create different strategic situations through their spatial structure, while one coherent rules grammar supports them all.
 
-> Which regions, routes, and crossings should I control or threaten, and how do I preserve alternatives when an opponent contests them?
+The central design question is:
 
-The immediate design question is narrower: **what form of player commitment creates the strongest readable, competitive route contest?**
+> What are players competing to control, and how should they submit decisions so geography, prediction, and counterplay create a compelling contest?
 
-Compare two deliberately small rule structures:
+That question contains several independent variables. The project must not change all of them at once and then pretend the result reveals which mechanic worked.
 
-- **Prototype A — Route-Control Contest:** players make a bounded set of positional commitments to regions, routes, or objectives.
-- **Prototype B — Simultaneous Route Orders:** players submit a bounded set of hidden route or positional orders, reveal them together, and resolve them deterministically.
+**Keep four layers separate:**
 
-These are test structures, not complete rules. Their action counts, costs, timing, contest resolution, map access, and victory conditions still need to be specified before play. The experiment must not assume that simultaneous planning is superior merely because ROOST and TOLL used it.
+1. **Control model:** what matters strategically: regions, routes, or access to objectives.
+2. **Order model:** when and how players submit actions: sequential, simultaneous commitment/reveal, or potentially real-time.
+3. **Economic pressure:** whether players need a shared resource, action limit, or commitment budget to create meaningful trade-offs.
+4. **Information model:** which state is public, private, hidden, or revealed over time.
 
-A successful outcome may be to advance A, advance B, combine a carefully isolated element only after separate validation, revise both, or reject both and test a third structure. **Do not force a winner.**
+The research sequence is to test these layers in order, carrying forward one provisional result at each stage. Do not add multiple new layers to rescue a weak prototype.
 
-This dossier does not authorize a full build, select factions, approve ranked play, or lock the final ruleset. Keep `index.html` unchanged during this research phase.
+This dossier is an evaluation framework, not a ruleset. It does not authorize a full build, select factions, approve ranked play, or authorize changes to the legacy prototype. Keep \`index.html\` unchanged during this research phase.
 
-## 1. What the evidence already says
+The detailed paper-session procedure is in [Map-Native Paper Prototype Test Program](../../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md). The full candidate comparison and evidence labels are in [Strategic Control Models and Core-Loop Alternatives](../../research/VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md).
 
-### 1.1 The previous ROOST and TOLL screens are completed historical evidence
+## 1. Historical evidence and design boundaries
+
+### 1.1 Previous ROOST and TOLL screens
 
 The corrected 13 November 2026 automated lab summary is recorded in [Prototype Lab Results](../../research/PROTOTYPE_LAB_RESULTS.md).
 
-- **TOLL:** 2,000 bot matches were run across two tested rules models. Model A exhausted its seven-node board in every match, with a mean of 3.09 rounds. Model B avoided that early exhaustion but the aggressive archetype won 79.2% of appearances. Neither tested model passed the current P0 screen. Human comprehension and rematch measures were not tested by bots.
-- **ROOST:** 75 physics parameter cells and 13 dynamics-only candidates were screened. No tested cell produced a combined candidate passing the scoring-and-counterplay criteria. None passed the 24-token hotspot readability proxy, and zero of 78 full-match trials reached the proposed 20-boid banking target. Conservation and deterministic replay checks did pass in the tested runs.
+- **TOLL:** 2,000 bot matches across two tested models. Model A exhausted its seven-node board in every match, with a mean duration of 3.09 rounds. Model B avoided that early exhaustion but the aggressive archetype won 79.2% of its appearances. Neither tested model passed the P0 screen.
+- **ROOST:** 75 physics parameter cells and 13 dynamics-only candidates were screened. No tested cell produced a combined candidate passing scoring-and-counterplay criteria. None passed the 24-token hotspot readability proxy, and zero of 78 candidate-match checks reached the proposed banking target. Conservation and deterministic replay checks passed in the tested runs.
 
-These results reject the **tested configurations under their stated assumptions**, not every possible use of the ideas. They do not establish that all-pay allocation, simultaneous commitment, or flock simulation is universally bad. They do show that the old implementations should not be the active VORAVA build target without a materially different hypothesis and new evidence.
+These results concern the tested implementations and assumptions. They are not proof that every form of allocation, simultaneous orders, or swarm interaction is unusable. Bot results also do not establish human comprehension, perceived fairness, strategic enjoyment, or rematch motivation.
 
-The archived [ROOST/TOLL Prioritized Playtest Plan](../../research/ROOST_TOLL_PLAYTEST_PLAN.md) remains useful for understanding the prior experiments and their instruments. It is not the current implementation roadmap. The main research index also notes that the full lab bundle cannot currently be independently reconstructed from the main checkout; preserve that provenance limitation and do not claim the missing scripts and raw ledgers are runnable.
+The archived [ROOST/TOLL Prioritized Playtest Plan](../../research/ROOST_TOLL_PLAYTEST_PLAN.md) remains useful as historical concept research, not as the current implementation roadmap. The main research index records that the complete lab bundle cannot currently be independently reconstructed from the main checkout. Do not describe the missing scripts and raw ledgers as runnable.
 
 ### 1.2 Transfer principles, not old mechanics
 
 | Historical work | Potentially transferable hypothesis | Do not carry forward unchanged |
 |---|---|---|
-| Frontier Pact / legacy hex | Regional control, route connectivity, map selection, state-transition architecture | Fixed 5×5 board, passive income compounding, current troop/fort/depot/march rules, current AI and victory logic |
-| ROOST | Bounded commitments, opponent prediction, simultaneous reveal as one timing candidate, transparent causal feedback | Shared neutral flock, boid-force rules, stack/spread control, banking and attrition rules |
-| TOLL | Multi-front attention allocation, public action history, deliberate commitment | All-pay purse depletion, tested junction payout models, auction rules as the default contest |
+| Frontier Pact / legacy hex | Regional position, route connectivity, state-transition architecture, deterministic simulation patterns | Fixed 5×5 board, passive-income compounding, troop/fort/depot/march rules, current victory logic |
+| ROOST | Bounded commitments, opponent prediction, simultaneous reveal as one timing candidate, causal feedback | Shared neutral flock, boid-force rules, stack/spread control, banking and attrition |
+| TOLL | Multi-front attention allocation, public action history, meaningful commitment | All-pay purse depletion, tested junction payouts, auction rules as the default contest |
 | FRACTURE | Optional hidden information or scenario objectives, if later tests justify them | Hidden motives as a requirement for the first competitive ruleset |
-| Six-map atlas | Authored geography, crossings, passes, route choices, landmarks and distinct spatial pressures | Treating map art as a complete gameplay graph without explicit route data |
+| Six-map atlas | Authored geography, crossings, passes, route alternatives, landmarks, distinct spatial pressures | Treating map art as an authoritative gameplay graph without explicit topology |
 
-Do not quietly combine mechanics from different historical concepts. A hybrid is a new prototype and needs its own rules packet and tests.
+A hybrid is a new hypothesis. If any model combines region ownership, route pressure, objective scoring, hidden information, and simultaneous actions, isolate and test each component before claiming the combined system is better.
 
-## 2. The two active prototype hypotheses
+## 2. Stage 1 — compare what is contested
 
-### Prototype A — Route-Control Contest
+**Question:** Which strategic control model creates the richest, clearest, and most recoverable choices on the same map?
 
-Players receive a limited set of positional commitments and choose where to establish, reinforce, contest, or redirect access among strategic regions and routes. The test should isolate whether map topology and a small number of decisions are enough to create meaningful strategy without an auction economy.
+Compare three models:
 
-The rules packet must define:
-- what a commitment changes in the map state;
-- whether regions, edges, crossings, or objectives are the actual contest targets;
-- how many commitments are available and when they refresh;
-- any cost, opportunity cost, range, or eligibility rule;
-- what happens when both players target the same place;
-- what control grants and, just as importantly, what it does not grant;
-- how a player can answer a positional advantage;
-- how the match ends and how ties are handled.
+### Model A — Region control
 
-Do not assume ownership, influence, occupancy, armies, or resource production are required. They are unresolved choices.
+**What is contested:** named places or regions.
 
-### Prototype B — Simultaneous Route Orders
+Players seek to occupy, influence, claim, or otherwise control regions. Routes determine access, but the connection itself is not the primary object of contest.
 
-Players submit a bounded set of hidden strategic orders over the same map, reveal them together, and resolve them through a declared deterministic order. The test asks whether prediction and commitment create more interesting route contests than Prototype A without reintroducing ROOST's flock physics or TOLL's all-pay economy.
+Possible choices include:
+- which region to contest first;
+- whether to concentrate or spread effort;
+- whether the central region is worth the attention it attracts;
+- whether to concede a local position to preserve a stronger one elsewhere;
+- whether regional control changes access to other opportunities.
 
-The rules packet must define:
-- which orders may be submitted and whether they can be revised before lock-in;
-- what each player can observe before committing;
-- the commitment deadline or phase boundary;
-- how orders reveal and resolve;
-- what happens when orders conflict, targets change, or routes become unavailable;
-- whether all orders resolve from a common snapshot or a declared subphase order;
-- how a player can counter-position on the next decision;
-- what happens on timeout, disconnect, draw, and terminal state.
+**Strengths:** direct visual readability, intuitive place-based decisions, and a clear center-versus-flank test on The Long Wind.
 
-Simultaneous orders are only a hypothesis. A simpler sequential model may be clearer or fairer. The test should compare the timing model rather than presuppose its outcome.
+**Risks:** the model may become generic territory accumulation; a high-value central region may dominate; recurring benefits from territory may recreate snowballing.
 
-## 3. Hold the experiment constant
+**Hypothesis H-A:** region control can create sufficient strategic depth when value depends on topology, access, and counterplay rather than passive income or a simple majority threshold.
 
-Use the same underlying map, objective locations, starting seats, strategic vocabulary, and approximate decision budget for A and B wherever possible. Do not use a prettier map or more polished interface for the favored prototype.
+**Failure signals:** players select the same high-value region first regardless of opponent behavior; map topology has little effect on decisions; early regional advantage compounds automatically.
 
-The first baseline should be **The Long Wind**, because its open-field structure is intended to provide a comparatively clean spatial baseline. After the baseline test, challenge the surviving structure on one materially different map such as **The Threaded Isles** or **The Black Divide**. A ruleset that only works on one map is not yet a coherent VORAVA core.
+### Model B — Route control
 
-For each map, freeze and version:
-- strategic region IDs and geometry;
-- route-edge IDs, endpoints, passability, and any explicit route cost;
-- crossings, chokepoints, and alternate-path relationships;
-- objective locations and access conditions;
-- legal start slots and tested rotations or mirrors;
-- map variant and rules configuration;
-- the rendered-map version used by participants.
+**What is contested:** connections between places, such as crossings, passes, causeways, ramps, channels, and alternate paths.
 
-Rendered geography and gameplay topology must remain separate. A river, ridge, terrace, or visual crossing has no gameplay effect unless the map data explicitly represents it.
+Regions and objectives are anchors, but strategic tension comes from access, route commitment, route pressure, and the ability to rotate through the network.
 
-### Controlled variables
+Possible choices include:
+- which crossing to secure or threaten;
+- whether to use the shortest route or a less exposed alternative;
+- whether to preserve route redundancy or concentrate effort;
+- whether to bypass a contested pass;
+- whether a connection matters because it reaches an objective, enables rotation, or denies access.
 
-Hold constant where possible:
-- rules explanation time and facilitator script;
-- player count, team structure, and participant experience bands;
-- map version, objectives, and start-side rotation;
-- number of meaningful decisions offered during the test;
-- prototype material quality and feedback detail;
-- match time allowance and post-match interview;
-- observation and scoring method.
+**Strengths:** fits the geography of The Threaded Isles, The Divided Current, and The Black Divide; creates natural tests for bottlenecks, redundancy, and counter-routes.
 
-If A and B require different match cadence, document the difference rather than pretending it is controlled. Run the order of A/B tests in counterbalanced schedules to reduce fatigue and learning effects. Do not ask every participant to test both systems in a single long sitting.
+**Risks:** permanent control could cause lockout; too many equally important edges could create visual noise; route advantages may snowball if they grant recurring power.
 
-## 4. Research questions
+**Hypothesis H-B:** route access can make the authored geography strategically distinctive without requiring territory count to be the primary source of advantage.
 
-The comparison must answer these questions in order:
+**Failure signals:** players ignore alternate paths; every match becomes the same chokepoint fight; losing one route removes nearly all meaningful actions.
 
-1. **Comprehension:** Can a new player explain the objective, legal commitments, and basic resolution?
-2. **Agency:** Do different choices produce meaningfully different positions or future options?
-3. **Counterplay:** Can an opponent identify and execute a plausible response to a strong positional move?
-4. **Topology sensitivity:** Do different map structures create different plans without requiring unrelated map-specific rules?
-5. **Causal clarity:** Can both players explain why an order or commitment succeeded, failed, or changed the map?
-6. **Fairness:** Are start position, route distance, access, and objective timing comparable under tested rotations or mirrors?
-7. **Comeback agency:** After losing access to a key route or region, can a player still make consequential decisions?
-8. **Replayability:** Do repeated sessions produce different strategic plans, adaptation, and counter-strategies?
-9. **Production feasibility:** Can the rules be simulated, replayed, tested, and represented clearly in a browser without building unnecessary local-unit systems?
+### Model C — Objective-access contest
 
-A concept pitch is not evidence of a playable loop. A bot win rate is not evidence of human comprehension. A beautiful map is not evidence of strategic fairness.
+**What is contested:** objectives or scoring opportunities, with regions and routes determining access and ability to contest them.
 
-## 5. Stage A — rules and comprehension screening
+Permanent regional ownership may not be necessary. Players could contest access, presence, influence, timing, or temporary control around public objectives.
 
-Before a playable comparison, write one equivalent concept packet for A and B. Each packet must contain:
-- one-sentence premise and objective;
-- initial map and what each player knows;
-- the repeated decision cycle;
-- the complete legal action/commitment list;
-- costs, limits, and timing;
-- conflict and tie resolution;
-- scoring, victory, draw, and time limit;
-- two worked examples, including one contested route;
+Possible choices include:
+- which objective to pressure;
+- whether to preserve access to several objectives;
+- whether to deny a route to a high-value objective;
+- whether to feint toward one objective while preparing another;
+- how much to commit when the opponent can respond.
+
+**Strengths:** can create urgency without automatic territory-income compounding; gives maps focal points; may support recovery by shifting pressure.
+
+**Risks:** objectives can feel arbitrary; scoring may overshadow geography; rotating values may make players follow a timer rather than read an opponent.
+
+**Hypothesis H-C:** contested objectives can create competitive urgency while making route topology matter, without requiring permanent territory snowballing.
+
+**Failure signals:** the map becomes a decorative path to score markers; optimal play becomes repetitive objective rotation; results depend on arbitrary scoring cadence.
+
+### 2.1 Matched Stage 1 experiment
+
+Run all three control models on **the same frozen version of The Long Wind** first.
+
+Hold constant:
+- two-player format;
+- same map geometry, graph, objectives, and legal start slots;
+- same starting side and mirrored/rotated variants;
+- same public information;
+- same neutral introduction and rules-teach time;
+- same simple, fixed order protocol;
+- same test-session length and interview;
+- similar prototype materials and feedback quality.
+
+The exact actions and state effects must be specified separately for each control model, but the test must not introduce a new timing system, resource economy, hidden-information layer, or map gimmick for one model only.
+
+The Long Wind is a baseline because its open, multi-approach geography is intended to make control choices easier to observe. It is not assumed to be balanced or strategically solved.
+
+Do not compare a region-control test on Long Wind against a route-control test on Threaded Isles and call the difference a control-model result. That would confound the control object with map topology.
+
+### 2.2 Stage 1 outputs
+
+For each model, record:
+- ruleset and map version;
+- meaningful decisions and alternatives players identify;
+- which regions, routes, or objectives attract attention;
+- opponent responses and plan revisions;
+- expected versus actual outcomes;
+- loss explanations and plausible recovery paths;
+- seat and objective-access effects;
+- voluntary rematch choices;
+- unresolved rules and facilitator interventions.
+
+Advance a model only if it passes the hard gates in Section 9. If the evidence is mixed, revise one major variable and repeat the discriminating test. If all three fail, create a new control hypothesis rather than combining them by default.
+
+## 3. Stage 2 — compare when and how orders are submitted
+
+Only after Stage 1 produces a provisional control model should order timing be compared.
+
+Keep the same map, objective layout, legal action set, costs (if any), player count, information visibility, scoring assumptions, and starting-seat rotation. Change the order model, not the control model.
+
+### 3.1 Sequential orders
+
+Players act one at a time, and the next player can respond to the preceding action.
+
+**Potential benefits:** simple attribution, teachability, clear response and counter-response.
+
+**Risks:** first-player advantage, excessive reaction chains, downtime, or a match dominated by local tactical replies rather than broader planning.
+
+Test initiative order explicitly. Mirror or rotate first player, and determine whether turn order creates structural advantage.
+
+### 3.2 Simultaneous commitment and reveal
+
+Players submit actions privately during a planning phase. The game reveals and resolves them under explicit deterministic rules.
+
+**Potential benefits:** opponent prediction, commitment under uncertainty, fewer reactive action chains, and a clear plan/reveal/resolve rhythm.
+
+**Risks:** hidden orders can be hard to understand; simultaneous conflicts may feel arbitrary without clear previews; deadlines and missing-input rules are required; complex order entry may become a form-filling burden.
+
+The failed TOLL and ROOST experiments do not prove simultaneous play is inherently unsuitable. They do establish that copying their old mechanics without a distinct hypothesis is not justified.
+
+### 3.3 Real-time order submission
+
+Players submit commands while the game advances continuously or through discrete simulation ticks.
+
+**Potential benefits:** immediate agency, rapid rotations, dynamic pressure.
+
+**Risks:** input speed and latency may dominate strategic skill; browser lifecycle and network timing become more important; players may need high actions per minute even when that is not the intended skill.
+
+Real-time should be an optional third test only when evidence suggests the desired experience needs continuous timing. Do not choose it merely because the game runs in a browser or because "real-time strategy" is a familiar label.
+
+### 3.4 Stage 2 comparison measures
+
+Compare:
+- meaningful decision count and diversity;
+- time to first meaningful action;
+- invalid or misunderstood order rate;
+- player ability to predict resolution;
+- counterplay and response opportunities;
+- fairness by seat/initiative;
+- perceived pace, waiting, and fatigue;
+- explanation of match turning points;
+- voluntary rematch and what players would change.
+
+The Frozen Synapse postmortem is a useful practitioner case study for simultaneous planning and the interface cost of detailed orders. It is not evidence that VORAVA should copy that model. [Mode 7 Games, Postmortem: Frozen Synapse](https://www.gamedeveloper.com/audio/postmortem-mode-7-games-i-frozen-synapse-i-).
+
+## 4. Stage 3 — test economic pressure only if needed
+
+Do not begin with persistent passive income or an elaborate resource economy.
+
+First determine whether the control and order systems create meaningful choices without a resource layer. If players can take every action with no trade-off, test one constraint at a time:
+- a per-round action limit;
+- a limited commitment budget;
+- a small shared resource;
+- a cooldown or opportunity cost.
+
+The constraint must create a decision, not merely prevent players from playing. Measure:
+- choices forgone because of the constraint;
+- whether constrained actions still feel consequential;
+- whether the constraint favors early leaders;
+- whether the resource is understandable and predictable;
+- whether a player behind can still make meaningful choices.
+
+Do not add several resources or passive-income loops together. Each added economy changes the value of territory, objectives, routes, and timing, making earlier results harder to interpret.
+
+## 5. Stage 4 — introduce information restrictions one at a time
+
+Begin with a full-information baseline. Then test one information rule, such as:
+- simultaneous private orders with public reveal;
+- a limited private objective;
+- a specific hidden state that can be inferred through observable signals.
+
+Do not add hidden agendas, fog of war, scouting, bluffing, secret alliances, and deception all at once.
+
+The information layer should add a decision or a credible inference. It must not make outcomes unexplainable or cause players to lose because the rules concealed a decisive fact they had no reasonable way to infer.
+
+Record:
+- which information players used;
+- which information they misunderstood;
+- whether they formed and tested hypotheses;
+- whether a result felt surprising but explainable or simply arbitrary;
+- whether information asymmetry changed strategy rather than adding confusion.
+
+## 6. Map portability and cross-map stress testing
+
+After a provisional control model emerges on The Long Wind, test it on at least one structurally different map. Select the map based on the model's risk, not convenience.
+
+| Map | Structure | Main stress test |
+|---|---|---|
+| The Long Wind | Open, multi-approach space | Center vs flank; concentration vs rotation |
+| The Threaded Isles | Multiple landmasses and crossings | Route redundancy; bridge/crossing lockout |
+| The Divided Current | Branching and rejoining channels | Branch allocation and route switching |
+| The Black Divide | Barrier with several passes | Chokepoint pressure and viable bypasses |
+| The Still Mirror | Dense local corridors | Local route readability and cognitive load |
+| The Copper Steps | Terraces, ramps, and lateral access | Vertical access and lateral rotation |
+
+Recommended sequence:
+1. **Stage 1 control comparison:** all three control models use The Long Wind.
+2. **First portability check:** test the provisional winner on Threaded Isles or Black Divide, depending on its likely failure mode.
+3. **Second portability check:** test on Divided Current to expose branching/rejoining behavior.
+4. **Readability checks:** Still Mirror and Copper Steps should follow only after the rules work on two contrasting topologies.
+
+The six maps do not need to be fully polished or implemented for this research. Frozen graph overlays and paper maps are sufficient. Art must not imply a connection, terrain effect, or objective rule that the graph does not define.
+
+For each map, freeze and version region IDs, route edges, endpoints, passability, explicit costs, crossing metadata, objectives, start slots, map variants, and visual references. Rotate or mirror starts where the geometry supports it. Automated graph analysis is a screening tool, not proof of human fairness.
+
+## 7. Shared session and prototype requirements
+
+Use the detailed instructions in [Map-Native Paper Prototype Test Program](../../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md). At minimum, each candidate test must have:
+- a complete rules packet;
+- a defined objective and terminal condition;
+- legal actions and costs, if any;
+- explicit timing and conflict resolution;
+- a fixed map and start configuration;
+- one worked contested-state example;
 - one plausible opponent response;
-- one known exploit or unresolved risk;
-- a clear list of remaining unknowns.
+- known failure cases and unresolved assumptions;
+- a reproducible state/event log.
 
-Assign test order randomly or with a counterbalanced schedule. Give the same reading and explanation time to each packet. Then ask participants to explain the objective, identify legal actions, and predict the outcome of a prewritten simple state. Record misunderstandings before correcting them.
+The same neutral facilitator script, instruction time, material quality, and interview format should be used across comparable tests. Counterbalance test order. Do not make each participant test every model in one long session. Use independent sessions and rotate seats.
 
-This stage evaluates comprehension of the packet. It does not establish that the game is fun, balanced, or replayable.
+Separate concept comprehension from playable-loop quality. A player understanding the rules does not prove they enjoy playing. A player liking a pitch does not prove the game has strategic depth.
 
-## 6. Stage B — paper/greybox decision tests
+## 8. Evaluation rubric and confidence labels
 
-Paper prototypes are acceptable and often preferable. The purpose is to test the decision structure, not visual polish.
-
-A candidate is not ready for this stage until:
-- a third party can complete a match without inventing rules;
-- actions, costs, timing, and targets are defined;
-- conflict and tie resolution are explicit;
-- victory, draw, timeout, and disconnect behavior are defined for the test format;
-- every high-impact action has at least one plausible counterplay path;
-- the map graph and start positions are fixed and versioned;
-- a facilitator can explain every state change from a written rule;
-- there is a reproducible way to record decisions and outcomes.
-
-Run independent sessions, rotate starting positions, and record the exact rules/map version. A small pilot is for detecting ambiguity and obvious failure, not for making population-wide claims. Expand testing when results conflict or a candidate is close to a decision boundary.
-
-Separate bot simulation from human playtests. Use bots to search state space, detect repeated openings, expose disconnected positions, test deterministic resolution, and find exploit loops. Use human sessions to evaluate comprehension, perceived fairness, agency, strategic adaptation, and rematch choice.
-
-## 7. Evaluation rubric and confidence
-
-Rate each dimension from 1 to 5. Every score must include an observed example and a confidence label. Scores organize evidence; they do not turn a small qualitative pilot into statistical proof.
+Score each dimension from 1 to 5, with one observed example and a confidence label. The numbers structure discussion; they do not turn a small pilot into statistical proof.
 
 | Dimension | 1 — Serious weakness | 3 — Mixed / unresolved | 5 — Strong evidence |
 |---|---|---|---|
-| Comprehension | Players cannot explain goal or basic resolution. | Goal is understood; important actions need clarification. | New players independently explain objective, actions, and consequences. |
-| Meaningful agency | Decisions are forced or rarely change state. | Some decisions matter, but obvious choices remain. | Multiple consequential choices have visible trade-offs. |
-| Strategic diversity | One opening or route pattern dominates observed play. | Multiple plans appear, but one may be stronger. | Distinct plans remain viable and adapt to opponent behavior. |
-| Counterplay | Strong moves have no timely, understandable response. | Responses exist but are costly or narrow. | Opponents can identify and execute plausible responses. |
-| Map portability | Rules only work on one map or need bespoke exceptions. | A second map works after notable tuning. | The same core rules create different but fair spatial decisions across distinct maps. |
-| Fairness | Outcomes appear driven by seat or structural access. | Suspected differences need further repetitions. | Rotated/mirrored tests show no unexplained structural advantage in tested conditions. |
-| Outcome explanation | Players cannot explain key events. | Main turning point is understood; details remain unclear. | Both players can reconstruct important resolutions. |
-| Loss agency | Losing player sees no meaningful alternative. | A plausible alternative is identified but feels weak. | Losing player describes a credible different plan and voluntarily wants another match. |
+| Comprehension | Players cannot explain goal or basic resolution. | Goal is understood, but important actions need clarification. | New players independently explain objective, actions, and consequences. |
+| Meaningful agency | Decisions are forced or rarely change the state. | Some decisions matter, but obvious choices remain. | Multiple consequential decisions have visible trade-offs. |
+| Strategic diversity | One opening or control target dominates. | Multiple plans appear, but one may be stronger. | Distinct plans remain viable and adapt to opponent behavior. |
+| Counterplay | Strong moves have no timely, understandable response. | Responses exist but are costly or narrow. | Opponents identify and execute plausible responses. |
+| Map portability | Rules work on only one map or need bespoke exceptions. | Second map works after notable tuning. | Same core rules create different, fair spatial decisions across maps. |
+| Fairness | Outcomes appear driven by seat or structural access. | Suspected differences need more repetitions. | Rotated/mirrored tests show no unexplained structural advantage in tested conditions. |
+| Outcome explanation | Players cannot explain key events. | Main turning point is understood; details remain unclear. | Both players reconstruct important resolutions. |
+| Loss agency | Losing player sees no meaningful alternative. | A plausible alternative is identified but feels weak. | Losing player describes a credible alternative plan and voluntarily wants a rematch. |
 | Replayability | Repeated matches converge on one sequence. | Some variation exists but may be superficial. | Opponent choices and map topology create meaningful variation. |
-| Interaction fit | Players struggle with the controls or wait excessively. | Controls work but timing/UI needs revision. | Interaction supports the decision cadence and keeps critical information visible. |
-| Production feasibility | Rules cannot be specified or tested within realistic scope. | A feasible path exists but key risks remain. | Core can be simulated, secured, replayed, and maintained within explicit scope. |
+| Interaction fit | Players struggle with controls or wait excessively. | Controls work but timing/UI needs revision. | Interaction supports the decision cadence and keeps critical information visible. |
+| Production feasibility | Rules cannot be specified or tested within realistic scope. | Feasible path exists but key risks remain. | Core can be simulated, secured, replayed, and maintained within explicit scope. |
 
-Confidence labels:
+Confidence:
 - **High:** repeated across independent sessions and supported by multiple evidence types.
 - **Medium:** repeated pattern but limited sample, unresolved confound, or incomplete observation.
 - **Low:** one or two examples, facilitator impression, or preference without behavioral evidence.
 
 Do not average confidence away. A high score with low confidence is a lead, not validation.
 
-## 8. Metrics to define before a session
-
-For every numeric metric, state numerator, denominator, observation window, and limitations.
-
-| Measure | Operational definition | Does not prove |
-|---|---|---|
-| Objective teach-back | Participants accurately restating the objective ÷ participants tested. | Fun or strategic depth. |
-| Rule prediction | Correct predictions on prewritten map states ÷ questions answered. | That all states are understandable. |
-| Invalid-action rate | Invalid attempts ÷ all action attempts, with cause categories. | That every rejection is a design flaw. |
-| Route-choice diversity | Distinct meaningful route/region plans observed, grouped by map and version. | That all plans are equally strong. |
-| Counterplay recognition | Tested strong-move situations with a player-identified legal response ÷ situations tested. | That the response is sufficient in every state. |
-| Seat effect | Outcome and objective-access differences by seat across rotated/mirrored tests. | That all confounds are controlled. |
-| Loss alternative | Losing players identifying a plausible different plan ÷ losers interviewed. | That the alternative would have won. |
-| Voluntary rematch | Players independently choosing a rematch ÷ players offered one. | Long-term retention or satisfying loss experience. |
-| Commitment time | Time from decision prompt to submitted action, interpreted by action complexity and rule familiarity. | Quality of thought by itself. |
-
-Collect player explanations and observable behavior alongside the numeric measures. A single fairness complaint is a lead to investigate; a repeated, reproducible seat advantage with a plausible causal mechanism is stronger evidence.
-
-## 9. Hard gates before selecting a rules structure
+## 9. Hard gates before advancing a candidate
 
 A candidate cannot be selected because its average rubric score is high. Apply veto checks first:
 
 - **Rule completeness:** Can a third party run the match without inventing rules?
-- **Causal clarity:** Can players understand why commitments resolve as they do?
+- **Causal clarity:** Can players understand why actions resolve as they do?
 - **Counterplay:** Does every high-impact action have at least one plausible response?
-- **Agency:** Can a player who loses a key route still make consequential decisions?
-- **Map portability:** Does the same core ruleset work on a structurally different map without special-case rules?
-- **Fairness:** Are start slots, route access, objective reach, and map variants explicitly tested?
-- **Exploit resistance:** Are stalling, repeated denial, degenerate openings, tie abuse, and simultaneous-conflict cases specified for testing?
-- **Accessibility:** Does important state avoid relying on color alone or unnecessary rapid input?
-- **Responsible operation:** Does the system avoid requiring unnecessary personal data, coercive retention, or unsafe social features?
+- **Agency:** Can a player who loses a region, route, or objective still make consequential decisions?
+- **Map portability:** Does the same core model work on a structurally different map?
+- **Fairness:** Are start slots, objective reach, initiative, and map variants explicitly tested?
+- **Exploit resistance:** Are stalling, repeated denial, degenerate openings, tie abuse, and simultaneous-conflict cases specified?
+- **Accessibility:** Does important information avoid relying on color alone or unnecessary rapid input?
+- **Responsible operation:** Does the test avoid unnecessary personal data, coercive retention, or unsafe social features?
 
 A failed gate means revise, defer, or reject. It cannot be compensated by high scores elsewhere.
 
-## 10. Standard session procedure
+## 10. Metrics and interpretation
 
-1. Record the prototype, rule version, map ID/version, start slots, and session code.
-2. Read the same neutral introduction; do not recommend strategy.
-3. Run a short teach-back before the first decision.
-4. Let players make decisions without coaching. Clarify rules consistently when needed.
-5. Record commitments, delays, invalid actions, route changes, conflicts, and state transitions.
-6. Ask both players independently to explain one important decision and one opponent response.
-7. After the result, ask the winner and loser the same questions before group discussion.
-8. Offer a voluntary rematch choice; do not pressure participants to continue.
-9. Record facilitator interventions, missing rules, and technical interruptions.
+Define numerator, denominator, observation window, and limitations before collecting any numeric measure.
 
-Use anonymized participant codes. Participation should be voluntary. Do not collect names, school details, contact information, precise location, account credentials, or unrelated personal information. Follow applicable school, guardian, and venue rules for recruiting or testing minors. Do not record audio or video by default.
+| Measure | Operational definition | Does not prove |
+|---|---|---|
+| Objective teach-back | Participants who accurately restate objective ÷ participants tested. | Fun or depth. |
+| Rule prediction | Correct prewritten state predictions ÷ questions answered. | Every state is understandable. |
+| Invalid-action rate | Invalid attempts ÷ all attempted actions, with cause codes. | Every rejection is a design flaw. |
+| Control-target diversity | Distinct meaningful regions/routes/objectives pursued, grouped by rules version. | All targets or plans are equally strong. |
+| Plan revision | Number of documented strategy changes after opponent action. | That the new plan was optimal. |
+| Counterplay recognition | Tested strong-action states with a player-identified legal response ÷ states tested. | That the response is sufficient in every state. |
+| Seat/initiative effect | Outcome and objective-access differences by seat across rotated/mirrored tests. | All confounds are controlled. |
+| Loss alternative | Losing players identifying a plausible different plan ÷ losers interviewed. | The alternative would have won. |
+| Voluntary rematch | Players independently choosing a rematch ÷ players offered one. | Long-term retention or satisfying loss. |
+| Map readability error | Incorrect assumptions about connections, terrain, or objective access. | That every map is unusable. |
 
-## 11. Map validation sequence
+Collect player explanations and observable behavior alongside numeric results. One fairness complaint is a lead; a repeated, reproducible seat advantage with a plausible causal mechanism is stronger evidence.
 
-### First map — The Long Wind
+## 11. Participant safety, privacy, and recordkeeping
 
-Use a frozen version as the baseline. Measure:
-- reachable objectives from each start;
-- shortest-path cost to major objectives;
-- number of independent routes to important regions;
-- chokepoint exposure and alternate paths;
-- time or decision count until first meaningful contest;
-- objective access under mirrored or rotated starts;
-- whether players identify more than one credible approach.
+Participation must be voluntary. Use anonymized participant codes. Do not collect names, school details, contact information, precise location, account credentials, or unrelated personal information. Follow applicable school, guardian, and venue rules when recruiting minors. Do not record audio or video by default.
 
-### Second map — structurally different challenge
+Each session record should contain:
+- experiment ID and date;
+- control model and order model;
+- map ID/content version and start slots;
+- exact rules sheet version;
+- participant experience band using an anonymized code;
+- action/state event log;
+- facilitator clarifications and rule disputes;
+- time to first meaningful choice;
+- expected versus actual outcomes;
+- plan revisions and counterplay;
+- loss explanation and comeback opportunity;
+- voluntary rematch choice;
+- interpretation, limitations, and next decision.
 
-Use **The Threaded Isles** to test crossing networks and alternate links, or **The Black Divide** to test separated passes. Do not choose a second map that merely repeats The Long Wind's open geometry.
+Keep raw observations separate from interpretation. Record contradictory evidence and negative results.
 
-The purpose is not to rebalance every map separately. It is to test whether one coherent ruleset responds sensibly to different spatial structures. Any map-specific modifier must be explicit, justified, and tested as a new rules condition.
+## 12. Decision vocabulary and record
 
-Automated graph checks are useful screens, not complete proof of fairness. Human players can reveal strategic asymmetry that path lengths and symmetry scores miss.
+Use explicit outcomes:
 
-## 12. Legacy concepts: falsification lessons, not active build targets
+- **Advance:** no hard gate fails; repeatable meaningful choices and counterplay are visible; risks have bounded next tests.
+- **Iterate:** one specific, plausibly fixable weakness is identified; change one major variable and rerun.
+- **Defer:** the concept depends on unavailable technology or an unready map/sample.
+- **Reject:** a core failure persists after fair revision, or the premise requires an undesirable interaction.
+- **Inconclusive:** evidence is thin or contradictory; design a discriminating test rather than choosing by instinct.
+- **New hypothesis:** all current models fail or reveal an unmet player need.
 
-**Frontier Pact / legacy hex**
-- Does a positional gain automatically compound into passive income and more power?
-- Do routes create choices or merely add bookkeeping?
-- Can a player recover meaningful options after losing one connection?
-- Is the old board or timer driving decisions only because the prototype requires it?
+### Map-native design decision — [date and version]
 
-**ROOST**
-- Are hidden commitments understandable without flock physics?
-- Can players attribute the result to a specific order and predict the effect?
-- Are bounded commitments useful on a map graph without recreating the failed banking and attrition model?
-
-**TOLL**
-- Can multi-front allocation create attention trade-offs without all-pay purse depletion?
-- Does a denial strategy overwhelm the other player's route choices?
-- Do prior bot results suggest a problem with the tested economy rather than a universal problem with commitment?
-
-**FRACTURE**
-- Does hidden information improve route decisions, or only add social deduction?
-- Can the core map contest remain readable without hidden motives?
-- Does secrecy create counterplay or simply make outcomes harder to explain?
-
-Any future revival of one of these concepts is a new, versioned hypothesis. It must not bypass the current map-native comparison or inherit old numerical assumptions as approved rules.
-
-## 13. Immediate execution plan
-
-1. Freeze the strategic graph and baseline start slots for The Long Wind.
-2. Write complete matched rules packets for Prototype A and Prototype B without inventing mechanics merely to fill the document.
-3. Build a tiny paper/greybox scenario where both prototypes contest the same region, route, and objective.
-4. Review conflict, tie, timeout, and counterplay rules before inviting participants.
-5. Pilot both prototypes to identify ambiguity and missing rules; do not declare a winner from the pilot.
-6. Run repeated 1v1 human sessions with counterbalanced order and rotated starts.
-7. Use bot simulations for graph reachability, invariant checks, deterministic replay, and obvious exploit search.
-8. Test the stronger structure on Threaded Isles or Black Divide.
-9. Record a formal decision with supporting evidence, contradictory observations, strongest counterargument, and next falsification test.
-
-## 14. Decision record template
-
-### Map-native rules decision — [date and version]
-
-- **Decision:** Advance A / Advance B / Iterate / Defer / Reject both / Inconclusive / New hypothesis
-- **Rules versions compared:**
-- **Map versions and start slots:**
+- **Decision:** Advance / Iterate / Defer / Reject / Inconclusive / New hypothesis
+- **Stage:** Control model / Order model / Economic pressure / Information
+- **Candidate and rules version:**
+- **Map version and start slots:**
 - **Sessions and anonymized participant codes:**
 - **Hard gates passed or failed:**
 - **Evidence supporting the decision:**
 - **Evidence against the decision:**
-- **Seat/map effects and confounds:**
+- **Seat/map/initiative effects and confounds:**
 - **Largest unresolved uncertainty:**
 - **Strongest counterargument:**
 - **Next falsification test:**
 - **Approval owner and date:**
 
-**Current project decision:** the map-native direction is provisional, Prototype A and Prototype B remain unselected test structures, and the final ruleset remains open.
+**Current project decision:** no control model, timing model, economy, or information system is selected. Route control may be a promising hypothesis because of the authored map structures, but region control and objective access must remain live alternatives until matched tests provide evidence.
