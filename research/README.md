@@ -22,6 +22,7 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 - [Strategic Control Models and Core-Loop Alternatives](VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — the three control models (regions, routes, objective access) and separate order-timing models, with map fit, risks, hypotheses, and evidence limitations.
 - [Map-Native Paper Prototype Test Program](../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — operational paper-test procedure, map sequence, metrics, adversarial scripts, and decision records.
+- [Stage 1 fixed-versus-alternating initiative experiment](../playtesting/map-native/STAGE1_INITIATIVE_EXPERIMENT.md) — matched deterministic outcomes, transition counts, and limits.
 
 ## Engineering and game-design research
 

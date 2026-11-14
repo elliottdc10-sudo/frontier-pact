@@ -9,7 +9,7 @@
 
 ## 1. What was actually tested
 
-This document records a rules-completeness and structural-isomorphism audit. It is not a report of human sessions, bot tournament results, observed fun, win rates, or statistical evidence.
+This document records a rules-completeness and structural-isomorphism audit. It is not a report of human sessions, bot tournament results, observed fun, win rates, or statistical evidence. A separate [Stage 1 fixed-versus-alternating initiative report](STAGE1_INITIATIVE_EXPERIMENT.md) covers later deterministic bot screening without changing this audit's scope.
 
 The audit asks a prerequisite question: **Do the three candidate descriptions define different games clearly enough that a matched comparison could tell us something?**
 
@@ -222,7 +222,7 @@ A small pilot is for discovering rule defects and decision patterns, not for cla
 
 ### Evidence boundary
 
-The automated evidence consists of deterministic scripted tests against the Stage 1 engine. It is not an AI tournament, a human experiment, or a statistical balance study. Passing tests shows that the tested actions and state transitions execute consistently in the current engine. It does not establish strategic quality, player comprehension, fairness, or enjoyable competition.
+The automated evidence in this audit consists of deterministic scripted tests against the Stage 1 engine. Those tests are not a human experiment or a statistical balance study. A separate AI tournament is summarized in the linked initiative report; its bot outcomes also do not establish player comprehension, fairness, or enjoyable competition.
 
 ## 10. Updated packet readiness status
 
