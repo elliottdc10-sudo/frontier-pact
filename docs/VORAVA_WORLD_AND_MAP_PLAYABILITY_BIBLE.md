@@ -7,6 +7,8 @@
 
 > **A map is not a battlefield with a different background. It is a place with a history, a reason to matter, and a strategic character that players can learn.**
 
+**Planetary companion:** [VORAVA Planetary Atlas & World Systems Research Dossier](VORAVA_PLANETARY_ATLAS_DOSSIER.md) connects the existing two macro-regions, fourteen atlas identities, and six flagship maps into one proposed planetary geography, with astronomy, tectonics, climate, oceans, hydrology, ecology, and environmental systems. Numerical planet parameters and newly proposed placements remain working hypotheses until reviewed and validated.
+
 ## 0. How to use this bible
 
 This document establishes the world and map-production rules for VORAVA. It has three layers:
