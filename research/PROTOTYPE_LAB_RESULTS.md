@@ -22,7 +22,7 @@ Five archetypes were paired across all 25 pairings, with 40 seeds per pairing fo
 
 **Decision: no-go on both configurations.** Model A exhausts all seven objectives after about three rounds. Model B avoids permanent map depletion but the aggressor bot dominates the tested population. The dead-player result is only a simulation proxy; it does not measure perceived agency. First-action time and rules comprehension still need humans.
 
-Full report: [TOLL P0 Simulation Report](reports/TOLL_P0_SIMULATION_REPORT.md).
+TOLL report status: see [reports/README.md](reports/README.md); the available findings are summarized in this section.
 
 ## ROOST: 75 parameter cells, plus full-match follow-up
 
@@ -41,7 +41,7 @@ Full report: [TOLL P0 Simulation Report](reports/TOLL_P0_SIMULATION_REPORT.md).
 
 **Decision: do not advance to human PvP.** The 14 cells are preliminary low-sample physics screens, not playable parameter settings. The representative full-match test banked any boids in only one of eight runs (eight boids, below the 20-bank goal); the targeted candidate checks produced 24 ties with no banking, making policy balance inconclusive. The 24-token hotspot proxy also fails in every cell.
 
-Full report: [ROOST Physics Lab Report](reports/ROOST_PHYSICS_LAB_REPORT.md).
+ROOST report status: see [reports/README.md](reports/README.md); the available findings are summarized in this section.
 
 ## Corrections made to the lab code
 
@@ -61,4 +61,4 @@ These are deterministic bot and simulation tests. They are not human playtests, 
 
 ## Reproducibility bundle
 
-The complete ZIP archive and its extraction instructions are committed in [research/bundles/](bundles/README.md). It contains the scripts, tests, reports, console logs, JSON summaries, and raw CSV trial outputs. Extract at the repository root to restore `research/prototypes/`, `research/reports/`, and `research/results/prototype-labs/`.
+The earlier complete-ZIP link was stale. A single encoded fragment remains under `research/bundles/data/`, but it is not currently verified as a complete, extractable archive. Do not treat it as the scripts, tests, reports, console logs, JSON summaries, or raw CSV outputs. See [bundle preservation status](bundles/README.md).
