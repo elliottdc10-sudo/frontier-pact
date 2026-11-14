@@ -50,9 +50,12 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 - [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the historical playtest plan for the earlier separate concepts. Use it as archived concept research, not as the current implementation roadmap.
 - [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — corrected 13 November 2026 deterministic bot and simulation screening summary for the tested TOLL versions and ROOST physics parameter sweep.
 
-### Prototype lab artifact availability
+### Prototype lab artifacts and reproducibility status
 
-The current main-branch tree contains the Prototype Lab Results summary and one 10,000-character base64 segment named research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00. It does not contain the runnable research/prototypes directory, the raw CSV/JSON trial ledgers, a complete ZIP bundle, or the remaining bundle pieces/manifest needed to verify reconstruction. The single segment does not establish that a full bundle is present. Consequently, the recorded lab results cannot currently be independently reproduced from the main checkout. Preserve the report as historical evidence, but do not claim the supporting suite is runnable until the missing scripts, ledgers, and complete bundle are restored and verified.
+- [Prototype lab bundle status](bundles/README.md) — records which artifacts are present and the incomplete state of the encoded archive.
+- [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — the tracked summary of the earlier TOLL and ROOST screening results.
+
+The current checkout does not contain the prototype source tree, raw trial records, standalone TOLL/ROOST reports, or a complete ZIP archive. The one tracked base64 fragment is incomplete and cannot restore the paths described in older versions of this index. The documented screening results therefore are not independently reproducible from the current repository. Human first-action, comprehension, movement-prediction, loss-sentence, spectator, and rematch gates remain open.
 
 ## Original research preserved separately
 

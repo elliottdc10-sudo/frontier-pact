@@ -4,7 +4,7 @@
 import { createServer } from "vite";
 
 function parseArgs(args) {
-  const options = { seeds: 8, initiative: "fixed" };
+  const options = { seeds: 8, initiative: "fixed", compare: false, initiativeExplicit: false };
   for (let index = 0; index < args.length; index += 1) {
     const key = args[index];
     const value = args[index + 1];
@@ -15,15 +15,21 @@ function parseArgs(args) {
       }
       options.seeds = seeds;
       index += 1;
+    } else if (key === "--compare") {
+      options.compare = true;
     } else if (key === "--initiative") {
       if (!["fixed", "alternating"].includes(value)) {
         throw new Error("--initiative must be fixed or alternating.");
       }
       options.initiative = value;
+      options.initiativeExplicit = true;
       index += 1;
     } else {
       throw new Error("Unknown argument: " + key);
     }
+  }
+  if (options.compare && options.initiativeExplicit) {
+    throw new Error("--compare cannot be combined with --initiative.");
   }
   return options;
 }
@@ -40,7 +46,9 @@ async function main() {
 
   try {
     const tournament = await vite.ssrLoadModule("/src/stage1/tournament.ts");
-    const report = tournament.runStage1DiagnosticTournament(options.seeds, options.initiative);
+    const report = options.compare
+      ? tournament.runStage1InitiativeComparison(options.seeds)
+      : tournament.runStage1DiagnosticTournament(options.seeds, options.initiative);
     process.stdout.write(JSON.stringify(report, null, 2) + "\n");
   } finally {
     await vite.close();

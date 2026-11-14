@@ -5,64 +5,60 @@
 
 ## Decision summary
 
-Neither concept passes its full automated P0 screen. The corrected code fixes a no-neighbor cohesion bug, measures isolated boids rather than fragment count, alternates bot seats in full-match comparisons, and reconciles recorded trial counts with their metadata.
+Neither concept passes its full automated P0 screen. TOLL has structural problems in both documented rule interpretations. ROOST has preliminary split/stability cells, but objective banking is not occurring consistently enough to test full-match balance.
 
-- **TOLL Model A:** 1,000 matches. No 3+ round dead-player streaks under the code proxy and 2.009:1 spend/prize, but all matches exhausted the seven-node map and ended after 3.09 rounds on average.
-- **TOLL Model B:** 1,000 matches. No early map exhaustion, but the aggressive archetype won 79.2% of its appearances. Spend/score was 1.303:1.
-- **ROOST:** 75 main physics cells, 13 dynamics-only candidates, **zero combined gameplay candidates**, and zero full matches reaching the 20-bank objective across 12 reference plus 78 candidate-match checks. All 78 candidate checks conserved the 48-boid ledger.
-- **Stacking trade-off:** the softer settings preserve closer stack/spread competition but score nothing; stronger settings allow banking but let the stack policy dominate. There is no tested scoring-and-counterplay band.
+## TOLL: 2,000 bot matches
 
-## TOLL P0 scorecard
+Five archetypes were paired across all 25 pairings, with 40 seeds per pairing for each of two rule models.
 
-| P0 instrument | Model A | Model B |
+| Result | Model A: permanent one-time acquisition | Model B: recurring re-contestable control |
 |---|---:|---:|
-| 3+ consecutive dead-player rounds | 0% of matches | 0% of matches |
-| Chips spent / score paid | 2.009:1 | 1.303:1 |
-| Player-rounds spending ≤20% purse | 33.8% | 23.7% |
-| Player-rounds spending ≥50% purse | 21.8% | 25.1% |
-| Mean match length | 3.09 rounds | 5.62 rounds |
-| Early full-board exhaustion | 100.0% | 0.0% |
-| Aggressor strategy win share | 63.0% | 79.2% |
+| Matches | 1,000 | 1,000 |
+| Mean match length | 3.09 rounds | 5.619 rounds |
+| Full-board exhaustion before round 12 | 100% | 0% |
+| 3+ round dead-player streaks | 0 matches | 0 matches |
+| Spend / prize or score | 2.009:1 | 1.303:1 |
+| Aggressor strategy win share | 63.0% | 79.25% |
 
-The dead-player measure is a heuristic based on purse below two chips and no meaningful one-chip target under a previous-opponent-bid proxy. It is not a human-agency measure. First-action time and the three-round rules-comprehension gate were not measured.
+**Decision: no-go on both configurations.** Model A exhausts all seven objectives after about three rounds. Model B avoids permanent map depletion but the aggressor bot dominates the tested population. The dead-player result is only a simulation proxy; it does not measure perceived agency. First-action time and rules comprehension still need humans.
 
-**TOLL decision:** no-go on both current configurations. Model A's objective supply/end structure fails. Model B's aggressive-policy advantage needs repair. Keep the models separate and rerun after formal rules edits.
+**Detailed report availability:** The standalone TOLL report and its source files are absent from this checkout. This file is the available results summary; see [bundle status](bundles/README.md).
 
-## ROOST P0 scorecard
+## ROOST: 75 parameter cells, plus full-match follow-up
 
-| Test | Result | Status |
-|---|---|---|
-| Split without dissolution | 13/75 dynamics cells | Intermediate pass only |
-| 24-token hotspot readability proxy | 0/75 cells | Fail |
-| Full-match checks | 12 reference + 78 candidate trials | Completed |
-| 20-bank wins in those checks | 0 | Fail / not demonstrated |
-| Combined gameplay candidates | 0/13 dynamics cells | Fail |
-| Candidate-match conservation | 78/78 | Pass |
-| Deterministic replay | 5/5 identical hashes | Pass for tested local build |
-| Human prediction accuracy | Not measured | Requires moderated sessions |
+| Result | Outcome |
+|---|---:|
+| Parameter cells | 75 |
+| Preliminary split/stability candidates | 14 |
+| 24-token hotspot readability candidates | 0 |
+| One-reveal stack/spread bot trials | 450 |
+| One-reveal trials with any banked boids | 0 |
+| Ahead-of-motion Lure momentum trials won | 90/90 |
+| Deterministic replay checks | 5/5 identical |
+| Representative full-match ledgers conserved | 8/8 |
+| Representative full matches reaching 20 banked | 0/8 |
+| Targeted candidate full matches | 24, all no-score ties |
 
-### Stacking response exposes the conflict
+**Decision: do not advance to human PvP.** The 14 cells are preliminary low-sample physics screens, not playable parameter settings. The representative full-match test banked any boids in only one of eight runs (eight boids, below the 20-bank goal); the targeted candidate checks produced 24 ties with no banking, making policy balance inconclusive. The 24-token hotspot proxy also fails in every cell.
 
-At cohesion 1.80 and Scare 8.0, nine stacking exponents were tested. At exponent 0.82, stack/spread won 12–8 and the six full matches banked zero. At 0.83, the result was 14–6 with zero banking. At 0.84, stack won 18–2 and banking began, but the spread policy was already dominated. At 0.95, five of six full matches reached 20 banked, but stack won all 20 one-reveal control trials. No setting passed the combined gate.
+**Detailed report availability:** The standalone ROOST report and its source files are absent from this checkout. This file is the available results summary; see [bundle status](bundles/README.md).
 
-## Scope and limitations
+## Corrections made to the lab code
 
-- TOLL is an automated deterministic bot tournament, not a human paper session. Model A and Model B remain separate assumptions because the original rules contain unresolved contradictions.
-- ROOST uses a provisional force model, falloff, stack response, nest geometry, banking rule, and attrition selection to make simulation possible. It is not canonical gameplay code.
-- The current ROOST control battery uses only stack and spread policies. Results do not establish how a diverse human population will play.
-- The 24-token overlap statistic is a geometric proxy, not screenshot- or user-tested UI evidence.
-- First-action time, rules comprehension, human prediction, loss attribution, spectator understanding, and voluntary rematch rates remain pending.
-- These are screening experiments, not proof of fun, balance, or commercial viability.
+The reproducible source fixes several issues discovered during review:
 
-## Reproduction
+1. Isolated boids no longer receive a false cohesion/alignment target at arena origin `(0, 0)` when their neighborhood is empty.
+2. Nest capture is checked along each movement segment during the reveal, so a boid crossing a nest between frame endpoints is not missed.
+3. ROOST conservation checks accumulate across round boundaries.
+4. TOLL's one-chip “meaningful option” proxy uses the opponent's previous revealed bids, not its current hidden allocation.
+5. Candidate full-match checks distinguish no-score deadlocks from actual policy-balance passes.
 
-This is a historical result summary, not a runnable experiment package. The current repository snapshot contains this report and one incomplete base64 segment at `research/bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00`. It does not contain the runnable `research/prototypes/` tree, raw CSV/JSON records, standalone lab reports, a complete ZIP archive, or the remaining bundle pieces and manifest required to reconstruct it. The reported results therefore cannot be independently reproduced from the checked-in materials.
+The earlier lab summary recorded eight passing unit tests and successful Python compilation, but the corresponding tests, source, and run instructions are not present in this checkout. See [bundle status](bundles/README.md).
 
-Run commands from the bundle root; see the bundle README for Python requirements and exact commands.
+## Evidence boundary
 
-Expected artifact paths cited by the original lab report, but not present in this repository snapshot:
-- `prototypes/TOLL_P0_SIMULATION_REPORT.md`
-- `prototypes/ROOST_PHYSICS_LAB_REPORT.md`
-- `prototypes/results/toll/toll_archetype_tournament.csv`
-- `prototypes/results/roost/roost_candidate_full_matches.csv`
-- `prototypes/results/roost/roost_stack_bank_tradeoff.csv`
+These are deterministic bot and simulation tests. They are not human playtests, production game builds, or evidence of commercial novelty. TOLL's ownership/payout models remain separate. ROOST's force law, falloff, stack exponent, nest behavior and attrition target selection are explicit baseline assumptions used to make an underspecified proposal executable. No human prediction, rules-comprehension, first-action, loss-sentence, spectator, or rematch gate has passed.
+
+## Reproducibility status
+
+The only tracked archive material is the 10,000-character first base64 fragment at [VORAVA_P0_LABS_BUNDLE.b64.00](bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00). It does not decode into a complete ZIP. The archive's remaining pieces, extraction instructions, prototype source, standalone reports, and raw CSV records are absent from this checkout. These results are available as a written summary only and should not be described as independently reproduced until the missing artifacts are restored; see [bundle status](bundles/README.md).
