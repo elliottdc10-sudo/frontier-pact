@@ -10,7 +10,7 @@ VORAVA is moving toward a **map-native competitive strategy game**. The authored
 
 The six-map library is the central spatial foundation. The old 5×5 hex browser game is a legacy prototype and implementation reference, not the final board or ruleset. The finished game is expected to change its gameplay substantially and use the authored maps as functional play spaces.
 
-This is a **provisional design direction**, not an approved final rules specification. The timing model, movement model, actions, economy, objectives, combat, scoring, and victory conditions remain unresolved.
+This is a **provisional design direction**, not an approved final rules specification. The current first gameplay hypothesis is a compact 1v1 territory strategy loop with expansion, economic development, fortification, and several distinct attack patterns. Timing, exact combat, progression, scoring, and victory conditions still require paper testing.
 
 Start with:
 - [Unified Gameplay Direction](docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — how the prototypes and map library are consolidated into one research direction.
@@ -65,6 +65,7 @@ The six maps are authored design briefs. They are not yet implemented or ranked-
 ## Project operating system
 
 - [Agent and Contributor Instructions](AGENTS.md) — shared context and workflow for coding agents and contributors.
+- [Territorial Command Core](docs/COMPETITIVE_CONQUEST_CORE.md) — the current 1v1 paper-prototype hypothesis: expand, develop, fortify, and choose among distinct attack patterns.
 - [Gameplay Decision Log](docs/GAMEPLAY_DECISION_LOG.md) — established directions, hypotheses, and open rules.
 - [Gameplay Specification](docs/GAMEPLAY_SPEC.md) — formal rules framework; unresolved mechanics remain TBD.
 - [Build Roadmap](docs/BUILD_ROADMAP.md) — phased architecture for the simulation core, replay, AI agents, balance lab, multiplayer, maps, and production.
