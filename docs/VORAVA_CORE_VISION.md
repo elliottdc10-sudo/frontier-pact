@@ -6,6 +6,8 @@
 
 > **VORAVA is a competitive strategy game about shaping a living world. Players expand across a richly detailed planet, compete for land and resources, attack and defend rival holdings, build fortifications and infrastructure, and adapt as natural events change the value and accessibility of the land. The map is the game board, not a background image. Players can zoom seamlessly from a planetary view into regions and down to detailed local terrain, with each scale revealing more useful information and interaction.**
 
+**Planet-scale companion:** [VORAVA Planetary Atlas & World Systems Research Dossier](VORAVA_PLANETARY_ATLAS_DOSSIER.md) develops the whole-planet geography, astronomy, climate, oceans, regions, ecology, natural systems, and semantic zoom architecture that this core vision depends on.
+
 ## 1. The core fantasy and competitive promise
 
 VORAVA should feel like a world that is worth exploring, competing over, and learning. It is not a static grid with colored ownership pasted over it. The geography has identity and consequences: highlands, basins, rivers, forests, coastlines, passes, resource fields, settlements, and other landmarks should create different opportunities.
