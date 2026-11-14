@@ -1,5 +1,7 @@
 # VORAVA — Competitive Gameplay Redesign
 
+> **Direction update — 13 November 2026:** The shared-object relay recommendation below is retained as a record of the earlier comparison, but it is no longer the assumed first prototype. The user-directed living-world territorial strategy in [VORAVA Core Vision](VORAVA_CORE_VISION.md) now takes priority: a zoomable planetary map, expansion, land and resource contests, attacks and defense, fortification, and forecastable natural events. Do not combine the relay and territorial systems by default. Treat them as distinct game-loop hypotheses and test the living-world direction first.
+
 **Prepared:** 13 November 2026  
 **Status:** Exploratory design brief; no core rules approved  
 **Purpose:** Replace the current abstract control-model direction with a more competitive, understandable, opponent-driven game concept.
