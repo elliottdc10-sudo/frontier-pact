@@ -4,6 +4,13 @@
 **Date:** 13 November 2026  
 **Decision scope:** The strategic foundation and technical representation of the future game. This document does not approve final match rules or authorize changes to the legacy prototype.
 
+## Update — current competitive gameplay hypothesis (13 November 2026)
+
+The previous Stage 1 region-control, route-control, and objective-access experiments are retained as research artifacts. They are no longer the leading final-game candidates. The first gameplay hypothesis now to test is a compact 1v1 territorial strategy game built around **expansion, economic development, fortification, and multiple distinct attack patterns**. See [Territorial Command Core](COMPETITIVE_CONQUEST_CORE.md) for the first paper rules, costs, counters, worked examples, and falsification tests.
+
+This direction is still a hypothesis. Do not build production gameplay code until independent rules review and paper sessions show that players understand the objective, have meaningful build-versus-attack decisions, can answer strong plays, and want to play again. The order/timing model and the final rules remain open.
+
+
 ## 1. Product direction
 
 VORAVA should become a **competitive strategy game in which geography creates the decisions**.
@@ -12,7 +19,7 @@ The six authored maps are not future skins for the current hex demo. They are th
 
 The working strategic question is:
 
-> **Which regions, routes, and crossings should I control or threaten, and how do I keep options open when my opponent contests them?**
+> **Where should I expand, develop, fortify, or attack, and how do I keep options open when my opponent pressures another front?**
 
 The game should have one coherent core ruleset across the map library. The maps should differ because their spatial structure creates different strategic pressures, not because each map adds its own collection of unrelated mechanics.
 
