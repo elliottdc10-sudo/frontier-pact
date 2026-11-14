@@ -14,6 +14,7 @@ This is a **user-directed core vision and active research direction**, not an ap
 
 Start with:
 - [VORAVA Core Vision](docs/VORAVA_CORE_VISION.md) — the central product thesis and research direction for the living-world competitive game.
+- [Planetary Atlas & World Systems Dossier](docs/VORAVA_PLANETARY_ATLAS_DOSSIER.md) — the master planet design, proposed astronomical model, tectonics, global geography, climate, oceans, hydrology, fourteen atlas identities, six flagship maps, ecology, natural events, and zoomable atlas architecture.
 - [Unified Gameplay Direction](docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — how the prototypes and map library are consolidated into one research direction.
 - [Map-Native Convergence Research](research/VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — evidence, candidate mechanics, map topology, validation methods, and limitations.
 - [Legacy Prototype v1 Audit](docs/LEGACY_PROTOTYPE_AUDIT.md) — what the existing 5×5 hex browser prototype actually implements, and what is absent or suspect.
