@@ -1,18 +1,16 @@
 # VORAVA — Unified Gameplay Direction
 
-**Status:** Provisional map and architecture framework; active gameplay direction is tracked in [Competitive Gameplay Redesign](COMPETITIVE_GAMEPLAY_REDESIGN.md).  
+**Status:** Provisional map and architecture framework; the current product thesis is in [VORAVA Core Vision](VORAVA_CORE_VISION.md). The earlier [Competitive Gameplay Redesign](COMPETITIVE_GAMEPLAY_REDESIGN.md) contains historical alternatives and a superseded relay-first recommendation.  
 **Date:** 13 November 2026  
 **Decision scope:** The strategic foundation and technical representation of the future game. This document does not approve final match rules or authorize changes to the legacy prototype.
 
 ## 1. Product direction
 
-VORAVA should become a **skill-based competitive strategy game in which players outmaneuver one another across distinctive geography**.
+VORAVA should become a **skill-based living-world strategy game in which players compete to shape a richly detailed planet**. Players should expand across land, contest resources, attack and defend rival holdings, build fortifications and infrastructure, and adapt to natural events.
 
-The six authored maps remain important strategic spaces, not skins. However, the game is no longer assumed to revolve around persistent region ownership, route influence, or fixed-objective access. The central design question is now:
+The map is not a backdrop. It is the main game interface and strategic space: a continuous atlas that reveals more useful geography and gameplay detail as the player zooms from the planetary view into regions and local terrain.
 
-> **How does a player create a scoring opportunity, read the opponent's likely response, and execute a better plan across the map?**
-
-The active concept comparison and current first prototype priority are in [Competitive Gameplay Redesign](COMPETITIVE_GAMEPLAY_REDESIGN.md).
+The user-directed product thesis and system-level design constraints are in [VORAVA Core Vision](VORAVA_CORE_VISION.md). The earlier relay, formation-breakthrough, and route-contract comparison remains in [Competitive Gameplay Redesign](COMPETITIVE_GAMEPLAY_REDESIGN.md), but the relay-first recommendation is superseded for now.
 
 The game should have one coherent core ruleset across the map library. The maps should differ because their spatial structure creates different strategic pressures, not because each map adds its own collection of unrelated mechanics.
 
@@ -72,11 +70,11 @@ This is the macro-level rules model. It defines meaningful locations and the con
 
 This layer is the core candidate for map control, access, route choice, objective reach, and network pressure.
 
-**Layer C — Optional local movement**
+**Layer C — Nested local geography and optional local movement**
 
-If the final rules require individual units to navigate open terrain, use a local navigation mesh, hex grid, tile grid, waypoint network, or other appropriate movement representation. It should be independent of the macro strategic map.
+The map should support more detailed geometry as the camera zooms in: subregions, paths, resource sites, settlement footprints, structures, local terrain features, and other inspectable elements. These features must remain attached to the same stable world coordinates and parent-region identity.
 
-Do not build Layer C until the game’s unit and movement model are chosen. A local grid is not needed merely to make the strategic graph function.
+If the final rules require individual entities to navigate open terrain, use a local navigation mesh, grid, waypoint network, or other appropriate movement representation. It should remain independent of the macro territorial model. Do not assume every visible detail is a separate actionable game object.
 
 ### 3.2 Candidate map data contract
 
@@ -122,9 +120,9 @@ Use this as the shared prototype scaffold:
 4. **Resolve:** apply the chosen rules in a clear and reproducible order. The result must be understandable from the map and the orders that produced it.
 5. **Reassess:** update the map state and choose a new plan.
 
-The timing model is deliberately unresolved. Test simultaneous hidden commitment and reveal against sequential or real-time orders. Do not adopt simultaneous planning only because ROOST and TOLL used it.
+The timing model is deliberately unresolved. Test sequential, simultaneous commitment/reveal, and real-time orders only where each creates a distinct and testable competitive experience.
 
-The action verbs are also placeholders. Do not assume the final game needs armies, influence tokens, claims, buildings, or a particular resource until testing identifies what creates meaningful counterplay.
+The action verbs are also placeholders. The current vision includes expansion, resource gathering, attack, defense, fortification, and response to environmental events, but their exact costs, timing, entities, and resolution rules remain open until tested.
 
 ## 5. Core design constraints
 
