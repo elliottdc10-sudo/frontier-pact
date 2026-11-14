@@ -22,7 +22,7 @@ Five archetypes were paired across all 25 pairings, with 40 seeds per pairing fo
 
 **Decision: no-go on both configurations.** Model A exhausts all seven objectives after about three rounds. Model B avoids permanent map depletion but the aggressor bot dominates the tested population. The dead-player result is only a simulation proxy; it does not measure perceived agency. First-action time and rules comprehension still need humans.
 
-Full report: [TOLL P0 Simulation Report](reports/TOLL_P0_SIMULATION_REPORT.md).
+**Detailed report availability:** The standalone TOLL report and its source files are absent from this checkout. This file is the available results summary; see [bundle status](bundles/README.md).
 
 ## ROOST: 75 parameter cells, plus full-match follow-up
 
@@ -41,7 +41,7 @@ Full report: [TOLL P0 Simulation Report](reports/TOLL_P0_SIMULATION_REPORT.md).
 
 **Decision: do not advance to human PvP.** The 14 cells are preliminary low-sample physics screens, not playable parameter settings. The representative full-match test banked any boids in only one of eight runs (eight boids, below the 20-bank goal); the targeted candidate checks produced 24 ties with no banking, making policy balance inconclusive. The 24-token hotspot proxy also fails in every cell.
 
-Full report: [ROOST Physics Lab Report](reports/ROOST_PHYSICS_LAB_REPORT.md).
+**Detailed report availability:** The standalone ROOST report and its source files are absent from this checkout. This file is the available results summary; see [bundle status](bundles/README.md).
 
 ## Corrections made to the lab code
 
@@ -53,12 +53,12 @@ The reproducible source fixes several issues discovered during review:
 4. TOLL's one-chip “meaningful option” proxy uses the opponent's previous revealed bids, not its current hidden allocation.
 5. Candidate full-match checks distinguish no-score deadlocks from actual policy-balance passes.
 
-Eight unit tests pass and all Python files compile. See [prototype source and run instructions](prototypes/README.md).
+The earlier lab summary recorded eight passing unit tests and successful Python compilation, but the corresponding tests, source, and run instructions are not present in this checkout. See [bundle status](bundles/README.md).
 
 ## Evidence boundary
 
 These are deterministic bot and simulation tests. They are not human playtests, production game builds, or evidence of commercial novelty. TOLL's ownership/payout models remain separate. ROOST's force law, falloff, stack exponent, nest behavior and attrition target selection are explicit baseline assumptions used to make an underspecified proposal executable. No human prediction, rules-comprehension, first-action, loss-sentence, spectator, or rematch gate has passed.
 
-## Reproducibility bundle
+## Reproducibility status
 
-The complete ZIP archive and its extraction instructions are committed in [research/bundles/](bundles/README.md). It contains the scripts, tests, reports, console logs, JSON summaries, and raw CSV trial outputs. Extract at the repository root to restore `research/prototypes/`, `research/reports/`, and `research/results/prototype-labs/`.
+The only tracked archive material is the 10,000-character first base64 fragment at [VORAVA_P0_LABS_BUNDLE.b64.00](bundles/data/VORAVA_P0_LABS_BUNDLE.b64.00). It does not decode into a complete ZIP. The archive's remaining pieces, extraction instructions, prototype source, standalone reports, and raw CSV records are absent from this checkout. These results are available as a written summary only and should not be described as independently reproduced until the missing artifacts are restored; see [bundle status](bundles/README.md).

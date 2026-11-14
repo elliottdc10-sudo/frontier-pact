@@ -22,6 +22,7 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 - [Strategic Control Models and Core-Loop Alternatives](VORAVA_CORE_LOOP_ALTERNATIVES_RESEARCH.md) — the three control models (regions, routes, objective access) and separate order-timing models, with map fit, risks, hypotheses, and evidence limitations.
 - [Map-Native Paper Prototype Test Program](../playtesting/map-native/MAP_NATIVE_PAPER_TEST_PROGRAM.md) — operational paper-test procedure, map sequence, metrics, adversarial scripts, and decision records.
+- [Stage 1 fixed-versus-alternating initiative experiment](../playtesting/map-native/STAGE1_INITIATIVE_EXPERIMENT.md) — matched deterministic outcomes, transition counts, and limits.
 
 ## Engineering and game-design research
 
@@ -50,15 +51,12 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 - [ROOST/TOLL Prioritized Playtest Plan](ROOST_TOLL_PLAYTEST_PLAN.md) — the historical playtest plan for the earlier separate concepts. Use it as archived concept research, not as the current implementation roadmap.
 - [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — corrected 13 November 2026 deterministic bot and simulation screening summary for the tested TOLL versions and ROOST physics parameter sweep.
 
-### Prototype lab artifacts and reproducibility
+### Prototype lab artifacts and reproducibility status
 
-- [Complete TOLL/ROOST reproducible bundle](bundles/VORAVA_P0_LABS_REPRODUCIBLE_BUNDLE.zip) — source simulators, candidate-check runner, regression tests, detailed reports, raw CSV trial data, aggregate JSON summaries, and console logs.
-- [Bundle extraction/readme](bundles/README.md) — file inventory and restore instructions.
-- [Prototype run instructions](prototypes/README.md) — Python/NumPy setup, exact reproduction commands, and evidence limitations.
-- [TOLL P0 simulation report](reports/TOLL_P0_SIMULATION_REPORT.md) and [ROOST physics lab report](reports/ROOST_PHYSICS_LAB_REPORT.md) — full test methods, P0 disposition, assumptions, and next experiments.
-- [Prototype lab results summary](PROTOTYPE_LAB_RESULTS.md) — concise comparative scorecard.
+- [Prototype lab bundle status](bundles/README.md) — records which artifacts are present and the incomplete state of the encoded archive.
+- [Prototype Lab Results](PROTOTYPE_LAB_RESULTS.md) — the tracked summary of the earlier TOLL and ROOST screening results.
 
-The raw trial records are part of the committed ZIP archive under `research/results/prototype-labs/`. The same bundle includes editable copies of the scripts, tests, and reports under `research/prototypes/` and `research/reports/`. Extracting it at the repository root restores these paths. These are automated bot/simulation results; human first-action, comprehension, movement-prediction, loss-sentence, spectator, and rematch gates remain open.
+The current checkout does not contain the prototype source tree, raw trial records, standalone TOLL/ROOST reports, or a complete ZIP archive. The one tracked base64 fragment is incomplete and cannot restore the paths described in older versions of this index. The documented screening results therefore are not independently reproducible from the current repository. Human first-action, comprehension, movement-prediction, loss-sentence, spectator, and rematch gates remain open.
 
 ## Original research preserved separately
 
