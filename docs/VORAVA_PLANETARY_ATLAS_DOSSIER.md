@@ -2104,7 +2104,7 @@ The following sources support the physical systems used in this dossier. They ar
 
 11. [USGS — Understanding Plate Motions](https://pubs.usgs.gov/gip/dynamic/understanding.html). Describes divergent, convergent, and transform boundaries; subduction; volcanic island arcs; rifts; and continental collision. **Design translation:** the Shattered Crown, Black Divide, and inland basins should emerge from connected tectonic histories.
 12. [USGS — This Dynamic Earth](https://pubs.usgs.gov/gip/dynamic/). A general reference for plate tectonics and the geological processes that shape continents and ocean basins. **Design translation:** use tectonic structure as the basis for the planet's large-scale silhouette.
-13. [USGS — Lava Flows](https://www.nps.gov/subjects/volcanoes/lava-flows.htm). Describes the behavior and landform signatures of different lava flows. **Design translation:** the Copper Steps should be built from ancient flow layers and erosion, not constant active lava.
+13. [National Park Service — Lava Flows](https://www.nps.gov/subjects/volcanoes/lava-flows.htm). Describes the behavior and landform signatures of different lava flows. **Design translation:** the Copper Steps should be built from ancient flow layers and erosion, not constant active lava.
 14. [USGS — Descriptive Model of Basaltic Copper](https://pubs.usgs.gov/bul/b1693/html/bull1bcl.htm). Describes geological settings in which copper can occur in basaltic volcanic sequences. **Design translation:** local copper seams can be tied to specific flow-top breccias, fractures, and hydrothermal histories rather than painted uniformly across basalt.
 
 ## 59. Rivers, wetlands, salt basins, and groundwater
@@ -2114,7 +2114,7 @@ The following sources support the physical systems used in this dossier. They ar
 17. [USGS — Our Dynamic Desert: Playas](https://pubs.usgs.gov/of/2004/1007/playas.html). Describes closed-basin playas, ephemeral lakes, seasonal flooding, groundwater springs, evaporation, and salt crusts. **Design translation:** Whitepan should be a closed basin with temporary surface water and mineral accumulation.
 18. [USGS — Hydrogeologic Processes in Saline Systems](https://www.usgs.gov/publications/hydrogeologic-processes-saline-systems-playas-sabkhas-and-saline-lakes). Explains water and solute balances in playas, sabkhas, and saline lakes. **Design translation:** mineral crusts and brines should follow the basin's water balance.
 19. [USGS Circular 1139 — Interaction of Ground Water and Surface Water in Different Landscapes](https://pubs.usgs.gov/circ/circ1139/report.pdf). Discusses groundwater/surface-water exchanges in river valleys, wetlands, and karst landscapes. **Design translation:** Mirrorfen, Shardstone, and Vesper river valleys should be connected through plausible groundwater behavior.
-20. [USGS — Arid and Semi-arid Region Landforms](https://www.nps.gov/subjects/geology/arid-landforms.htm). Describes wind and water erosion in dry landscapes. **Design translation:** the Long Wind and Whitepan should still contain drainage, erosion, and alluvial features even though they are dry.
+20. [National Park Service — Arid and Semi-arid Region Landforms](https://www.nps.gov/subjects/geology/arid-landforms.htm). Describes wind and water erosion in dry landscapes. **Design translation:** the Long Wind and Whitepan should still contain drainage, erosion, and alluvial features even though they are dry.
 
 ## 60. Satellite dynamics and tides
 
