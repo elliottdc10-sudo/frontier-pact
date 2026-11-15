@@ -1,0 +1,96 @@
+{
+  "A": {
+    "matches": 1000,
+    "decisive_match_share": 1.0,
+    "dead_3plus_match_share": 0.0,
+    "early_map_exhaustion_share": 1.0,
+    "mean_rounds": 3.09,
+    "mean_spend_to_prize_ratio": 2.009137790645074,
+    "hoard_share_of_player_rounds": 0.3377022653721683,
+    "overspend_share_of_player_rounds": 0.21844660194174756,
+    "total_spent": 22207,
+    "total_score_paid": 11053,
+    "spend_observations": 6180,
+    "strategy_results": {
+      "hoarder": {
+        "seat_observations": 400,
+        "win_share": 0.1,
+        "tie_share": 0.0
+      },
+      "aggressor": {
+        "seat_observations": 400,
+        "win_share": 0.63,
+        "tie_share": 0.0
+      },
+      "spreader": {
+        "seat_observations": 400,
+        "win_share": 0.6325,
+        "tie_share": 0.0
+      },
+      "pattern_reader": {
+        "seat_observations": 400,
+        "win_share": 0.63,
+        "tie_share": 0.0
+      },
+      "randomized": {
+        "seat_observations": 400,
+        "win_share": 0.5075,
+        "tie_share": 0.0
+      }
+    },
+    "average_total_spend_by_strategy": {
+      "hoarder": 7.8,
+      "aggressor": 14.1075,
+      "spreader": 10.89,
+      "pattern_reader": 10.9,
+      "randomized": 11.82
+    }
+  },
+  "B": {
+    "matches": 1000,
+    "decisive_match_share": 0.999,
+    "dead_3plus_match_share": 0.0,
+    "early_map_exhaustion_share": 0.0,
+    "mean_rounds": 5.619,
+    "mean_spend_to_prize_ratio": 1.3034629404617255,
+    "hoard_share_of_player_rounds": 0.2366079373554013,
+    "overspend_share_of_player_rounds": 0.25075636234205373,
+    "total_spent": 42910,
+    "total_score_paid": 32920,
+    "spend_observations": 11238,
+    "strategy_results": {
+      "hoarder": {
+        "seat_observations": 400,
+        "win_share": 0.1,
+        "tie_share": 0.0
+      },
+      "aggressor": {
+        "seat_observations": 400,
+        "win_share": 0.7925,
+        "tie_share": 0.0
+      },
+      "spreader": {
+        "seat_observations": 400,
+        "win_share": 0.595,
+        "tie_share": 0.0
+      },
+      "pattern_reader": {
+        "seat_observations": 400,
+        "win_share": 0.6825,
+        "tie_share": 0.0025
+      },
+      "randomized": {
+        "seat_observations": 400,
+        "win_share": 0.3275,
+        "tie_share": 0.0025
+      }
+    },
+    "average_total_spend_by_strategy": {
+      "hoarder": 14.39,
+      "aggressor": 24.5,
+      "spreader": 20.51,
+      "pattern_reader": 23.68,
+      "randomized": 24.195
+    }
+  }
+}

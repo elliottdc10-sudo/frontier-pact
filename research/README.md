@@ -52,13 +52,14 @@ This folder is the canonical research archive for VORAVA. The repository slug re
 
 ### Prototype lab artifacts and reproducibility
 
-- [Complete TOLL/ROOST reproducible bundle](bundles/VORAVA_P0_LABS_REPRODUCIBLE_BUNDLE.zip) — source simulators, candidate-check runner, regression tests, detailed reports, raw CSV trial data, aggregate JSON summaries, and console logs.
-- [Bundle extraction/readme](bundles/README.md) — file inventory and restore instructions.
-- [Prototype run instructions](prototypes/README.md) — Python/NumPy setup, exact reproduction commands, and evidence limitations.
-- [TOLL P0 simulation report](reports/TOLL_P0_SIMULATION_REPORT.md) and [ROOST physics lab report](reports/ROOST_PHYSICS_LAB_REPORT.md) — full test methods, P0 disposition, assumptions, and next experiments.
-- [Prototype lab results summary](PROTOTYPE_LAB_RESULTS.md) — concise comparative scorecard.
+- [Complete TOLL/ROOST reproducible bundle](bundles/VORAVA_P0_LABS_REPRODUCIBLE_BUNDLE.zip) — source, tests, raw trial records, aggregates, console logs, and reports.
+- [Bundle inventory and provenance](bundles/README.md) — archive contents, restore path, and the ROOST reconstruction note.
+- [Prototype source and run instructions](prototypes/README.md) — Python setup and exact reproduction commands.
+- [Generated results inventory](results/prototype-labs/README.md) — CSV and JSON file descriptions.
+- [TOLL P0 simulation report](reports/TOLL_P0_SIMULATION_REPORT.md) and [ROOST physics lab report](reports/ROOST_PHYSICS_LAB_REPORT.md) — methods, assumptions, scorecards, and limitations.
+- [Prototype lab results summary](PROTOTYPE_LAB_RESULTS.md) — concise comparative decision.
 
-The raw trial records are part of the committed ZIP archive under `research/results/prototype-labs/`. The same bundle includes editable copies of the scripts, tests, and reports under `research/prototypes/` and `research/reports/`. Extracting it at the repository root restores these paths. These are automated bot/simulation results; human first-action, comprehension, movement-prediction, loss-sentence, spectator, and rematch gates remain open.
+The recovered TOLL harness reproduces its 2,000-match aggregates. The original ROOST source archive was truncated and unavailable; the committed ROOST simulator is explicitly labeled as a reconstruction, and its results supersede the unverified 13 November figures. The raw records are committed under `results/prototype-labs/`. These are automated simulation results; human first-action, comprehension, movement-prediction, loss-sentence, spectator, and rematch gates remain open.
 
 ## Original research preserved separately
 

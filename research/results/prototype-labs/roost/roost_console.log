@@ -1,0 +1,53 @@
+{
+  "ahead_lure_wins": 45,
+  "assumptions": {
+    "alignment_weight": 0.45,
+    "arena": [
+      400.0,
+      240.0
+    ],
+    "attrition_per_round": 2,
+    "boids": 48,
+    "dt_seconds": 0.1,
+    "influence_radius": 105.0,
+    "lure_acceleration": 7.0,
+    "neighbor_radius": 34.0,
+    "nest_radius": 18.0,
+    "reveal_seconds": 6.0,
+    "separation_weight": 1.25,
+    "steps_per_reveal": 60,
+    "win_banked": 20
+  },
+  "conservation_failures": 0,
+  "followup_candidate_cells": [
+    "c1.80_s5.0_x0.78",
+    "c1.10_s8.0_x0.82",
+    "c0.60_s11.0_x0.86"
+  ],
+  "lab_version": "reconstructed-baseline-1",
+  "lure_placement_trials": 90,
+  "max_hotspot_overlap_rate": 0.763587,
+  "mean_ahead_minus_center_displacement": 39.064626,
+  "mean_distributed_overlap_rate": 0.0,
+  "mean_hotspot_overlap_rate": 0.61878,
+  "min_hotspot_overlap_rate": 0.47192,
+  "one_reveal_trials": 450,
+  "one_reveal_trials_with_any_banking": 0,
+  "parameter_cells": 75,
+  "preliminary_split_stability_candidates": 75,
+  "python_requirement": ">=3.9",
+  "readability_candidates": 0,
+  "replay_checks": 5,
+  "replay_checks_identical": 5,
+  "representative_matches": 8,
+  "representative_matches_banking_any": 0,
+  "representative_matches_conserved": 8,
+  "representative_matches_reaching_20": 0,
+  "representative_total_banked": 0,
+  "run_date": "2026-11-14",
+  "targeted_candidate_matches": 24,
+  "targeted_candidate_matches_banking_any": 0,
+  "targeted_candidate_matches_conserved": 24,
+  "targeted_candidate_matches_reaching_20": 0,
+  "targeted_candidate_total_banked": 0
+}
