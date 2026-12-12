@@ -17,6 +17,8 @@ This folder contains the six full design and playability specifications for VORA
 
 ## Research and shared standards
 
+- [Planetary Atlas & World Systems Research Dossier](../VORAVA_PLANETARY_ATLAS_DOSSIER.md) — the whole-planet model connecting the six flagship maps to the two macro-regions and fourteen atlas identities, including proposed astronomy, geology, oceanography, climate, hydrology, ecology, natural events, and progressive zoom.
+
 - [Map Design Research Foundations](MAP_DESIGN_RESEARCH_FOUNDATIONS.md) — synthesis of official developer mapmaking processes, competitive-map case studies, RTS terrain-analysis research, procedural balancing research, accessibility guidance, and physical geography references.
 - [World & Map Playability Bible](../VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) — planetary geography, story history, macro-regions, fourteen atlas identities, map standards, and release progression.
 - [Theme Bible](../VORAVA_THEME_BIBLE.md) — brand palette, biome art direction, faction identity, and clarity principles.

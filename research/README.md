@@ -2,7 +2,12 @@
 
 This folder is the canonical research archive for VORAVA. The repository slug remains frontier-pact for continuity; the current preferred creative identity is VORAVA, as described in the root README and docs/VORAVA_WORLD_IDENTITY.md.
 
-## Current direction: map-native convergence
+## Current direction: living-world planetary atlas
+
+- [Planetary Atlas & World Systems Research Dossier](../docs/VORAVA_PLANETARY_ATLAS_DOSSIER.md) — master planetary research and design proposal for Vorava, including the six flagship maps, fourteen atlas identities, astronomy, tectonics, climate, ocean circulation, watersheds, ecology, natural phenomena, and zoomable planetary cartography.
+- [VORAVA Core Vision](../docs/VORAVA_CORE_VISION.md) — the user-directed living-world competitive strategy thesis.
+
+## Historical research: map-native convergence
 
 - [Map-Native Convergence Research](VORAVA_MAP_NATIVE_CONVERGENCE_RESEARCH.md) — 13 November 2026 synthesis of the legacy hex game, the six authored maps, and the Frontier Pact, ROOST, TOLL, and FRACTURE candidate work. It records what should be retained, transformed, deferred, or rejected, and the research basis for a geography-driven strategy game.
 - [Unified Gameplay Direction](../docs/VORAVA_UNIFIED_GAMEPLAY_DIRECTION.md) — provisional shared strategic model, map layers, candidate player loop, prototype comparison, fairness QA, and unresolved decisions.

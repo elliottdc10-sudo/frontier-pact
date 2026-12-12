@@ -9,7 +9,9 @@
 
 This document turns the VORAVA identity into a usable art and worldbuilding system. It is a production guide, not a claim that every listed faction, biome, story event, or gameplay effect has already been implemented. The exact ruleset remains under prototype testing.
 
-**Map and playability companion:** See [VORAVA World & Map Playability Bible](VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) for the full planetary history, atlas-region stories, individual map identities, strategic purposes, fair-map requirements, and production QA. The Theme Bible owns the brand and visual-system rules; the companion bible owns regional identity and playable map design.
+**Planetary companion:** [VORAVA Planetary Atlas & World Systems Research Dossier](VORAVA_PLANETARY_ATLAS_DOSSIER.md) defines the proposed global planet, astronomy, climate, ocean, tectonic, ecological, and environmental systems.
+
+**Map and playability companion:** See [VORAVA World & Map Playability Bible](VORAVA_WORLD_AND_MAP_PLAYABILITY_BIBLE.md) for the full regional stories, individual map identities, strategic purposes, fair-map requirements, and production QA. The Theme Bible owns brand and visual-system rules; the world/map bible owns regional identity and playable-map standards; the planetary dossier connects them into one global setting.
 
 ---
 

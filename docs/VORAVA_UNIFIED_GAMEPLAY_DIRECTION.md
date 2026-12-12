@@ -1,18 +1,16 @@
 # VORAVA — Unified Gameplay Direction
 
-**Status:** Provisional design direction for research and prototyping  
+**Status:** Provisional map and architecture framework; the current product thesis is in [VORAVA Core Vision](VORAVA_CORE_VISION.md). The earlier [Competitive Gameplay Redesign](COMPETITIVE_GAMEPLAY_REDESIGN.md) contains historical alternatives and a superseded relay-first recommendation.  
 **Date:** 13 November 2026  
 **Decision scope:** The strategic foundation and technical representation of the future game. This document does not approve final match rules or authorize changes to the legacy prototype.
 
 ## 1. Product direction
 
-VORAVA should become a **competitive strategy game in which geography creates the decisions**.
+VORAVA should become a **skill-based living-world strategy game in which players compete to shape a richly detailed planet**. Players should expand across land, contest resources, attack and defend rival holdings, build fortifications and infrastructure, and adapt to natural events.
 
-The six authored maps are not future skins for the current hex demo. They are the central strategic content. The final game should use the geography of each map to create meaningful choices about access, control, route commitment, rotation, and opponent response.
+The map is not a backdrop. It is the main game interface and strategic space: a continuous atlas that reveals more useful geography and gameplay detail as the player zooms from the planetary view into regions and local terrain.
 
-The working strategic question is:
-
-> **Which regions, routes, and crossings should I control or threaten, and how do I keep options open when my opponent contests them?**
+The user-directed product thesis and system-level design constraints are in [VORAVA Core Vision](VORAVA_CORE_VISION.md). The earlier relay, formation-breakthrough, and route-contract comparison remains in [Competitive Gameplay Redesign](COMPETITIVE_GAMEPLAY_REDESIGN.md), but the relay-first recommendation is superseded for now.
 
 The game should have one coherent core ruleset across the map library. The maps should differ because their spatial structure creates different strategic pressures, not because each map adds its own collection of unrelated mechanics.
 
@@ -24,17 +22,15 @@ The prototypes should be consolidated by purpose, not by copying their old rules
 
 | Workstream | Keep | Transform | Do not carry forward unchanged |
 |---|---|---|---|
-| Legacy hex prototype / Frontier Pact | Existing browser interaction, state-transition experience, selection UI, AI-command separation as an architectural goal, regional control and connected access as design ideas | Replace the 25-hex board with the authored map geometry and a new strategic topology; re-specify control, supply, economy, movement, combat, and scoring | Fixed 5×5 layout, passive regional income, current troop/fort/depot/march math, current AI, current victory logic, one-second timer model |
+| Frontier Pact legacy prototype | **Nothing carries forward.** No mechanics, rules, systems, themes, assets, lore, visuals, or design concepts are eligible for reuse in the final game. | None. Keep the old page and code frozen as historical material only. | The entire prototype as a source of final-game design, including all gameplay and creative content. |
 | ROOST | Discrete high-level player commitments, opponent prediction, visible reveal, causal feedback, deterministic replay as a requirement | Test whether limited strategic orders can express route commitment and counterplay on the map | Current neutral flock, boid force model, stack/spread control, attrition and banking rules |
 | TOLL | Multi-front allocation as a candidate tension, public opponent history, deliberate commitment, reading repeated patterns | Explore a limited command/attention budget that does not require all-pay losses or an auction economy | Both tested all-pay configurations, purse depletion as a way of removing agency, the seven-junction map and its current ownership/payout rules |
 | FRACTURE | Optional hidden information or scenario objectives if later human tests justify them | Potential later scenario rules layered over a stable, understandable core | Hidden motives as a requirement for the first ranked ruleset |
 | Six-map atlas | The geography, map identities, routes, passes, crossings, landmarks, and strategic questions | Convert every map brief into a structured graph/geometry definition tested with the same core rules | Treating a map illustration or decorative terrain layer as a playable rules model |
 
-### 2.1 The old hex game is not the final board
+### 2.1 Legacy prototype exclusion
 
-Keep index.html intact as a legacy reference while the new model is designed. Its 25 regions are useful for understanding the old prototype, but they should not constrain the final number, shape, or arrangement of strategic locations.
-
-The hex idea may remain useful at a lower level if the eventual game needs tactical movement or local collision. That is a separate engineering decision. The macro strategy map should not be forced into a hex grid simply because the first demo used one.
+The old prototype is excluded from the final game in every gameplay and creative respect. Keep its files only as a frozen historical record; do not use its rules, mechanics, map, theme, assets, or code as a design starting point. The final game must earn its own core loop and implementation.
 
 ### 2.2 What the old prototype audit prevents
 
@@ -74,11 +70,11 @@ This is the macro-level rules model. It defines meaningful locations and the con
 
 This layer is the core candidate for map control, access, route choice, objective reach, and network pressure.
 
-**Layer C — Optional local movement**
+**Layer C — Nested local geography and optional local movement**
 
-If the final rules require individual units to navigate open terrain, use a local navigation mesh, hex grid, tile grid, waypoint network, or other appropriate movement representation. It should be independent of the macro strategic map.
+The map should support more detailed geometry as the camera zooms in: subregions, paths, resource sites, settlement footprints, structures, local terrain features, and other inspectable elements. These features must remain attached to the same stable world coordinates and parent-region identity.
 
-Do not build Layer C until the game’s unit and movement model are chosen. A local grid is not needed merely to make the strategic graph function.
+If the final rules require individual entities to navigate open terrain, use a local navigation mesh, grid, waypoint network, or other appropriate movement representation. It should remain independent of the macro territorial model. Do not assume every visible detail is a separate actionable game object.
 
 ### 3.2 Candidate map data contract
 
@@ -124,9 +120,9 @@ Use this as the shared prototype scaffold:
 4. **Resolve:** apply the chosen rules in a clear and reproducible order. The result must be understandable from the map and the orders that produced it.
 5. **Reassess:** update the map state and choose a new plan.
 
-The timing model is deliberately unresolved. Test simultaneous hidden commitment and reveal against sequential or real-time orders. Do not adopt simultaneous planning only because ROOST and TOLL used it.
+The timing model is deliberately unresolved. Test sequential, simultaneous commitment/reveal, and real-time orders only where each creates a distinct and testable competitive experience.
 
-The action verbs are also placeholders. Do not assume the final game needs armies, influence tokens, claims, buildings, or a particular resource until testing identifies what creates meaningful counterplay.
+The action verbs are also placeholders. The current vision includes expansion, resource gathering, attack, defense, fortification, and response to environmental events, but their exact costs, timing, entities, and resolution rules remain open until tested.
 
 ## 5. Core design constraints
 
@@ -166,13 +162,17 @@ Test whether people actually use the history and whether it helps them adapt. Do
 
 If the Siltturn or another environmental variant ever changes route access, its full state should be fixed before match start, visible to all players, and symmetric under tested seat rotations. No hidden random weather event should decide a ranked match.
 
-## 6. First prototype comparison
+## 6. Previous Stage 1 research — retired
 
-Do not compare prototypes that change both the strategic object and the action-timing system. That would confound the result.
+The earlier Stage 1 comparison implemented region control, route control, and objective access on The Long Wind. The experiments worked mechanically, but the first direct player reaction was that the gameplay was difficult to understand and not fun. That observation is one qualitative response, not a broad study.
 
-### Stage 1 — What players compete to control
+**Decision:** these exact experiments are retired as final-game candidates. Preserve their packets, code, and results for auditability; do not continue tuning them as the product core. The new gameplay exploration is documented in [Competitive Gameplay Redesign](COMPETITIVE_GAMEPLAY_REDESIGN.md).
 
-Compare three separate control models on the same frozen version of **The Long Wind**:
+The historical packets remain useful for recording what was tried, but their existence does not require the final game to use any of those control models.
+
+### Previous Stage 1 — what was tested
+
+Three control models were compared conceptually on the same frozen version of **The Long Wind**:
 
 - **Region control:** players contest named places; routes provide access.
 - **Route control:** players contest connections, crossings, passes, and alternative paths; regions act as anchors.
@@ -226,7 +226,7 @@ Metrics are diagnostic, not a single balancing score. A map can have mathematica
 
 ## 8. Phased build recommendation
 
-**Phase 1 — Research and paper rules.** Compare region control, route control, and objective-access contest on the same Long Wind baseline under one fixed order protocol. Only then compare sequential and simultaneous order timing; test real-time conditionally. Add economic pressure and information restrictions in separate later experiments. Test the provisional core on a contrasting map before implementation.
+**Phase 1 — Competitive concept and paper rules.** Compare the shared-object relay, formation-breakthrough, and route-contract directions. Start with the shared-object relay because its objective and opponent interaction are easiest to read, but keep that recommendation provisional. Write worked turns, run adversarial paper scenarios, and test player comprehension, opponent-dependent decisions, meaningful counterplay, fairness, and voluntary rematch. Test a promising loop on a contrasting map before implementation.
 
 **Phase 2 — Map schema and greybox.** Define a versioned map format and build one playable geometry with graph overlays. Keep art simple until route structure and objective placement are stable.
 
@@ -259,8 +259,8 @@ Any future implementation proposal must identify which research or playtest resu
 
 ## 10. Project integrity and implementation boundary
 
-- Keep index.html unchanged while this direction is researched and paper-tested.
-- Treat the current hex demo as Legacy Prototype v1, not as the VORAVA production client.
+- Keep the old prototype page and code unchanged as frozen historical material only.
+- No part of Frontier Pact carries forward into VORAVA's final gameplay or creative direction.
 - Do not alter the six map briefs until a shared ruleset has been tested against their intended spatial roles.
 - Keep the research evidence, design hypotheses, and approved rules separate.
 - No production deployment or merge is part of this work.
