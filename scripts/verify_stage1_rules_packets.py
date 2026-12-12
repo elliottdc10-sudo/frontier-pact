@@ -52,12 +52,16 @@ for key, phrase in signatures.items():
     if key in contents and phrase not in contents[key]:
         errors.append(f"{key} packet is missing its distinct action signature: {phrase}")
 
-if "objective" in contents:
-    objective = contents["objective"]
-    if "abstract edge weights are deliberately ignored" not in objective:
-        errors.append("objective packet must state that abstract map weights are ignored")
-    if "The total sum of the traversed edge weights" in objective:
-        errors.append("objective packet still uses weighted route costs as movement")
+for key, required in {
+    "region": "Abstract edge weights are map-analysis metadata only",
+    "route": "Abstract edge weights do not change route eligibility, influence, or scoring",
+    "objective": "every objective is also within two graph edges of every other objective",
+}.items():
+    if key in contents and required not in contents[key]:
+        errors.append(f"{key} packet missing its explicit edge-weight/topology contract: {required}")
+
+if "objective" in contents and "The total sum of the traversed edge weights" in contents["objective"]:
+    errors.append("objective packet still uses weighted route costs as movement")
     
 crosswalk_path = BASE / "STAGE1_RULES_PACKET_CROSSWALK_V0_2.md"
 if not crosswalk_path.is_file():

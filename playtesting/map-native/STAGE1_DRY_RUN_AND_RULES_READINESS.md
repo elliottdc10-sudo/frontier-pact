@@ -213,8 +213,9 @@ A small pilot is for discovering rule defects and decision patterns, not for cla
 2. The initial v0.1 packets gave each model different state/action structures, but the objective-access packet treated abstract weighted route distances as movement costs even though the map schema defines those weights only as topology-analysis metadata.
 3. The active v0.2.0 packet set preserves v0.1 as a historical record and re-issues all three candidates under one matched version. Region and Route control mechanics are unchanged; Objective Access now uses an unweighted maximum of two graph edges per survey-team action.
 4. All three public objectives are two graph edges from either start in The Long Wind Greybox v0.1. The v0.2 movement rule therefore gives both seats identical initial topological access without interpreting map weights as movement points.
-5. The Stage 1 engine and S1–S10 deterministic scenario tests execute the active v0.2.0 rules. These tests check selected actions, states, counterplay examples, and seat access; they do not prove that every adversarial strategy or edge case has been exhausted.
-6. No human playtest has been conducted. No participant preference, fun, fairness, win-rate, balance, or rematch claim is made.
+5. The Stage 1 engine and expanded S1–S10 scenario suite execute all three active v0.2.0 models. S4 now distinguishes actual network cuts in Route Control from the absence of route blocking in the other models; S7–S10 cover all three models. The suite is still a scripted structural check, not an exhaustive strategy search or a human prediction exercise.
+6. Objective Access v0.2 gives every public objective a one-action route from every other public objective. This deliberately supports rapid rotation but may flatten the map's route topology; it must be treated as a falsification question in human sessions.
+7. No human playtest has been conducted. No participant preference, fun, fairness, win-rate, balance, or rematch claim is made.
 
 ### Decision
 
@@ -236,15 +237,17 @@ The active matched comparison set is **Stage 1 Rules Packet v0.2.0**, built agai
 
 The packets share 12 rounds, one action per player per round, full information, no economy, no randomness, and a 36-point maximum per round. The shared maximum normalizes the score scale, not balance or strategic value.
 
-**Current decision remains inconclusive.** The next gate is independent rules-completeness review of the v0.2.0 packets, followed by appropriately supervised, voluntary, privacy-minimizing human sessions. Do not change the map or timing protocol during a matched comparison.
+**Current decision remains inconclusive.** This first-pass audit finds the mechanics executable and the scenario suite model-complete, but a second independent reviewer is still required before human sessions. The scripted S6 case checks only that a trailing player has a legal response; S10 checks deterministic replay, not independent human outcome prediction. Any human sessions must remain appropriately supervised, voluntary, and privacy-minimizing. Do not change the map or timing protocol during a matched comparison.
 
 ## 11. Executable dry-run result
 
-The active v0.2.0 packets have a separate deterministic engine in [src/stage1](../../src/stage1/README.md). It is isolated from the legacy core and the production browser page. The ten-scenario suite in `src/stage1/scenarios.test.ts` covers central pressure, split flanks, over-concentration, route denial, late rotation, trailing-player counterplay, seat access, mirror response, stalling, and deterministic state reproduction.
+The active v0.2.0 packets have a separate deterministic engine in [src/stage1](../../src/stage1/README.md). It is isolated from the legacy core and the production browser page. The ten-scenario suite in `src/stage1/scenarios.test.ts` covers central pressure, split flanks, over-concentration, model-specific route-denial behavior, alternate-front expansion or late rotation, legal counter-moves for a trailing player, mirrored seat access, mirrored responses, repeated safe actions/stalling, and deterministic replays across all three models. S10 verifies reproducibility of an action sequence; it does not test whether human players can independently predict its outcome.
 
 The engine unit tests additionally verify that all three objective nodes are reachable within two graph edges from the West start, that longer paths are rejected, that scoring and terminal behavior remain deterministic, and that an invalid action does not mutate the input state. CI runs these tests together with the repository's packet validator.
 
-This is implementation-level evidence only. It is not evidence of fun, fairness, balance, human comprehension, or rematch intent.
+A separate deterministic tournament runs 432 matches across three fixed diagnostic policies, with mirrored seats and rotated initiative, and reports model, seat, and first-player outcomes. In the current screen, Route Control produced 76 second-mover wins, 41 first-mover wins, and 27 draws across 144 matches; Region Control and Objective Access were much closer on initiative. This is a hypothesis-generating warning about Route Control response timing, not proof of human unfairness or a reason to rebalance without further testing.
+
+These checks are implementation-level evidence only. They are not evidence of fun, fairness, balance, human comprehension, or rematch intent.
 
 **Decision remains inconclusive: no model advances.** The next gate is independent review of the v0.2.0 packets, then appropriately supervised, voluntary, privacy-minimizing human sessions.
 

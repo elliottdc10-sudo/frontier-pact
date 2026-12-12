@@ -41,7 +41,7 @@ On each turn, the acting player chooses one of their two survey teams and moves 
 
 All map edges are traversable. Movement uses **unweighted topological steps only**: each traversed edge counts as one step, and the graph's abstract edge weights are deliberately ignored. The weights are map-analysis metadata, not movement costs, movement points, or seconds.
 
-Each of the three public objectives is two graph edges from either start, so all three are reachable in one action from either seat. This keeps starting access symmetric and avoids importing weighted-distance assumptions into the control-model comparison. Cross-links still allow teams to change approach as the match develops. A player may move either team each turn but cannot move both teams in one action.
+Each of the three public objectives is two graph edges from either start, so all three are reachable in one action from either seat. In this frozen graph, every objective is also within two graph edges of every other objective. A team already on any objective can therefore reach either other objective in one action. This makes starting access symmetric, but it also means v0.2 tests objective presence and rotation more than meaningful route denial or travel-time pressure. Treat that as an explicit design risk to measure, not as evidence that the route topology is strategically rich. Cross-links still define the available paths, but no path is blocked or scored. A player may move either team each turn but cannot move both teams in one action.
 
 ## 5. Turn and resolution order
 
